@@ -33,12 +33,11 @@ You could also run the script by double clicking and selecting 'Run in terminal'
 
 If you run into errors, please attempt again and run with bash -x to see the output.  If you can provide the final section of that that shows the error along with your system information it will assist in troubleshooting.   Thank you.
 
+###############################################################################
 
+TO-DO 
 
-#### TO DO ##################################################################
-#                                                                                                                                                   
-# Figure out Electrum on Pi and systems with less than python 3.6.1                                
-# add version checking for bitmessage                                                                                  
-# SDR tools                                                                                                                                
-# Add VOACAP version checking                                                                                            
-############################################################################
+-Figure out Electrum on Pi and systems with less than python 3.6.1                                
+-add version checking for bitmessage                                                                                  
+-SDR tools                                                                                                                                
+-Add VOACAP version checking                                                                                            
