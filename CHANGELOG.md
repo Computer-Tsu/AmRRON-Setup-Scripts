@@ -1,7 +1,7 @@
 # Version 0.5.4.1
  - Modified Conky Script to remove CPU cores.  This avoids a crash of conky if the user's system does not have as many cores as the script.
  - Adds autostart configuration for conky during final cleanup for all systems now instead of only the Pi.
- 
+ - Added directory checking to the make icons function in case it is ran by itself. 
 # Version 0.5.4
 
 
