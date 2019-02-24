@@ -1,15 +1,15 @@
 # AmRRON Setup Scripts
 
-To run this program it is recommended to open a terminal, resize the window to full screen, make the script executable and run it.
+To run these programs it is recommended to open a terminal, make the script executable and run it.
 You can make it executable by typing:
 
-chmod +x 'filename'
+chmod +x filename
 
 You can then run it with:
 
-./'filename'
+./filename
 
-Alternatively, a 'debug' mode can be used to see what errors occur by running with:
+Alternatively, a bash 'debug' mode can be used to see what the script is doing by running with:
 
 bash -x filename
 
