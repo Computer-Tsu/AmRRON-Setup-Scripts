@@ -3,29 +3,30 @@
 # Installation
 
 You will need get to clone this repository on your system.  Install git with:
-  sudo apt install git
+
+    sudo apt install git
 
 Now clone the repository to your local system:
 
-  git clone https://gitlab.com/amrron/setup-scripts.git
+    git clone https://gitlab.com/amrron/setup-scripts.git
 
 Move into the new directory:
 
-  cd setup-scripts 
+    cd setup-scripts 
 
 To get updates to the scripts, ensure you are in the setup-scripts directory and run:
 
-  git pull
+    git pull
 
 # Running the scripts
 
 To run a script simply type:
 
-  ./filename
+    ./filename
 
 Alternatively, a bash 'debug' mode can be used to see what the script is doing by running with:
 
-  bash -x filename
+    bash -x filename
 
 You could also run the script by double clicking and selecting 'Run in terminal' from you file browser but any errors will simply close the session and you won't know what errored or why.
 
@@ -47,7 +48,7 @@ If you run into errors, please attempt again and run with bash -x to see the out
 
         
 
-#TO-DO 
+# TO-DO 
 
 -Figure out Electrum on Pi and systems with less than python 3.6.1                                
 -add version checking for bitmessage                                                                                  
