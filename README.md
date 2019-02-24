@@ -28,6 +28,10 @@ Alternatively, a bash 'debug' mode can be used to see what the script is doing b
 
     bash -x filename
 
+If the script is not already executable, then run:
+    
+    chmod +x filename
+
 You could also run the script by double clicking and selecting 'Run in terminal' from you file browser but any errors will simply close the session and you won't know what errored or why.
 
 If you run into errors, please attempt again and run with bash -x to see the output.  If you can provide the final section of that that shows the error along with your system information it will assist in troubleshooting.   Thank you.
