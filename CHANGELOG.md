@@ -1,13 +1,13 @@
 Version 0.5.4
 
 
- -Implemented Chainsaws Conky Script modifications
- -Hard coded the JS8Call download to the new link for version 1.0.0-rc1
+ - Implemented Chainsaws Conky Script modifications
+ - Hard coded the JS8Call download to the new link for version 1.0.0-rc1
   I'll update the auto version checking for this once he releases downloads on the
   public website that I can query for up to date versions.  The current solution is no
   longer reliable.  Either update manually from the groups.io page or check back
   for updated scripts after the new versions are released.
- -Changed icons creation option to the top menu.
+ - Changed icons creation option to the top menu.
  
  
  
