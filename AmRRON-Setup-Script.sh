@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.5.4    ########################
+########################  AmRRON Setup Script v0.5.4.1  ########################
 ########################        Created by TB-14        ########################
-########################          23 Feb 2019           ########################
+########################          24 Feb 2019           ########################
 ################################################################################
 ################################################################################
 #
@@ -13,131 +13,6 @@
 # any of the other sites that I found answers to my searches.
 # Specific attribution to the PiVPN project's script in which OS Detection
 # and screen size modeling was used.
-#
-#
-#
-#
-################################################################################
-#########  Change log  #########################################################
-################################################################################
-# Version 0.5.4
-# -Implemented Chainsaws Conky Script modifications
-# -Hard coded the JS8Call download to the new link for version 1.0.0-rc1
-#  I'll update the auto version checking for this once he releases downloads on the
-#  public website that I can query for up to date versions.  The current solution is no
-#  longer reliable.  Either update manually from the groups.io page or check back
-#  for updated scripts after the new versions are released.
-# -Changed icons creation option to the top menu.
-
-# Version 0.5.3.3
-# Made min dialog size slightly larger.
-# Changed JS8Call default to v0.14.1
-
-# Version 0.5.3.2
-# Ublox GPS setup added for using the Ublox GPS for system time.
-
-# Version 0.5.3.1
-# Temporarilly disabled YAAC install due to a dependency error.
-# Added Swap File size detection and increasing to 500 to help with the pi
-# locking up during compiling of FLDIGI version 4.1.00 and greater.
-
-# Version 0.5.3.0
-# - Added YAAC APRS software
-# - Changed ARDOP / ARDOP_GUI to be built from source on x64 systems.
-# - Added missing dependency to enable FLDIGI to recognize the HamLib 3.3 installation
-#   during compiling.
-# - Added an 'Install All' option the various category menus.
-# - Updated default version checking of JS8Call to 0.13.0 for the newest release.
-
-
-# Version 0.5.2.1
-# Fixed small date error for eastern time on conky.
-
-# Version 0.5.2.0
-# - Added an ardop-status program and desktop launcher when ARDOP is selected.
-#   This opens a small program to give you the status of the ARDOP TNC, ARDOP_GUI
-#   and pat server. You can toggle them on or off for easy management of them in
-#   the background. (Still working x64 dependencies for ARDOP_GUI for Mint 18.x and
-#   Ubuntu 16.xx, current versions 19+ and 18.04+ are working.)
-#     (To add to a present install, select ARDOP and ICONS from the Radio Menu)
-# - Cleaned up some error handling with desktop shortcuts.
-# - Added Conky along with a few choices for conky configuration files.  Autostart
-#   must be setup by the user on non-raspbian machines.
-# - Added JS8Call
-# - Fixed a window sizing issue on the confirmation of selected items page and
-#   and figured out scroll text.
-# - Made window sizing more consistent and min size a little large for better
-#   readability on the pi 7" screen.
-# - Added an AmRRON Corps image to the menus.
-#
-#
-#
-# Version 0.5.1.3
-# copied grid square map to Documents folder where findardop is looking for it.
-#
-#
-# Version 0.5.1.2
-# fixed issue with keepassxc initial build on Pi
-#
-#
-#
-# Version 0.5.1.1
-# Fixed window size on failure log location menu.
-# Fixed WSJT-X dependency issue
-#
-# Version 0.5.1
-# Added WSJT-X
-# Fixed a formatting error with line wrap on the menus
-# Added some checking and reporting of most of the programs if already installed
-#
-# Version 0.5.0
-#
-
-# Complete change in display program along with logic change to support YAD
-# Now Fully GUI rather than terminal based (still need to launch from the terminal
-# in order to input sudo password when prompted.)
-# Implemented failure logic and logging.
-# Implemented checks for YAD installation and install if needed on start
-# Implemented checking for server status to avoid erroring out if a link goes down.
-# More formating clean up as I found the IDE formatting doesnt translate properly.
-# Wrapped some items into functions for easier disabling for testing.
-# Added pulseaudio items for install
-# Changed some of the logic to flow better.
-# Enabled program to open Sofware Sources for Ubuntu and Mint for enabling sources
-# Added VOACAP GUI
-# Added FLWRAP
-# Added ARDOP_GUI
-# Added pulseaudio suite
-#
-#
-# Version 0.4.7.2
-#
-# Added Electrum for Linux machines (Mint 19+ and Ubuntu 18.04+ for now)
-# Added Veracrypt (user must finish install due to terminal limitations)
-# Added Hamlib 3.3 for up to date rigctl radios
-# Added FLRIG
-# Switched for all Linux machines to use ardopc instead of ardopc_64 as that is
-# depricated.
-# Added RaspAP Access Point tool
-# Cleaned up some formatting (more to do)
-# Created Packet Tools location prompts
-# Fixed Paranoia Text Encrypter desktop launcher
-# Added KM4ACK Find Ardop script and Icom Grid Square Map
-#
-#
-#
-#### TO DO ###
-#
-# Figure out Electrum on Pi and systems with less than python 3.6.1
-# add version checking for bitmessage
-# sdr# gqrx etc,
-# Add VOACAP version checking
-# install tor / tor browser
-#
-#
-#
-#
-#
 #
 #
 ################################################################################
