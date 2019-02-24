@@ -2,7 +2,7 @@
 
 # Installation
 
-You will need get to clone this repository on your system.  Install git with:
+You will need git to clone this repository on your system.  Install git with:
 
     sudo apt install git
 
