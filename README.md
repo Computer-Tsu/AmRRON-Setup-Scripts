@@ -52,9 +52,3 @@ If you run into errors, please attempt again and run with bash -x to see the out
 
         
 
-# TO-DO 
-
--Figure out Electrum on Pi and systems with less than python 3.6.1                                
--add version checking for bitmessage                                                                                  
--SDR tools                                                                                                                                
--Add VOACAP version checking                                                                                            
