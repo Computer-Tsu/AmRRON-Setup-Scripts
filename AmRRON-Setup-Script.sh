@@ -446,7 +446,7 @@ echo "100% Complete"
   #checkjs8call
 #https://s3.amazonaws.com/js8call/1.0.0-rc1/js8call_1.0.0-rc1_armhf.deb
 
-NEWJS8CALLVER="1.0.0-rc1"
+NEWJS8CALLVER="1.0.0-rc2"
 
  }
 
