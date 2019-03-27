@@ -1,15 +1,14 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################  AmRRON Tri-Mode Setup v0.5.2  #########################
+ #######################  AmRRON Tri-Mode Setup v0.5.3  #########################
  #######################        Created by TB-14        #########################
- #######################          23 Feb 2019           #########################
+ #######################          27 Mar 2019           #########################
  ################################################################################
  ################################################################################
 
 
 ### This script will perform basic setup for TriMode Operation.
-### Version 0.5.2 ###
 
 function set_screen_size() {
 screen_size=$(xdpyinfo | grep dimensions | \
@@ -124,7 +123,7 @@ wget -N http://s9756.storage.proboards.com/5619756/a/KWTGc2YscxSclVEeB5jD.png -O
 
 ##Some Variables used by more than one function
 ARDOPSTATUS="/usr/local/bin/ardop-status"
-RADIOS=$(echo Not-Listed,FT-817,FT-857,FT-891,FT-897,FT-990,IC-706Mk2G,IC-718,IC-7100,IC-7200,IC-7300,IC-7410,KX-2,KX-3)
+RADIOS=$(echo Not-Listed,FT-817,FT-857,FT-891,FT-897,FT-990,FTDX-3000,IC-706Mk2G,IC-718,IC-7100,IC-7200,IC-7300,IC-7410,KX-2,KX-3)
 RTSOPTIONS="$(ls /dev/ | grep tty[A-Z] | grep -v ttyS[0-9] | tr '\n' ',')"
 if [[ $RTSOPTIONS == "" ]];then
 	RTSOPTIONS="ttyUSB0"
@@ -382,6 +381,9 @@ RID="123"
 FT990)
 RID="116"
 ;;
+FTDX-3000)
+RID="132"
+;;
 IC-706Mk2G)
 RID="311"
 ;;
@@ -514,27 +516,26 @@ FT-897)
 k="-k 0000000008"
 u="-u 0000000088"
 ;;
-
 FT990)
 k="-k 000000010F"
 u="-u 000000000F"
 ;;
-
+FTDX-3000)
+k='-k "TX1;"'
+u='-u "TX0;"'
+;;
 IC-706Mk2G)
 k="-k FEFE58E01C0001FD"
 u="-u FEFE58E01C0000FD"
-
 ;;
 IC-7100)
 k="-k FEFE88E01C0001FD"
 u="-u FEFE88E01C0000FD"
 ;;
-
 IC-7200)
 k="-k FEFE76E01C0001FD"
 u="-u FEFE76E01C0000FD"
 ;;
-
 IC-7300)
 k="-k FEFE94E01C0001FD"
 u="-u FEFE94E01C0000FD"
