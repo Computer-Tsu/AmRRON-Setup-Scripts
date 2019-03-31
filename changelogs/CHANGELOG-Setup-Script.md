@@ -1,3 +1,7 @@
+# Version 0.5.4.4
+
+ - Updated JS8Call Script to automatically query current version (1.0 released today.)
+
 # Version 0.5.4.3
 
  - Updated JS8Call Script to 1.0.0-rc3
