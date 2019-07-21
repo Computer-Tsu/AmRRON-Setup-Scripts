@@ -545,7 +545,7 @@ if [[ -d $USERDIR/hamlib-$NEWHAMLIB ]]; then
 	echo "Hamlib $NEWHAMLIB already present"
 
 else
-sudo apt-get install -y g++ make libxft-dev libusb-1.0-0-dev ||
+sudo apt-get install -y g++ make libxft-dev libusb-1.0-0-dev portaudio19-dev ||
 { ERRCODE="Failed to build dependencies for Hamlib"; errors; return; }
 
 sudo apt-get build-dep -y fldigi ||
@@ -580,8 +580,7 @@ fi
 
      else
           echo "Installing / Updating FLDIGI version ${NEWFLDIGI}"
-
-                sudo apt-get -y build-dep fldigi libusb-1.0-0-dev ||
+		sudo apt-get -y portaudio19-dev libusb-1.0-0-dev && sudo apt-get -y build-dep fldigi ||
         		  { ERRCODE="Failed to build dependencies for FLDIGI.  This is likely due to \
 Source Code repositories not being enabled.  Please check and rerun the program"; errors; return; }
 
