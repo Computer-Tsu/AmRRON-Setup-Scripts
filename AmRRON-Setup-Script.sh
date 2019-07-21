@@ -1202,7 +1202,7 @@ fi
 
         	 else
 
-			if [[ $OSCN =~ (tara|tessa|bionic|cosmic|stretch) ]]; then
+			if [[ $OSCN =~ (tara|tessa|bionic|cosmic|stretch|buster) ]]; then
 
 			echo "Getting dependencies"
         		sudo apt-get -y install libqt5multimedia5-plugins libqt5serialport5 libqt5printsupport5 \
