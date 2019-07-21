@@ -1284,9 +1284,9 @@ if [[ ${PLAT} = "Raspbian" ]]; then
 		fi
 
 
-sudo apt-get -y install libqgsttools-p1 libqt5multimedia5 libqt5multimedia5-plugins libqt5multimediawidgets5 libqt5serialport5 ||
+sudo apt-get -y install libqt5multimedia5 libqt5multimedia5-plugins libqt5multimediawidgets5 libqt5serialport5 ||
        { ERRCODE="Failed to get dependencies for JS8Call"; errors; return; }
-
+#removed libqgsttools-p1 from dependencies
 
 wget -P $USERDIR/ -N http://files.js8call.com/${NEWJS8CALLVER}/js8call_${NEWJS8CALLVER}_$SYS.deb ||
        { ERRCODE="Failed to download JS8Call"; errors; return; }
