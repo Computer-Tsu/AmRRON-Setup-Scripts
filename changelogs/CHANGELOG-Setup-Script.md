@@ -1,3 +1,11 @@
+# Version 0.5.5
+
+ - Updated script to recognize Debian 10 for the new Raspbian OS.
+ - Added dependency portaudio19-dev for build-dep fldigi requirements
+ - Allowed script to recognize difference between Stretch and Buster for enabling source code.
+ - Removed dead dependency for JS8Call.
+ - Added Buster to the the list of supported OS's for wsjtx 
+
 # Version 0.5.4.4
 
  - Updated JS8Call Script to automatically query current version (1.0 released today.)
