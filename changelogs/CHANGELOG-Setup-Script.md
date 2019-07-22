@@ -5,6 +5,9 @@
  - Allowed script to recognize difference between Stretch and Buster for enabling source code.
  - Removed dead dependency for JS8Call.
  - Added Buster to the the list of supported OS's for wsjtx 
+ - Added LibreOffice Suite to Other Tools
+ - Fixed Error in BTC price display in Conky Large config.
+
 
 # Version 0.5.4.4
 
