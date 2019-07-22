@@ -7,7 +7,8 @@
  - Added Buster to the the list of supported OS's for wsjtx 
  - Added LibreOffice Suite to Other Tools
  - Fixed Error in BTC price display in Conky Large config.
-
+ - Added recognition for Ubuntu 19.04 Disco Dingo
+ - Added Raspbian / Debian Buster Electrum BTC wallet support
 
 # Version 0.5.4.4
 
