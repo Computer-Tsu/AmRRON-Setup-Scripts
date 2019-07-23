@@ -9,6 +9,7 @@
  - Fixed Error in BTC price display in Conky Large config.
  - Added recognition for Ubuntu 19.04 Disco Dingo
  - Added Raspbian / Debian Buster Electrum BTC wallet support
+ - WSJTX installer not working for Ubuntu 19.04 Disco Dingo yet.  Need to tweak dependencies.
 
 # Version 0.5.4.4
 
