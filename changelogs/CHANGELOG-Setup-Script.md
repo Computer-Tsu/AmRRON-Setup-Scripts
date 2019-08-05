@@ -1,3 +1,6 @@
+# Version 0.5.6
+ - Added recognition for Linux Mint 19.2 "Tina".  Not tested yet for dependency support.
+
 # Version 0.5.5
 
  - Updated script to recognize Debian 10 for the new Raspbian OS.
