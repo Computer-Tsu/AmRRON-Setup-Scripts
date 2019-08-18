@@ -2715,7 +2715,7 @@ yad --image=/tmp/banner.png --center --checklist --print-column=2 --separator=""
 --column="Tick" --column="Category" --column="Description" --column="Installed" \
  false "GEDIT" "Graphical Text Editor." "${GEDITVER}" \
  false "VIM" "VIM text editor." "${VIMVER}" \
- false "FILEZILLA" "Graphical FTP program" "${FZVER}" \ 
+ false "FILEZILLA" "Graphical FTP program" "${FZVER}" \
  false "MATCHBOX_KEYBOARD" "Touchscreen keyboard" "${KEYBOARDVER}" \
  false "SCREEN" "Useful tool for terminal management." "${SCREENVER}" \
  false "SPEEDTEST" "Run internet speedtests from the command line." "${SPEEDTESTVER}" \
