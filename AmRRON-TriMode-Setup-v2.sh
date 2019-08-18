@@ -148,8 +148,8 @@ local var6='$patstat'
 local var7='$patpid'
 local var15='$guistat'
 local var16='$guipid'
-local var8='$(cat /tmp/process-status | sed -n '"'"2p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
-local var9='$(cat /tmp/process-status | sed -n '"'"3p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
+local var8='$(cat /tmp/process-status | sed -n '"'"3p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
+local var9='$(cat /tmp/process-status | sed -n '"'"5p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
 local var17='$(cat /tmp/process-status | sed -n '"'"4p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
 local var10='${ARDOPRESULTS}'
 local var11='${PATRESULTS}'
@@ -158,12 +158,12 @@ local var12=$USERDIR
 local var19='$(pidof pavucontrol)'
 local var20='$pavustat'
 local var21='$pavupid'
-local var22='$(cat /tmp/process-status | sed -n '"'"5p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
+local var22='$(cat /tmp/process-status | sed -n '"'"1p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
 local var23='${PAVURESULTS}'
 local var24='$(pidof rigctld)'
 local var25='$rigstat'
 local var26='$rigpid'
-local var27='$(cat /tmp/process-status | sed -n '"'"1p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
+local var27='$(cat /tmp/process-status | sed -n '"'"2p"'"' | awk -F "|" '"'"'{print $1}'"'"')'
 local var28='${RIGRESULTS}'
 local var29='$(pidof socat)'
 
@@ -249,11 +249,11 @@ yad --center --checklist --list --print-all \
 --title=Status \
 --button=Close:1 --button=Toggle:0 \
 --column=Active --column=Name --column=PID  \
+$var20 PAVUCONTROL $var21 \
 $var25 RIGCTLD $var26 \
 $var4 ARDOPC $var5 \
-$var6 PAT $var7 \
 $var15 ARDOP_GUI $var16 \
-$var20 PAVUCONTROL $var21 \
+$var6 PAT $var7 \
 --width=250 --height=200 >> /tmp/process-status || exit 0
 
 
