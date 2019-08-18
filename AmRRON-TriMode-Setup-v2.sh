@@ -580,6 +580,26 @@ awk 'NR==92 || NR==119 || NR==120' $ARDOPSTATUS | yad --center --text-info --ima
 
 }
 
+function final_instructions() {
+
+echo "Tri-Mode has been configured.
+
+Procedure:
+
+1. Launch FLRIG, configure transceiver for your setup
+2. Launch Ardop-status app.
+3. Enable RIGTLD and PAVUCONTROL, select Toggle, they should now have PID's listed.
+4. Now you can now enable ARDOPC and ARDOP_GUI.
+
+*NOTE* If you wish to use PAT you must first detach the TNC from ARIM before loading PAT." | yad --image=/tmp/banner.png \
+--text-info --center --button="gtk-ok:0" \
+--wrap \
+--title "Complete" ${r} ${c}
+
+
+}
+
+
 function info_dialogs() {
 
 echo "This will create an asound.conf file in the /etc/ directory with pulse audio settings and modify the ardop-status launcher in /usr/local/bin for your selected configuration.
@@ -694,3 +714,4 @@ info_dialogs
 easy_button
 create_asound
 show_results
+final_instructions
