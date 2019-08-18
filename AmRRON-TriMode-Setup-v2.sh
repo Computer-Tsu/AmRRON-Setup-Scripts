@@ -459,7 +459,9 @@ fi
 else
 
 #If they didnt choose to return to stock we set the variable to include their radio selections.
+if [ -z "$ARDOPCMD" ]; then
 ARDOPCMD="$ARDOPLOC$ONOFF$DEV &"
+fi
 if [[ $RIGCTLSEL == No ]];then
 RIGCTLCMD='echo "You did not select to setup rigctld" | yad --center --text-info --wrap --title="Not Configured" --height=100 --width=300'
 fi
