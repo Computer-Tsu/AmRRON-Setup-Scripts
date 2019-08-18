@@ -1,3 +1,6 @@
+# Version 0.5.7
+ - Added Other Tools - VIM and Filezilla
+
 # Version 0.5.6
  - Added recognition for Linux Mint 19.2 "Tina".  Not tested yet for dependency support.
 
