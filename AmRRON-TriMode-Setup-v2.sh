@@ -254,7 +254,7 @@ $var25 RIGCTLD $var26 \
 $var4 ARDOPC $var5 \
 $var15 ARDOP_GUI $var16 \
 $var6 PAT $var7 \
---width=250 --height=200 >> /tmp/process-status || exit 0
+--width=250 --height=250 >> /tmp/process-status || exit 0
 
 
 
