@@ -658,6 +658,10 @@ function easy_button() {
 ${c} ${r} ||
         { selection_dialogs; }
 
+ if ! hash socat 2>/dev/null; then
+     sudo apt install -y socat
+ fi
+
 yad --center --wrap --title="ARDOP Location" --text="Please answer the following selections:" \
 --image=/tmp/banner.png \
 --form --separator="," --item-separator="," --align=left \
