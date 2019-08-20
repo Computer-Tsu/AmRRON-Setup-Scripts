@@ -587,9 +587,9 @@ echo "Tri-Mode has been configured.
 Procedure:
 
 1. Launch FLRIG, configure transceiver for your setup
-2. Launch Ardop-status app.
-3. Enable RIGTLD and PAVUCONTROL, select Toggle, they should now have PID's listed.
-4. Now you can now enable ARDOPC and ARDOP_GUI.
+2. Launch the ardop-status app.
+3. Enable RIGTLD and PAVUCONTROL, select Toggle. They should now have PID's listed.
+4. You can now enable ARDOPC and ARDOP_GUI.
 
 *NOTE* If you wish to use PAT you must first detach the TNC from ARIM before loading PAT." | yad --image=/tmp/banner.png \
 --text-info --center --button="gtk-ok:0" \
