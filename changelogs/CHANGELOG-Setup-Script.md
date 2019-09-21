@@ -1,3 +1,6 @@
+# Version 0.5.9
+ - Added Security Tools - GNU Privacy Assist
+
 # Version 0.5.8
  - Added Security Tools - GTK Hash
 
