@@ -1,3 +1,6 @@
+# Version 0.5.8
+ - Added Security Tools - GTK Hash
+
 # Version 0.5.7
  - Added Other Tools - VIM and Filezilla
 
