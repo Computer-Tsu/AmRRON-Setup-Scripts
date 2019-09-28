@@ -15,6 +15,12 @@ if ! hash rpl 2>/dev/null; then
 	sudo apt -y install rpl ||  { echo "The package rpl is needed for this script and failed to install.  Try sudo apt install rpl."; exit 1; }
 fi
 
+### Check for yad installed and install if needed 
+
+if ! hash yad 2>/dev/null; then
+	sudo apt -y install yad || { echo "The package yad is needed for this script and failed to install. Try sudo apt install yad."; exit 1; }
+fi
+
 # Find the screen size. Will default to 800x480 if it can not be detected.
 function set_screen_size() {
 screen_size=$(xdpyinfo | grep dimensions | \
