@@ -1,3 +1,8 @@
+# Version 0.5.9.3
+ - Fixed Electrum version check / install issue
+ - Changed to pulling images from local git cloned directory instead of pulling from web each run.
+ - Added Bitcoin / Monero donate option to allow users to support development costs.
+
 # Version 0.5.9.2
  - Cleaned up some formatting issues.
  - fixing conky ARDOP indication for Raspbian.
