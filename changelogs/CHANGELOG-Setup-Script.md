@@ -1,3 +1,11 @@
+# Version 0.5.9.2
+ - Cleaned up some formatting issues.
+ - fixing conky ARDOP indication for Raspbian.
+
+# Version 0.5.9.1
+ - Updated JS8Call function to pull more accurate download links when changed.
+ - Initial version checking changed for two digit version as currently listed on the website.  Will need to make more flexible.
+
 # Version 0.5.9
  - Added Security Tools - GNU Privacy Assist
 
