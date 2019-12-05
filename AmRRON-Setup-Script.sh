@@ -3717,8 +3717,8 @@ exit 1
 ################################################################################
 
 set_screen_size
-#check_installed_programs
-#query_updates
+check_installed_programs
+query_updates
 primer_menu
 notify_sources_menu
 system_update_menu
