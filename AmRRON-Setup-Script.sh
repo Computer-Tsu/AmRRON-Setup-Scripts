@@ -2231,7 +2231,7 @@ sed -i '/own_window_argb_visual/d' $HOME/.conkyrc ||
 sed -i s/'desktop'/'normal'/ $HOME/.conkyrc ||
         { ERRCODE="Failed to change own_window_type to normal for raspbian stability."; errors; return; }
 
-sed -i s/'ardopc'/'piardop'/ $HOME/.conkyrc ||
+sed -i s/'ardopc'/'piardopc'/ $HOME/.conkyrc ||
         { ERRCODE="Failed to change ardopc to piardop for raspbian status."; errors; return; }
 fi
 
