@@ -2443,6 +2443,7 @@ NEWVC_lower=$(echo $NEWVC | tr '[:upper:]' '[:lower:]')
   fi
 
   VCFILE=$(echo $VCLINK | awk -F '/' '{print $9}')
+  VCFILE_name=$(echo $VCFILE | awk -F '.tar.bz2' '{print $1}')
 
 
     cd $SECDIR && wget -N ${VCLINK} ||
@@ -3572,12 +3573,10 @@ cleanupyad
 TITLE="Veracrypt Raspbian"
 TEXT="Version 1.0f-1 has been downloaded.
 
-Veracrypt has not released an ARM compatible version since 1.21.
-
 You will have to complete installation once this installer exits.
 
 You can do this by navigating to $SECDIR and executing \
-${VCFILE}."
+${VCFILE_name}."
 cleanupyad
 
   else
