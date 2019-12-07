@@ -1158,7 +1158,7 @@ function voacap_install() {
 
 
 	sudo apt-get -y install yelp python3-gi python3-gi-cairo rarian-compat gnome-doc-utils \
-pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev ||
+pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev gettext ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
 	cd $USERDIR && wget -N www.qsl.net/hz1jw/pythonprop/downloads/pythonprop-0.28.tar.gz ||
