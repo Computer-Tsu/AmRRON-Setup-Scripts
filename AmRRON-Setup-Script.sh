@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.5.9.4  ########################
+########################  AmRRON Setup Script v0.6.0    ########################
 ########################        Created by TB-14        ########################
-########################          05 DEC 2019           ########################
+########################          07 DEC 2019           ########################
 ################################################################################
 ################################################################################
 #
@@ -1156,8 +1156,8 @@ function voacap_install() {
 	makeitshfbc ||
                 { ERRCODE="VOACAPL makeitshfbc failed"; errors; return; }
 
-
-	sudo apt-get -y install yelp python3-gi python3-gi-cairo rarian-compat gnome-doc-utils \
+#Removed rarian-compat dependency for testing with 19.10.
+	sudo apt-get -y install yelp python3-gi python3-gi-cairo gnome-doc-utils \
 pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev gettext ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
@@ -2463,6 +2463,10 @@ fi
         echo vc >> /tmp/cleanup
       
 	else
+
+	sudo apt-get install -y libwxgtk3.0-gtk3-0v5 ||
+	{ ERRCODE="Failed to get dependencies for Veracrypt"; errors; return; }
+
         sudo dpkg -i ${VCFILE} ||
 	{ ERRCODE="Failed to install Veracrypt"; errors; return; }
    fi
