@@ -2440,7 +2440,12 @@ NEWVC_lower=$(echo $NEWVC | tr '[:upper:]' '[:lower:]')
 
   fi
 
+if [[ ${PLAT} = "Raspbian" ]]; then
   VCFILE=$(echo ${VCLINK} | awk -F '/' '{print $9}')
+	else
+VCFILE=$(echo ${VCLINK} | awk -F '/' '{print $8}')
+fi
+
   VCFILE_name=$(echo ${VCFILE} | awk -F '.tar.bz2' '{print $1}')
 
 
