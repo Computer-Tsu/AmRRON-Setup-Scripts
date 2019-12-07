@@ -2440,8 +2440,8 @@ NEWVC_lower=$(echo $NEWVC | tr '[:upper:]' '[:lower:]')
 
   fi
 
-  VCFILE=$(echo $VCLINK | awk -F '/' '{print $9}')
-  VCFILE_name=$(echo $VCFILE | awk -F '.tar.bz2' '{print $1}')
+  VCFILE=$(echo ${VCLINK} | awk -F '/' '{print $9}')
+  VCFILE_name=$(echo ${VCFILE} | awk -F '.tar.bz2' '{print $1}')
 
 
     cd $SECDIR && wget -N ${VCLINK} ||
@@ -2449,7 +2449,7 @@ NEWVC_lower=$(echo $NEWVC | tr '[:upper:]' '[:lower:]')
 
 	if [[ ${PLAT} = "Raspbian" ]]; then
 
-	tar xvf $VCFILE && rm $VCFILE ||
+	tar xvf ${VCFILE} && rm ${VCFILE} ||
         { ERRCODE="Failed to extract Veracrypt"; errors; return; }
 
         rm *-console-arm ||
