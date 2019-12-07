@@ -1,3 +1,8 @@
+# Version 0.6.0
+ - Changed build dependencies for FLDIGI suite and HAMLIB.  This no longer requires enabling source code repositories.  That menu has been disabled for now and will be removed after further testing.
+ - JS8Call dependencies not compatible with Ubuntu 19.10 at this time.
+ - VOACAP Pythonprop GUI dependencies not compatible with Ubuntu 19.10 at this time.
+
 # Version 0.5.9.3
  - Fixed Electrum version check / install issue
  - Changed to pulling images from local git cloned directory instead of pulling from web each run.
