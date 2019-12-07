@@ -1156,8 +1156,8 @@ function voacap_install() {
 	makeitshfbc ||
                 { ERRCODE="VOACAPL makeitshfbc failed"; errors; return; }
 
-#Removed rarian-compat dependency for testing with 19.10.
-	sudo apt-get -y install yelp python3-gi python3-gi-cairo gnome-doc-utils \
+
+	sudo apt-get -y install yelp python3-gi python3-gi-cairo rarian-compat gnome-doc-utils \
 pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev gettext ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
