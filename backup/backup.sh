@@ -2,6 +2,9 @@
 NOW=$(date +"%m-%d-%Y")
 FILE="backup.$NOW.tar.bz"
 
+clear
+echo
+echo
 echo "This script will backup the files and directories listed in $HOME/setup-scripts/backup/backup-list.txt"
 echo
 echo "The resulting compressed .tar.bz file can be used to restore most of your system's configuration settings after a fresh install."
