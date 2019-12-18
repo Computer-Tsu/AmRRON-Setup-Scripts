@@ -27,7 +27,7 @@ case $yn in
 		echo 
 		echo
 		sleep 2
-		tar -xvjf $FILE -C /tmp/testing || echo "A problem occured while extracting your backup"
+		tar -xvjf $FILE -C / || echo "A problem occured while extracting your backup"
 		echo
 		echo "${1} has been restored"
 		echo
