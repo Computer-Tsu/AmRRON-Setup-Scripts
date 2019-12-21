@@ -17,4 +17,3 @@
 /home/pi/.flrig/
 /home/pi/.gnupg/
 /home/pi/.gtktermrc
-/home/pi/YAAC/
