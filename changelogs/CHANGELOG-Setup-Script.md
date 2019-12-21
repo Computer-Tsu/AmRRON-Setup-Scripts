@@ -1,3 +1,9 @@
+# Version 0.6.1
+ - Re-enabled YAAC 
+ - Fixed typos and formatting.
+ - Fixed error not displaying PyBitmessage instructions
+ - Added note in CLI if no failures found instead of "no such file"
+
 # Version 0.6.0
  - Changed build dependencies for FLDIGI suite and HAMLIB.  This no longer requires enabling source code repositories.  That menu has been disabled for now and will be removed after further testing.
  - JS8Call dependencies not compatible with Ubuntu 19.10 at this time.
