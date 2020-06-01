@@ -3095,13 +3095,13 @@ SWAPFILE=/etc/dphys-swapfile
 
 CURRENTSWAPSIZE=$(cat $SWAPFILE | grep CONF_SWAPSIZE= | awk -F "=" '{print $2}')
 
-if [[ $CURRENTSWAPSIZE -lt 500 ]]; then
+if [[ $CURRENTSWAPSIZE -lt 2000 ]]; then
 
     echo "Some users have found that increasing the swap size may help prevent crashing during compiling of FLDIGI.
 
 Your current swapfile size is $CURRENTSWAPSIZE.
 
-500 is recommended.
+2000 is recommended.
 
 A reboot will be required before continuing." | yad \
  --image=$DIR/images/corps-icon.png \
@@ -3129,7 +3129,7 @@ ${r} ${c}
 		yad --image=$DIR/images/corps-icon.png --center --button="gtk-ok:0" --title "Exit Selected" --text "Exiting installer now" ${r} ${c}
 		exit 1
     elif [[ $rc == 0 ]]; then
-        sudo sed -i s/CONF_SWAPSIZE=${CURRENTSWAPSIZE}/CONF_SWAPSIZE=500/g $SWAPFILE && \
+        sudo sed -i s/CONF_SWAPSIZE=${CURRENTSWAPSIZE}/CONF_SWAPSIZE=2000/g $SWAPFILE && \
             yad --image=$DIR/images/corps-icon.png \
             --center \
 	    --title="Swap Size" \
