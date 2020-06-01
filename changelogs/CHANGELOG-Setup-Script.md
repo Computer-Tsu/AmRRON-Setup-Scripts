@@ -1,3 +1,6 @@
+# Version 0.6.2
+ - Increased swap size to 2000 due to increasing demand by FLDIGI.
+
 # Version 0.6.1
  - Re-enabled YAAC 
  - Fixed typos and formatting.
