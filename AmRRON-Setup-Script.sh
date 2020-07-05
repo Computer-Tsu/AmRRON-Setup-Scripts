@@ -500,7 +500,7 @@ tested.\n\nThis installer has been tested on Raspbian Stretch, Ubuntu \
   fi
 
   case ${PLAT} in
-    Ubuntu|Raspbian|Debian|LinuxMint|PureOS)
+    Ubuntu|Raspbian|Debian|LinuxMint|PureOS|Linuxmint)
       case ${OSCN} in
         trusty|xenial|bionic|cosmic|disco|eoan|focal|jessie|stretch|buster|sara|serena|sonya|sylvia|tara|tessa|tina|tricia|ulyana|amber)
           ;;
