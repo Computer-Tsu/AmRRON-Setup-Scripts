@@ -1323,7 +1323,7 @@ if [[ ${PLAT} = "Raspbian" ]]; then
 			 elif [[ $OSCN =~ (sara|serena|sonya|sylvia|trusty|xenial) ]]; then
 			js8call_link=$(curl -s http://files.js8call.com/latest.html | grep -o "http://files.js8call.com/[0-9].[0-9].[0-9]/js8call_[0-9].[0-9].[0-9]_16.04_amd64.deb" | head -n 1)
 			 elif [[ $OSCN =~ (eoan|focal|amber|ulyana) ]]; then
-			{ echo js8call_os >> /tmp/cleanup; return; }
+			js8call_link=$(curl -s http://files.js8call.com/latest.html | grep -o "http://files.js8call.com/[0-9].[0-9].[0-9]/js8call_[0-9].[0-9].[0-9]_20.04_amd64.deb" | head -n 1)
 			fi
 		else
 			js8call_link=$(curl -s http://files.js8call.com/latest.html | grep -o "http://files.js8call.com/[0-9].[0-9].[0-9]/js8call_[0-9].[0-9].[0-9]_i386.deb" | head -n 1)
