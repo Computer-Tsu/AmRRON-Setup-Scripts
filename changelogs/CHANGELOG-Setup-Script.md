@@ -1,3 +1,7 @@
+# Version 0.6.6
+ - Changed KeepassXC on pi install to use snap installation.
+ - Corrected Electrum download link.
+
 # Version 0.6.5
  - Fixed more issues with Veracrypt.  Now installs current version properly.
  - Added dependency for Chirp
