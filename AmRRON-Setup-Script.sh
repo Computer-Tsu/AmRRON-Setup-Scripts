@@ -2423,7 +2423,7 @@ NEWVC_lower=$(echo $NEWVC | tr '[:upper:]' '[:lower:]')
 
   if [[ ${PLAT} = "Raspbian" ]]; then
     
-    VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC_lower}/+download/veracrypt-${NEWVC_lower}-Debian-10-armhf.deb"
+    VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC_lower}/+download/veracrypt-${NEWVC}-Debian-10-armhf.deb"
     
   elif [[ $OSCN =~ (eoan|focal|amber|ulyana) ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC_lower}/+download/veracrypt-${NEWVC}-Ubuntu-19.10-amd64.deb"
@@ -2869,7 +2869,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "PFE" "Paranoia Tools File Encrypter.  Encrypt/Decrypt messages and perform Steganography" "${PTEVER}" \
  false "GTKHASH" "GTK based file hash tool" "${GTKHASHVER}" \
  false "GPA" "GNU Privacy Assist Key Manager" "${GPAVER}" \
- false "VERACRYPT" "Disk/File Encryption. $NEWVC available for Linux. 1.0f-1 available for Raspberry Pi." "" \
+ false "VERACRYPT" "Disk/File Encryption. $NEWVC" "" \
  false "BITMESSAGE" "Bitmessage secure decentralized email" "" \
  false "HARDEN_SSH" "Change folder permissions and provide SSH tips document." "" \
  false "WIFI-DISABLE" "Disable WiFi -- Raspberry Pi 3 ONLY" "" \
@@ -3576,33 +3576,33 @@ cleanupyad
 
 	;;
 
-	vc)
+#	vc)
 
-    if [[ ${PLAT} = "Raspbian" ]]; then
+#    if [[ ${PLAT} = "Raspbian" ]]; then
+#
+#TITLE="Veracrypt Raspbian"
+#TEXT="Version 1.0f-1 has been downloaded.
+#
+#You will have to complete installation once this installer exits.
+#
+#You can do this by navigating to $SECDIR and executing \
+#${VCFILE_name}."
+#cleanupyad
+#
+# else
 
-TITLE="Veracrypt Raspbian"
-TEXT="Version 1.0f-1 has been downloaded.
+#TITLE="Veracrypt Install"
+#TEXT="Version $NEWVC has been downloaded and extracted.
+#
+#You will have to complete installation once this installer exits.
+#
+#You can do this by navigating to the $SECDIR and executing \
+#veracrypt-$NEWVC-setup-gui-$VCSYS"
+#    cleanupyad
+#
+# fi
 
-You will have to complete installation once this installer exits.
-
-You can do this by navigating to $SECDIR and executing \
-${VCFILE_name}."
-cleanupyad
-
-  else
-
-TITLE="Veracrypt Install"
-TEXT="Version $NEWVC has been downloaded and extracted.
-
-You will have to complete installation once this installer exits.
-
-You can do this by navigating to the $SECDIR and executing \
-veracrypt-$NEWVC-setup-gui-$VCSYS"
-    cleanupyad
-
-  fi
-
-  	;;
+#  	;;
 
 	raspapsetup)
 
