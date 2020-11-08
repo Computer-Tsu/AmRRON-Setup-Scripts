@@ -1,3 +1,11 @@
+# Version 0.6.4
+ - Fixed fail to compile for Direwolf
+ - Fixed Keepassxc cmake failure due to dependencies.  Still not fully operational
+ - Fixed Veracrypt broken link.
+
+# Version 0.6.3
+ - Hardcoded Version for Hamlib 4.0-rc2
+
 # Version 0.6.2
  - Increased swap size to 2000 due to increasing demand by FLDIGI.
 
