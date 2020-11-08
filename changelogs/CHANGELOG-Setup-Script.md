@@ -1,3 +1,7 @@
+# Version 0.6.5
+ - Fixed more issues with Veracrypt.  Now installs current version properly.
+ - Added dependency for Chirp
+
 # Version 0.6.4
  - Fixed fail to compile for Direwolf
  - Fixed Keepassxc cmake failure due to dependencies.  Still not fully operational
