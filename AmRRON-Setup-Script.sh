@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.6.2    ########################
+########################  AmRRON Setup Script v0.6.3    ########################
 ########################        Created by TB-14        ########################
-########################           31 May 20            ########################
+########################           06 NOV 20            ########################
 ################################################################################
 ################################################################################
 #
@@ -58,10 +58,6 @@ sudo apt-get -y install yad ||
 { echo "Yad install failed.  Yad is required to run this installer.  Please install yad and try again or check your internet connection."; exit 1; }
 
 fi
-
-#Lets grab the AmRRON Banner.
-#wget -N http://s9756.storage.proboards.com/5619756/a/KWTGc2YscxSclVEeB5jD.png -O $DIR/images/corps-icon.png
-
 
 # Find the screen size. Will default to 800x480 if it can not be detected.
 function set_screen_size() {
@@ -324,6 +320,8 @@ grep -o https://downloads.sourceforge.net/project/hamlib/hamlib/[0-9].[0-9] | \
 head -n 1 | awk -F "/" '{print $7}')
 if [[ $NEWHAMLIB == "" ]]; then
 	NEWHAMLIB="SERVER DOWN"
+	else
+	NEWHAMLIB="4.0~rc2"
 fi
 
 
