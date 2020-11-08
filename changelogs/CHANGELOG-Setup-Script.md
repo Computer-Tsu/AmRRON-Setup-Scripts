@@ -1,3 +1,6 @@
+# Version 0.6.7
+ - Added required dependency for Electrum.
+ 
 # Version 0.6.6
  - Changed KeepassXC on pi install to use snap installation.
  - Corrected Electrum download link.

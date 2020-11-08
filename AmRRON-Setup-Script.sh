@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.6.6    ########################
+########################  AmRRON Setup Script v0.6.7    ########################
 ########################        Created by TB-14        ########################
 ########################           08 NOV 20            ########################
 ################################################################################
@@ -1956,7 +1956,7 @@ fi
 
       if [[ $OSCN =~ (tara|tessa|tina|tricia|bionic|cosmic|disco|eoan|focal|buster|amber|ulyana) ]]; then
         echo "Getting dependencies"
-        sudo apt-get install -y python3-setuptools python3-pyqt5 python3-pip ||
+        sudo apt-get install -y python3-setuptools python3-pyqt5 python3-pip libsecp256k1-dev ||
 	{ ERRCODE="Failed to get dependencies for Electrum"; errors; return; }
 
         sudo python3 -m pip install https://download.electrum.org/$NEWELECTRUM/\
