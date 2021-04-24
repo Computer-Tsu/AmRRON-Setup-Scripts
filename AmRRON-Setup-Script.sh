@@ -2040,7 +2040,7 @@ ${goto 175}${tztime America/New_York %A %m-%d-%y}\
 ${alignr}${tztime Zulu %A %m-%d-%y}
 
 $alignc ${font Roboto:style=Medium:pixelsize=35} ${color grey}\
-${color D4AF37} BTC: ${execi 60 echo -n "$" ; curl -s https://api.coinbase.com/v2/prices/spot?currency=USD | grep -o [0-9][0-9][0-9][0-9].[0-9][0-9]}
+${color D4AF37} BTC: ${execi 60 echo -n "$" ; curl -s https://api.coinbase.com/v2/prices/spot?currency=USD | grep -o [0-9][0-9][0-9][0-9][0-9].[0-9][0-9]}
 #Uptime:$color $uptime
 ${color1}${font Roboto Mono:style=Bold}\
 SYSTEM$color $hr\
