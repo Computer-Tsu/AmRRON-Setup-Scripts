@@ -1,3 +1,6 @@
+# Version 0.6.8
+ - Returned Hamlib to version checking after patch for last RC.  Should again update appropriately.
+
 # Version 0.6.7
  - Added required dependency for Electrum.
  
