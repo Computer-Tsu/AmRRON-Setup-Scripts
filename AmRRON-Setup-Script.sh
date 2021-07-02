@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.6.8    ########################
+########################  AmRRON Setup Script v0.6.9    ########################
 ########################        Created by TB-14        ########################
-########################           24 APR 21            ########################
+########################           02 Jul 21            ########################
 ################################################################################
 ################################################################################
 #
@@ -427,7 +427,7 @@ if [[ $NEWARDOP == "" ]]; then
 fi
 
 
-NEWWSJTX=$(curl -s http://physics.princeton.edu/pulsar/K1JT/wsjtx.html | grep -o "wsjtx_[0-9].[0-9].[0-9]*" | awk -F "_" '{print $2}' | head -n 1)
+NEWWSJTX=$(curl -s https://physics.princeton.edu/pulsar/K1JT/wsjtx.html | grep -o "wsjtx_[0-9].[0-9].[0-9]*" | awk -F "_" '{print $2}' | head -n 1)
 
 NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep "<strong>" | grep -o [0-9].[0-9])
 
@@ -1238,7 +1238,7 @@ fi
 			{ ERRCODE="Failed to get dependencies for WSJTX"; errors; return; }
 
 
-			cd $USERDIR && wget -N http://physics.princeton.edu/pulsar/K1JT/wsjtx_${NEWWSJTX}_${SYS}.deb ||
+			cd $USERDIR && wget -N https://physics.princeton.edu/pulsar/K1JT/wsjtx_${NEWWSJTX}_${SYS}.deb ||
 			{ ERRCODE="Failed to download WSJTX"; errors; return; }
 
 			sudo dpkg -i wsjtx_${NEWWSJTX}_${SYS}.deb ||

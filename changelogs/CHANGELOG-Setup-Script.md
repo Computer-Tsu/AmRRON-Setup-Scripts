@@ -1,3 +1,7 @@
+# Version 0.6.9
+ - Corrected wsjt-x address from http to https
+ - Added libudev-dev as fldigi dependency per merge request.
+
 # Version 0.6.8
  - Returned Hamlib to version checking after patch for last RC.  Should again update appropriately.
 
