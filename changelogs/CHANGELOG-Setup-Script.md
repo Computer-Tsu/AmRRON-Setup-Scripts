@@ -1,5 +1,8 @@
 # Version 0.7.0
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
+ - Changed gfortran3 dep to gfortran5 wsjtx
+ - Changed piardopc to pull from archived working version
+ - Changed hamlib deps to only libusb
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https

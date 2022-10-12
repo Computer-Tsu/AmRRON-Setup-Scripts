@@ -581,7 +581,8 @@ if [[ -d $USERDIR/hamlib-$NEWHAMLIB ]]; then
 
 else
 # tcl8.5-dev libsigc++-1.2-dev, Trying libsigc++-2.0-dev tcl8.6-dev
-sudo apt-get install -y cmake build-essential libusb-1.0-0.dev libltdl-dev libusb-1.0-0 libhamlib-utils libsamplerate0 libsamplerate0-dev libsigx-2.0-dev libsigc++-2.0-dev libpopt-dev tcl8.6-dev libspeex-dev libasound2-dev alsa-utils libgcrypt20-dev libpopt-dev libfltk1.3-dev libpng++-dev portaudio19-dev libpulse-dev libportaudiocpp0 libsndfile1-dev ||
+#sudo apt-get install -y cmake build-essential libusb-1.0-0.dev libltdl-dev libusb-1.0-0 libhamlib-utils libsamplerate0 libsamplerate0-dev libsigx-2.0-dev libsigc++-2.0-dev libpopt-dev tcl8.6-dev libspeex-dev libasound2-dev alsa-utils libgcrypt20-dev libpopt-dev libfltk1.3-dev libpng++-dev portaudio19-dev libpulse-dev libportaudiocpp0 libsndfile1-dev ||
+sudo apt-get install -y libusb-1.0-0.dev libusb-1.0-0 ||
 { ERRCODE="Failed to build dependencies for Hamlib"; errors; return; }
 
 cd $USERDIR && wget -N https://sourceforge.net/projects/hamlib/files/hamlib/${NEWHAMLIB}/hamlib-${NEWHAMLIB}.tar.gz ||
@@ -769,9 +770,10 @@ function ardop_install() {
      				  { ERRCODE="Failed to create backup of current ardop file"; errors; return; }
                     	fi
 
-			echo "Downloading current $ARDOP version."
-                    	wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
-wiseman/Downloads/Beta/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+			echo "Copying archived working $ARDOP version from "$DIR"/Files/piardopc."
+                    	#wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
+#wiseman/Downloads/Beta/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+			cp $DIR/Files/piardopc $ARDOPDIR/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
                     		{ ERRCODE="Failed to download ardop"; errors; return; }
 
 
@@ -1240,7 +1242,7 @@ fi
 
 			echo "Getting dependencies"
         		sudo apt-get -y install libqt5multimedia5-plugins libqt5serialport5 libqt5printsupport5 \
-			libqt5sql5-sqlite libfftw3-single3 libgfortran3 ||
+			libqt5sql5-sqlite libfftw3-single3 libgfortran5 ||
 			{ ERRCODE="Failed to get dependencies for WSJTX"; errors; return; }
 
 
