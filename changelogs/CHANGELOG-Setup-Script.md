@@ -3,6 +3,7 @@
  - Changed gfortran3 dep to gfortran5 wsjtx
  - Changed piardopc to pull from archived working version
  - Changed hamlib deps to only libusb
+ - updated fldigi deps
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
