@@ -1,3 +1,6 @@
+# Version 0.7.0
+ - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
+
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
  - Added libudev-dev as fldigi dependency per merge request.
