@@ -4,6 +4,8 @@
  - Changed piardopc to pull from archived working version
  - Changed hamlib deps to only libusb
  - updated fldigi deps
+ - modified more deps, fixed error reporting issue.
+ - Changed Chirp Install to be from snap.
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
