@@ -9,6 +9,7 @@
  - Changed swap file check to only check if less than 3GB RAM.
  - Fixed Veracrypt for Buster / Bullseye
  - Fixed version checking errors for ARDOP / Veracrypt / ARDOP GUI
+ - Disabled WSJTX / VOACAP
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
