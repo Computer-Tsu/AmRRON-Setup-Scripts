@@ -1,4 +1,4 @@
-# Version 0.7.0
+# Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
  - Changed gfortran3 dep to gfortran5 wsjtx
  - Changed piardopc to pull from archived working version
@@ -7,6 +7,8 @@
  - modified more deps, fixed error reporting issue.
  - Changed Chirp Install to be from snap.
  - Changed swap file check to only check if less than 3GB RAM.
+ - Fixed Veracrypt for Buster / Bullseye
+ - Fixed version checking errors for ARDOP / Veracrypt / ARDOP GUI
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
