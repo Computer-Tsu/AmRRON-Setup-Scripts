@@ -6,6 +6,7 @@
  - updated fldigi deps
  - modified more deps, fixed error reporting issue.
  - Changed Chirp Install to be from snap.
+ - Changed swap file check to only check if less than 3GB RAM.
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
