@@ -10,6 +10,7 @@
  - Fixed Veracrypt for Buster / Bullseye
  - Fixed version checking errors for ARDOP / Veracrypt / ARDOP GUI
  - Disabled WSJTX / VOACAP
+ - Changed JS8 to source install
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https

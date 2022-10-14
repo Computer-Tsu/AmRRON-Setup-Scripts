@@ -1322,7 +1322,7 @@ function amrronforms_install() {
  }
 
 
-function js8call_install() {
+function js8call_install_old() {
 #if [[ ${PLAT} = "Raspbian" ]]; then
 #			SYS=$"armhf"
 #		elif [[ $(uname -m) = x86_64 ]]; then
@@ -1364,6 +1364,31 @@ js8call_deb=$(echo ${js8call_link} | awk -F "/" '{print $5}')
 sudo dpkg -i $USERDIR/$js8call_deb ||
        { ERRCODE="Failed to install JS8Call"; errors; return; }
 
+
+
+}
+
+function js8call_install() {
+
+
+  sudo apt-get install -y build-essential gfortran autoconf automake libtool cmake git asciidoctor libfftw3-dev qtdeclarative5-dev texinfo libqt5multimedia5 libqt5multimedia5-plugins qtmultimedia5-dev libusb-1.0.0-dev libqt5serialport5-dev asciidoc libudev-dev
+
+  JS8PKG=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//')
+  JS8VERSION=$(echo $JS8PKG | sed 's/js8call-//;s/.tgz.*$//')
+  
+  JS8DIR=
+
+  mkdir -p   wget -P $USERDIR/ -N http://files.js8call.com/$JS8VERSION/$JS8PKG ||
+        { ERRCODE="Failed to download JS8Call"; errors; return; }
+  tar -xvf $JS8PKG
+  rm $JS8PKG
+  cd ${BUILDDIR}/js8call
+  echo "#################"
+  echo "Compiling JS8Call"
+  echo "#################"
+  cmake -D CMAKE_INSTALL_PREFIX=$HOME/Downloads/js8call
+  cmake --build . -- -j4
+  sudo cp js8 js8call /usr/local/bin
 
 
 }
