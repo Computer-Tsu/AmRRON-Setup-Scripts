@@ -1,5 +1,8 @@
 # Tri-Mode Setup Changelog
 
+# Version 0.6.2
+ - Updated OS support list
+
 # Version 0.6.1
  - Changed to pull Corps icon from local instead of the web.
 
