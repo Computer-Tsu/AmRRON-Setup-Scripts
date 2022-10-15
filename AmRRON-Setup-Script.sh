@@ -834,7 +834,7 @@ fi
 
       }
 
-function ardop_install_old() {
+function ardop_install() {
 
     ARDOPDIR=$USERDIR/ARDOP
 
