@@ -1,3 +1,10 @@
+# Version 0.7.1
+ - Mint 21 tweaks
+ - ARDOPC file instead of from source
+ - remove snap restriction
+ - ARDOP GUI deps
+ - Fix Veracrypt links.
+
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
  - Changed gfortran3 dep to gfortran5 wsjtx
