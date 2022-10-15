@@ -930,16 +930,9 @@ else
 		{ ERRCODE="Failed to get dependencies for ARDOP_GUI"; errors; return; }
 
                wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
-wiseman/Downloads/Beta/ARDOP_GUI.zip && unzip -d $ARDOPDIR/ardop_gui-source $ARDOPDIR/ARDOP_GUI.zip && rm $ARDOPDIR/ARDOP_GUI.zip ||
-                    		{ ERRCODE="Failed to download  and extract ardop_gui source code"; errors; return; }
-		cd $ARDOPDIR/ardop_gui-source && qmake && make ||
-			{ ERRCODE="Failed to compile ardop_gui source code"; errors; return; }
-
-		mv $ARDOPDIR/ardop_gui-source/ARDOP_GUI $USERDIR/ARDOP/ ||
-			{ ERRCODE="Failed to move ardop_gui to $ARDOPDIR"; errors; return; }
-
-		rm -r $ARDOPDIR/ardop_gui-source/ ||
-			{ ERRCODE="Failed to remove ARDOP_GUI source code directory"; errors; return; }
+wiseman/Downloads/Beta/$ARDOPGUI && chmod +x $ARDOPDIR/$ARDOPGUI ||
+                        { ERRCODE="Failed to download ardop_gui"; errors; return; }
+		
 
 fi
 
