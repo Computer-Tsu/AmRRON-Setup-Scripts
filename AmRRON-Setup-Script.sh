@@ -152,7 +152,11 @@ fi
 if hash chirpw 2>/dev/null; then
     CHIRP=$(chirpw --version | awk -F 'daily-' '{print $2}' | head -c 8)
         else
+          if hash chirp-snap 2>/dev/null; then
+            CHIRP=$(chirp-snap --version | awk -F 'daily-' '{print $2}' | head -c 8)
+            else
             CHIRP="NOT INSTALLED"
+          fi
 fi
 
 if hash electrum 2>/dev/null; then
