@@ -11,6 +11,10 @@
  - Fixed version checking errors for ARDOP / Veracrypt / ARDOP GUI
  - Disabled WSJTX / VOACAP
  - Changed JS8 to source install
+ - Fixed Veracrypt version check formatting
+ - Changed ublox gpsd deps
+ - disabled bitmessage install
+ - tweaked JS8 install function
 
 # Version 0.6.9
  - Corrected wsjt-x address from http to https
