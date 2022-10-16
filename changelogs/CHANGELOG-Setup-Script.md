@@ -4,6 +4,8 @@
  - remove snap restriction
  - ARDOP GUI deps
  - Fix Veracrypt links.
+ - fixed missing sudo for snap block
+ - Fixed electrum check for python3
 
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
