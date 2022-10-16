@@ -3523,7 +3523,7 @@ cat /tmp/results | yad --text-info --center \
   	FINDARDOP) echo "Getting KM4ACK's find ardop tools."
    		getardoptools_install
    		;;
-	VOACAP) echo "VOACAP Propagation tool disabled."
+	VOACAP) echo "VOACAP Propagation tool."
    		voacap_install
    		;;
 	CHIRP) echo "Updating Chirp"
