@@ -6,6 +6,7 @@
  - Fix Veracrypt links.
  - fixed missing sudo for snap block
  - Fixed electrum check for python3
+ - fixed gpsd deps check for Deb 10 / Deb 11 systems
 
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit

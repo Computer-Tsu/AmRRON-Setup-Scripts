@@ -1468,8 +1468,14 @@ function ublox_gps_setup() {
 #Deps from Debian 10
 #sudo apt-get -y install gpsd gpsd-clients python-gps chrony ||
 
-sudo apt install -y gpsd gpsd-clients gpsd-tools chrony ||
-       { ERRCODE="Failed to install gpsd gpsd-clients python-gps chrony packages"; errors; return; }
+if apt-cache show gpsd-tools; then
+  GPSDEP=gpsd-tools
+else
+  GPSDEP=python-gps
+fi
+
+sudo apt install -y gpsd gpsd-clients $GPSDEP chrony ||
+       { ERRCODE="Failed to install gpsd related packages"; errors; return; }
 
 if [[ -f /etc/default/gpsd ]]; then
 
@@ -2101,7 +2107,7 @@ fi
 
         sudo python3 -m pip install https://download.electrum.org/$NEWELECTRUM/\
 Electrum-${NEWELECTRUM}.tar.gz ||
-        { ERRCODE="Failed to install Electrum"; errors; return; }
+        { ERRCODE="Failed to install Electrum.  Likely due to running older OS without python3 support."; errors; return; }
       else
         echo noelectrum >> /tmp/cleanup
       fi
