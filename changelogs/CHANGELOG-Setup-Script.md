@@ -12,6 +12,8 @@
  - Security tools version checking fixes.
  - More version checking and added space cleanup after compiling Radio tools.
  - Re-enabled VOACAP / WSJTX for testing
+ - WSJTX from source
+ - removed deps for voacap testing
 
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
