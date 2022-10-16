@@ -3464,7 +3464,7 @@ cat /tmp/results | yad --text-info --center \
    		garim_install
    		;;
 	WSJTX) echo "WSJTX not currently supported"
-		#wsjtx_install
+		wsjtx_install
 		;;
 	PULSE) echo "Installing pulseaudio suite"
 		pulse_audio_suite_install
@@ -3482,7 +3482,7 @@ cat /tmp/results | yad --text-info --center \
    		getardoptools_install
    		;;
 	VOACAP) echo "VOACAP Propagation tool disabled."
-   		#voacap_install
+   		voacap_install
    		;;
 	CHIRP) echo "Updating Chirp"
 		chirp_install
