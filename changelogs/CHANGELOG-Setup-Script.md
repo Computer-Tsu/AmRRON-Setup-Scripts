@@ -9,7 +9,8 @@
  - fixed gpsd deps check for Deb 10 / Deb 11 systems
  - Bitmessage enabled and distro check
  - Veracrypt version info in selection.
-
+ - Security tools version checking fixes.
+ 
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
  - Changed gfortran3 dep to gfortran5 wsjtx

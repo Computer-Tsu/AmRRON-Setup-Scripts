@@ -316,6 +316,12 @@ else
   VCVER="NOT INSTALLED"
 fi
 
+if hash pybitmessage; then
+  BMVER="INSTALLED"
+else
+  BMVER="NOT INSTALLED"
+fi
+
 }
 
 
@@ -3047,8 +3053,8 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "PFE" "Paranoia Tools File Encrypter.  Encrypt/Decrypt files" "${PFEVER}" \
  false "GTKHASH" "GTK based file hash tool" "${GTKHASHVER}" \
  false "GPA" "GNU Privacy Assist Key Manager" "${GPAVER}" \
- false "VERACRYPT" "Disk/File Encryption. $NEWVC" "$VCVER" \
- false "BITMESSAGE" "Bitmessage secure decentralized email" "" \
+ false "VERACRYPT" "Disk/File Encryption. $NEWVC" "${VCVER}" \
+ false "BITMESSAGE" "Bitmessage secure decentralized email" "${BMVER}" \
  false "HARDEN_SSH" "Change folder permissions and provide SSH tips document." "" \
  false "WIFI-DISABLE" "Disable WiFi -- Raspberry Pi 3 ONLY" "" \
  false "BT-DISABLE" "Disable Bluetooth -- Raspberry Pi 3 ONLY" "" \
