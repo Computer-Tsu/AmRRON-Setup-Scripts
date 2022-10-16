@@ -310,7 +310,7 @@ else
 	GPAVER="NOT INSTALLED"
 fi
 
-if has veracrypt 2>/dev/null; then
+if hash veracrypt 2>/dev/null; then
   VCVER=$(veracrypt --text --version | awk -F ' ' '{print $2}')
 else
   VCVER="NOT INSTALLED"
