@@ -14,7 +14,8 @@
  - Re-enabled VOACAP / WSJTX for testing
  - WSJTX from source
  - removed deps for voacap testing
-
+ - WSJTX version check
+ 
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
  - Changed gfortran3 dep to gfortran5 wsjtx
