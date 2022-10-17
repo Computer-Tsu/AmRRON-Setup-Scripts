@@ -640,10 +640,10 @@ fi
 
      else
 
-       if [[ ${PLAT} = "Raspbian" ]] &&  [[ `getconf LONG_BIT` = '64' ]]; then
-          LIBJPG=libjpeg62-turbo-dev
+       if apt-cache show libjpeg9-dev; then
+          LIBJPG=libjpeg9-dev 
             else
-          LIBJPG=libjpeg9-dev
+          LIBJPG=libjpeg62-turbo-dev
         fi
 
     echo "Installing / Updating FLDIGI version ${NEWFLDIGI}"
@@ -3910,7 +3910,7 @@ TEXT="JS8Call does not yet support Ubuntu 19.10."
 voacap_os)
 
 TITLE="VOACAPL pythonprop GUI Unsupported Operating System."
-TEXT="VOACAPL pythonprop GUI does not your OS."
+TEXT="VOACAPL pythonprop GUI does not support your OS."
     cleanupyad
 
     	;;

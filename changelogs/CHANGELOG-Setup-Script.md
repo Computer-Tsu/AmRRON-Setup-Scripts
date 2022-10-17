@@ -1,6 +1,6 @@
 # Version 0.7.2
  - FLDIGI raspbian 64bit check
-
+ - Fix 64bit check for diff OS based upon apt avaibility.
 
 # Version 0.7.1
  - Mint 21 tweaks
