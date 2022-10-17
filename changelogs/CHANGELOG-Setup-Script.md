@@ -4,6 +4,7 @@
  - Veracrypt 64bit check
  - FLDIGI 64bit fix
  - YAAC to jdk-11
+ - Changed Pi check from platform release to uname -m aarch64 check.
 
 # Version 0.7.1
  - Mint 21 tweaks
