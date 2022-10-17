@@ -1,3 +1,7 @@
+# Version 0.7.2
+ - FLDIGI raspbian 64bit check
+
+
 # Version 0.7.1
  - Mint 21 tweaks
  - ARDOPC file instead of from source
@@ -15,7 +19,8 @@
  - WSJTX from source
  - removed deps for voacap testing
  - WSJTX version check
- 
+ - Vanessa FLWRAP from repo due to compile error from source
+
 # Version 0.7.0 - Working
  - Working updates for current release 2022-09-22 Raspios Bullseye 32bit
  - Changed gfortran3 dep to gfortran5 wsjtx

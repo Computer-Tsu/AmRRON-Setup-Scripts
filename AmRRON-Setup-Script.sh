@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.1    ########################
+########################  AmRRON Setup Script v0.7.2    ########################
 ########################        Created by TB-14        ########################
 ########################           15 OCT 22            ########################
 ################################################################################
@@ -639,9 +639,16 @@ fi
     	echo "FLDIGI is already at the most current version"
 
      else
-          echo "Installing / Updating FLDIGI version ${NEWFLDIGI}"
+
+       if [[ ${PLAT} = "Raspbian" ]] &&  [[ `getconf LONG_BIT` = '64' ]]; then
+          LIBJPG=libjpeg62-turbo-dev
+            else
+          LIBJPG=libjpeg9-dev
+        fi
+
+    echo "Installing / Updating FLDIGI version ${NEWFLDIGI}"
 #		sudo apt-get install -y cmake build-essential libusb-1.0-0.dev libudev-dev libltdl-dev libusb-1.0-0 libsamplerate0 libsamplerate0-dev libsigx-2.0-dev libsigc++-2.0-dev libpopt-dev tcl8.6-dev libspeex-dev libasound2-dev alsa-utils libgcrypt20-dev libpopt-dev libfltk1.3-dev libpng++-dev portaudio19-dev libpulse-dev libportaudiocpp0 libsndfile1-dev ||
-		sudo apt-get install -y libfltk1.3-dev libjpeg9-dev libxft-dev libxinerama-dev libxcursor-dev libsndfile1-dev libsamplerate0-dev portaudio19-dev libpulse-dev libusb-1.0-0-dev texinfo libudev-dev || { ERRCODE="Failed to get dependencies for FLDIGI."; errors; return; }
+		sudo apt-get install -y libfltk1.3-dev $LIBJPG libxft-dev libxinerama-dev libxcursor-dev libsndfile1-dev libsamplerate0-dev portaudio19-dev libpulse-dev libusb-1.0-0-dev texinfo libudev-dev || { ERRCODE="Failed to get dependencies for FLDIGI."; errors; return; }
 
                   cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
 /files/fldigi/fldigi-${NEWFLDIGI}.tar.gz ||
@@ -786,6 +793,10 @@ fi
             echo "FLWRAP is already at the most current version"
 
          else
+            if [[ $OSCN == "vanessa" ]]; then
+              sudo apt install -y flwrap ||
+              { ERRCODE="Unable to install FLWRAP from repositories."; errors; return; }
+            else
               echo "Installing / Updating FLWRAP to version ${NEWFLWRAP}"
                     sleep 2
                   cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
@@ -808,7 +819,7 @@ install ||
 if hash flwrap 2>/dev/null; then
   sudo rm -r $USERDIR/flwrap-${NEWFLWRAP}
 fi
-
+fi
 fi
     }
 
