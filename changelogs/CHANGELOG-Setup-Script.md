@@ -2,6 +2,8 @@
  - FLDIGI raspbian 64bit check
  - Fix 64bit check for diff OS based upon apt avaibility.
  - Veracrypt 64bit check
+ - FLDIGI 64bit fix
+ - YAAC to jdk-11
 
 # Version 0.7.1
  - Mint 21 tweaks
