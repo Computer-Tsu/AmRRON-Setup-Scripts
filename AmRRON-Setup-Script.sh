@@ -318,9 +318,13 @@ fi
 
 if hash pybitmessage; then
   BMVER="INSTALLED"
+elif $(ls $SECDIR | grep PyBitmessage.*.AppImage); then
+  BMVER="INSTALLED-AppImage" 
 else
   BMVER="NOT INSTALLED"
 fi
+
+
 
 }
 
@@ -1769,7 +1773,11 @@ Categories=Network;Security;" > $HOME/Desktop/pybitmessage.desktop ||
 	{ ERRCODE="Failed to create desktop icon for Bitmessage"; errors; }
 fi
 
-if [[ -f $SECDIR/$BMAIVER ]]; then
+
+###########
+if  $(ls $SECDIR | grep PyBitmessage.*.AppImage); then
+  BMAIVER=$(ls $SECDIR | grep PyBitmessage.*.AppImage)
+
 echo "[Desktop Entry]
 Name=PyBitmessage
 GenericName=Bitmessage
@@ -1787,6 +1795,11 @@ if [[ ! -f $USERDIR/icons/bitmessage.png ]]; then
   fi
 
 fi
+
+
+################
+
+
 
 if hash veracrypt 2>/dev/null; then
 echo "[Desktop Entry]
@@ -2669,7 +2682,7 @@ elif [[ $PLAT = Linuxmint ]]; then
   BMAIFILE=$(curl -s https://appimage.bitmessage.org/releases/20221018/ | grep .AppImage | awk -F '"' '{print $2}')
 
     if [[ -f $SECDIR/$BMAIFILE ]]; then
-    BMAIVER=$(ls $SECDIR | grep PyBitmessage*.AppImage)
+    BMAIVER=$(ls $SECDIR | grep PyBitmessage.*.AppImage)
 
       if [[ $BMAIVER = $DMAIFILE ]]; then
       echo "PyBitmessage AppImage already at current available version"; return
