@@ -1775,7 +1775,7 @@ fi
 
 
 ###########
-if  $(ls $SECDIR | grep PyBitmessage.*.AppImage); then
+if  [ -f $SECDIR/PyBitmessage*.AppImage ]; then
   BMAIVER=$(ls $SECDIR | grep PyBitmessage.*.AppImage)
 
 echo "[Desktop Entry]
