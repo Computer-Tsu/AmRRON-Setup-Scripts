@@ -5,6 +5,7 @@
 - Fixed Hamlib from reinstalling if already up to date.
 - Fixed JS8Call from reinstalling if already up to date.
 - Fixed PAT version check
+- More Bitmessage info changes.
 
 # Version 0.7.2
  - FLDIGI raspbian 64bit check

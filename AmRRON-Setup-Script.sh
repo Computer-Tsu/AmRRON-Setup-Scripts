@@ -3828,21 +3828,27 @@ fi
 	;;
 
   pybitmessagefail)
-if [[ $OSCN = vanessa ]]; then
-TITLE="Pybitmessage Support in Mint 21."
+if [[ $OSCN =~ (una|vanessa) ]]; then
+TITLE="Pybitmessage Support in Mint 20.3/21."
 TEXT="PyBitmessage relies upon packages no longer supported in current distros. \
-An Appimage is available that may work.  Download the newest appimage release from \
+An Appimage is available that works.  Download the newest appimage release from \
 https://appimage.bitmessage.org/releases/ \
 Make the file executable (chmod a+x 'filename') \
-If the file fails to run you may need to create the following symlink prior to executing the appimage \
+There is a known problem that the developer is working on.  To workaround run the following \
+before launching the appimage the first time.
+
 sudo ln -sf /etc/xdg/menus/{gnome-applications,debian-menu}.menu"
     cleanupyad
   else
 TITLE="Pybitmessage Support."
 TEXT="PyBitmessage relies upon packages no longer supported in current distros. \
-An Appimage is available that may work for Mint 21 at this time but is not currently \
-available for raspberry pi ARM systems.  Please watch the pybitmessage project for updates. \
-https://github.com/Bitmessage/PyBitmessage"
+An Appimage is available that works for Mint 20.3/21 and likely most x86_64 distros at this time but is not currently \
+available for raspberry pi ARM systems.  
+
+For now, PyBitmessage is only available on Raspbian Buster.
+
+Please watch the pybitmessage project for updates.
+https://github.com/Bitmessage/PyBitmessage" 
     cleanupyad
 fi  
 
