@@ -144,7 +144,7 @@ if hash flwrap 2>/dev/null; then
 fi
 
 if hash pat 2>/dev/null; then
-    PAT=$(pat version | awk -F 'v' '{print $2}' | head -c 5)
+    PAT=$(pat version | awk -F 'v' '{print $2}' | awk -F ' ' '{print $1}')
         else
             PAT="NOT INSTALLED"
 fi
@@ -457,14 +457,6 @@ NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed '
 echo "100% Complete"
 
 }
-
-
-
-
-##  Piping the previous function, with echo numbers, instead of percent complete, through this gets a progress bar but I lose my variables to the subshell.  Figure out alternative...
-#yad --center --progress --percentage=100 --pulsate --auto-close --auto-kill --button gtk-cancel:1 \
-#--title "Getting Version Information" \
-#--text "Please wait while I check on your installed versions and the newest versions available." ${r} ${c} <<<
 
 
 
