@@ -2684,7 +2684,7 @@ elif [[ $PLAT = Linuxmint ]]; then
     if [[ -f $SECDIR/$BMAIFILE ]]; then
     BMAIVER=$(ls $SECDIR | grep PyBitmessage.*.AppImage)
 
-      if [[ $BMAIVER = $DMAIFILE ]]; then
+      if [[ $BMAIVER = $BMAIFILE ]]; then
       echo "PyBitmessage AppImage already at current available version"; return
       else
 
