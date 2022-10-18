@@ -2649,7 +2649,8 @@ fi
 echo pybitmessagesetup >> /tmp/cleanup
 
 else
-  { ERRCODE="Bitmessage relies upon no longer supported packages.  You will need to downgrade to a Debian 10 based distro in order to run Bitmessage"; errors; return; }
+  echo pybitmessagefail >> /tmp/cleanup
+  { ERRCODE="Bitmessage relies upon no longer supported packages."; errors; return; }
 
 fi
 }
@@ -3812,7 +3813,7 @@ TEXT="VOACAPL pythonprop GUI does not support your OS."
     	;;
 
     pybitmessagesetup)
-if [[ $(uname -m) = aarch64 ]]; then
+if [[ $(uname -m) =~ (armv7l|aarch64) ]]; then
 echo "Add @/usr/local/bin/pybitmessage to the file /etc/xdg/lxsession/LXDE-pi/autostart \
 to enable autostart of pybitmessage on the Pi. Would you like me to attempt to do this now?" | yad \
 --text-info --image=$DIR/images/corps-icon.png --center --wrap \
@@ -3832,6 +3833,19 @@ Applications setup and add pybitmessage to the list."
 fi
 	;;
 
+  pybitmessagefail)
+if [[ $OSCN = vanessa ]]; then
+TITLE="Pybitmessage Support in Mint 21."
+TEXT="PyBitmessage relies upon packages no longer supported in current distros. \
+An Appimage is available that may work.  Download the newest appimage release from \
+https://appimage.bitmessage.org/releases/ \
+Make the file executable (chmod a+x 'filename') \
+If the file fails to run you may need to create the following symlink prior to executing the appimage \
+sudo ln -sf /etc/xdg/menus/{gnome-applications,debian-menu}.menu"
+    cleanupyad
+  else
+
+fi  
 
 
 

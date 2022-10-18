@@ -1,7 +1,7 @@
 # Version 0.7.3
 - More clean up for os detection and dependencies
 - Removed stated support for old operating systems.  Stated support for Buster, Bullseye(32/64bit), Mint 20.3/21.
-
+- Bitmessage info
 
 # Version 0.7.2
  - FLDIGI raspbian 64bit check
