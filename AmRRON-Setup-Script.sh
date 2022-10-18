@@ -160,7 +160,7 @@ if hash chirpw 2>/dev/null; then
 fi
 
 if hash electrum 2>/dev/null; then
-	ELECTRUM=$(electrum version)
+	ELECTRUM=$(electrum version --offline)
 		else
 	ELECTRUM="NOT INSTALLED"
 fi
