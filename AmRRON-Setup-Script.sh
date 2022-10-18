@@ -2564,7 +2564,7 @@ if [[ $VCVER == $NEWVC ]]; then
       echo "Veracrypt already installed at current version.  No updates available."
     else
 
-      if [[ $(uname -m) = aarch64 ]] && [[ $(getconf LONG_BIT) = '32' ]]; then
+      if [[ $(uname -m) =~ (armv7l|aarch64) ]] && [[ $(getconf LONG_BIT) = '32' ]]; then
       SYS=$"armhf"
 
       elif [[ $(uname -m) = aarch64 ]] && [[ $(getconf LONG_BIT) = '64' ]]; then
