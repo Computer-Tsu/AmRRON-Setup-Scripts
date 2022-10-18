@@ -3852,7 +3852,7 @@ https://github.com/Bitmessage/PyBitmessage"
     cleanupyad
 fi  
 
-::
+ ;;
 
 
 	conkysetup)
