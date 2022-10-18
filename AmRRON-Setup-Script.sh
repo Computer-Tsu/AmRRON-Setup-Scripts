@@ -318,7 +318,7 @@ fi
 
 if hash pybitmessage; then
   BMVER="INSTALLED"
-elif $(ls $SECDIR | grep PyBitmessage.*.AppImage); then
+elif $(ls $HOME/Security | grep PyBitmessage.*.AppImage); then
   BMVER="INSTALLED-AppImage" 
 else
   BMVER="NOT INSTALLED"
