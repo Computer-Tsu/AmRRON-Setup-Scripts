@@ -1421,7 +1421,7 @@ fi
 if [[ ${JS8CALLVER} == ${NEWJS8CALLVER} ]]; then
             echo "JS8Call is already at the most current version"
 
-        elif [[ ${JS8CALLVER} == "2.2.1_devel" ]] && [[ ${NEWJS8CALLVER} == "2.2.0" ]]; then
+        elif [[ ${JS8CALLVER} == "2.2.1-devel" ]] && [[ ${NEWJS8CALLVER} == "2.2.0" ]]; then
             echo "JS8Call is already at the most current version"
 
          else

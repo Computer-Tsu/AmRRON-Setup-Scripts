@@ -3,6 +3,7 @@
 - Removed stated support for old operating systems.  Stated support for Buster, Bullseye(32/64bit), Mint 20.3/21.
 - Bitmessage info
 - Fixed Hamlib from reinstalling if already up to date.
+- Fixed JS8Call from reinstalling if already up to date.
 
 # Version 0.7.2
  - FLDIGI raspbian 64bit check
