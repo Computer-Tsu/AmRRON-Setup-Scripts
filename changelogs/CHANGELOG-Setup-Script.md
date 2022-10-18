@@ -7,6 +7,7 @@
 - Fixed PAT version check
 - More Bitmessage info changes.
 - Veracrypt system check
+- Linuxmint PyBitmessage appimage setup.
 
 # Version 0.7.2
  - FLDIGI raspbian 64bit check
