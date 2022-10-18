@@ -593,8 +593,10 @@ if [[ $NEWHAMLIB == "SERVER DOWN" ]]; then
 	return
 fi
 
-if [[ -d $USERDIR/hamlib-$NEWHAMLIB ]]; then
-	echo "Hamlib $NEWHAMLIB already present"
+ if [[ ${HAMLIB} == ${NEWHAMLIB} ]]; then
+      echo "HAMLIB is already at the most current version"
+
+     
 
 else
 # tcl8.5-dev libsigc++-1.2-dev, Trying libsigc++-2.0-dev tcl8.6-dev
