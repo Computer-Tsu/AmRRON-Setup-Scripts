@@ -3844,9 +3844,15 @@ If the file fails to run you may need to create the following symlink prior to e
 sudo ln -sf /etc/xdg/menus/{gnome-applications,debian-menu}.menu"
     cleanupyad
   else
-
+TITLE="Pybitmessage Support."
+TEXT="PyBitmessage relies upon packages no longer supported in current distros. \
+An Appimage is available that may work for Mint 21 at this time but is not currently \
+available for raspberry pi ARM systems.  Please watch the pybitmessage project for updates. \
+https://github.com/Bitmessage/PyBitmessage"
+    cleanupyad
 fi  
 
+::
 
 
 	conkysetup)
