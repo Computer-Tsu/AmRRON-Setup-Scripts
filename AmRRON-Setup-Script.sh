@@ -462,7 +462,16 @@ echo "100% Complete"
 
 }
 
+function add_dialout() { 
 
+if $(id | grep dialout); then
+echo "User already a member of Dialout"; return
+else
+echo "Adding user to dialout group"
+sudo usermod -a -G dialout $USER ||
+{ ERRCODE="Unable to add user to dialout group.  You will need to run sudo usermod -a -G dialout $USER"; errors; return; }
+fi
+}
 
 
 #Deterimine computer type.
@@ -4009,6 +4018,7 @@ exit 1
 set_screen_size
 check_installed_programs
 query_updates
+add_dialout
 primer_menu
 #notify_sources_menu
 system_update_menu
