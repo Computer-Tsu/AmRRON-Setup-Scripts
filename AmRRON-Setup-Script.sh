@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.3    ########################
+########################  AmRRON Setup Script v0.7.4    ########################
 ########################        Created by TB-14        ########################
 ########################           18 OCT 22            ########################
 ################################################################################
@@ -464,12 +464,14 @@ echo "100% Complete"
 
 function add_dialout() { 
 
+if [[ $PLAT = "Linuxmint" ]]; then
 if $(id | grep dialout); then
 echo "User already a member of Dialout"; return
 else
 echo "Adding user to dialout group"
 sudo usermod -a -G dialout $USER ||
 { ERRCODE="Unable to add user to dialout group.  You will need to run sudo usermod -a -G dialout $USER"; errors; return; }
+fi
 fi
 }
 
