@@ -880,7 +880,7 @@ function ardop_install() {
     { ERRCODE="Failed to get dependencies for ARDOPC"; errors; return; }
 
                 echo "Downloading current $ARDOP version."
-                      wget -P $ARDOPDIR -N http://www.cantab.net/users/john.wiseman/Downloads/Beta/ardopc64 && mv $ARDOPDIR/ardopc64 $ARDOPDIR/ardopc ||
+                      wget -P $ARDOPDIR -N http://www.cantab.net/users/john.wiseman/Downloads/Beta/ardopc64 && mv $ARDOPDIR/ardopc64 $ARDOPDIR/ardopc && chmod +x $ARDOPDIR/ardopc ||
                         { ERRCODE="Failed to download ARDOPC"; errors; return; }
     fi
 
