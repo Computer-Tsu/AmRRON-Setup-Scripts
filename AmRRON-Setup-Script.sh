@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.4    ########################
+########################  AmRRON Setup Script v0.7.4.1    ########################
 ########################        Created by TB-14        ########################
 ########################           18 OCT 22            ########################
 ################################################################################
@@ -880,7 +880,7 @@ function ardop_install() {
     { ERRCODE="Failed to get dependencies for ARDOPC"; errors; return; }
 
                 echo "Downloading current $ARDOP version."
-                      wget -P $ARDOPDIR -N http://www.cantab.net/users/john.wiseman/Downloads/Beta/ardopc ||
+                      wget -P $ARDOPDIR -N http://www.cantab.net/users/john.wiseman/Downloads/Beta/ardopc64 && mv $ARDOPDIR/ardopc64 $ARDOPDIR/ardopc ||
                         { ERRCODE="Failed to download ARDOPC"; errors; return; }
     fi
 

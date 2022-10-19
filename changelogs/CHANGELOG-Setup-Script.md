@@ -1,3 +1,6 @@
+# Version 0.7.4.1
+- changed ardopc download to ardopc64 and rename to ardopc for ease of integration.  
+
 # Version 0.7.4
 - added function to add Linux Mint user to dialout group.
 
