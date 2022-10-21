@@ -843,7 +843,7 @@ fi
 
 
 
-function ardop_install() {
+function ardop_install_old() {
 
     ARDOPDIR=$USERDIR/ARDOP
 
@@ -882,6 +882,64 @@ function ardop_install() {
                 echo "Downloading current $ARDOP version."
                       wget -P $ARDOPDIR -N http://www.cantab.net/users/john.wiseman/Downloads/Beta/ardopc64 && mv $ARDOPDIR/ardopc64 $ARDOPDIR/ardopc && chmod +x $ARDOPDIR/ardopc ||
                         { ERRCODE="Failed to download ARDOPC"; errors; return; }
+    fi
+
+  if [[ ! -f $HOME/.asoundrc ]]; then
+      echo "pcm.ARDOP {
+      type rate
+      slave {
+      pcm "\""hw:1,0"\""
+      rate 48000
+      }
+      }" > $HOME/.asoundrc ||
+            { ERRCODE="Failed to create .asoundrc configuration file"; errors; return; }
+  fi
+    echo ardop >> /tmp/cleanup
+  echo asoundrc >> /tmp/cleanup
+
+   if ! hash ardop-status 2>/dev/null; then
+    ardop_launcher
+    fi
+
+
+      }
+
+
+function ardop_install() {
+
+    ARDOPDIR=$USERDIR/ARDOP
+
+    if [[ $(uname -m) =~ (armv7l|aarch64) ]]; then
+      ARDOP=$"piardopc"
+
+      if [[ -f $ARDOPDIR/$ARDOP ]]; then
+        echo "Making backup of current version"
+                    mv $ARDOPDIR/$ARDOP $ARDOPDIR/${ARDOP}-$(date +%h%d).bak ||
+              { ERRCODE="Failed to create backup of current ardop file"; errors; return; }
+      fi
+
+      echo "Copying archived working $ARDOP version from "$DIR"/Files/piardopc."
+                      #wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
+#wiseman/Downloads/Beta/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+      mkdir -p $ARDOPDIR && cp $DIR/Files/piardopc $ARDOPDIR/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+                        { ERRCODE="Failed to download ardop"; errors; return; }
+
+
+    else
+      ARDOP=$"ardopc"
+
+
+      if [[ -f $ARDOPDIR/$ARDOP ]]; then
+        echo "Making backup of current version"
+                    mv $ARDOPDIR/$ARDOP $ARDOPDIR/${ARDOP}-$(date +%h%d).bak ||
+              { ERRCODE="Failed to create backup of current ardop file"; errors; return; }
+      fi
+
+      echo "Copying archived working $ARDOP version from "$DIR"/Files/piardopc."
+                      #wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
+#wiseman/Downloads/Beta/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+      mkdir -p $ARDOPDIR && cp $DIR/Files/ardopc $ARDOPDIR/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+                        { ERRCODE="Failed to download ardop"; errors; return; }
     fi
 
   if [[ ! -f $HOME/.asoundrc ]]; then
