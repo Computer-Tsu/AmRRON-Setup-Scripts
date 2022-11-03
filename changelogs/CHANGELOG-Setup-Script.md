@@ -1,3 +1,6 @@
+# Version 0.7.4.3
+- Testing g++ dependency for hamlib
+
 # Version 0.7.4.2
 - Pulling ardopc from gitlab folder due to website release version issues.
 

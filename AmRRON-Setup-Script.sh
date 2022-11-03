@@ -612,7 +612,7 @@ else
 ##sudo apt-get install -y cmake build-essential libusb-1.0-0.dev libltdl-dev libusb-1.0-0 libhamlib-utils libsamplerate0 libsamplerate0-dev libsigx-2.0-dev libsigc++-2.0-dev libpopt-dev tcl8.6-dev libspeex-dev libasound2-dev alsa-utils libgcrypt20-dev libpopt-dev libfltk1.3-dev libpng++-dev portaudio19-dev libpulse-dev libportaudiocpp0 libsndfile1-dev ||
 
 #This seems to be all thats needed for Debian 11 based
-sudo apt-get install -y libusb-1.0-0.dev libusb-1.0-0 ||
+sudo apt-get install -y libusb-1.0-0.dev libusb-1.0-0 g++ ||
 
 { ERRCODE="Failed to build dependencies for Hamlib"; errors; return; }
 
