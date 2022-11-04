@@ -156,7 +156,6 @@ rc=$?
 if [[ $rc -eq 2 ]]; then
   echo "Installing Wine" | sudo apt-get install -y wine ||
                       { ERRCODE="Failed to install wine"; errors; }
-else
 elif  [[ $rc == 0 ]]; then
     yad --image=$DIR/images/corps-icon.png --center --button="gtk-ok:0" --title "Exit Selected" --text "Exiting installer now" ${r} ${c}
     exit 1
