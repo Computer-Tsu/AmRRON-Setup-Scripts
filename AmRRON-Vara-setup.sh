@@ -190,7 +190,7 @@ elif  [[ $rc == 0 ]]; then
     exit 1
 fi
 
-bash $DIR/Files/Debian-Ubuntu_x64.sh
+bash $DIR/Files/Debian-Ubuntu_x64.sh vara_only
 
 }
 
