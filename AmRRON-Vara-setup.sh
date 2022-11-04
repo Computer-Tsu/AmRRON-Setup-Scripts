@@ -234,7 +234,7 @@ function install_vara () {
 
 if [[ OSCN = vanessa ]]; then
   install_vara_mint21
-elif [[ OSCN = vanessa ]]; then
+elif [[ OSCN = una ]]; then
   install_vara_mint20.3
 elif [[ OSCN = bullseye ]] && [[ $(uname -m) = aarch64 ]]; then
   install_vara_pi64
