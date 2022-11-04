@@ -146,7 +146,7 @@ elif  [[ $rc == 0 ]]; then
 fi
 
 else
-  
+
 echo "Wine needs to be installed in order to run VARA on Linux. Would you like me to attempt to do this now?" | yad \
 --text-info --image=$DIR/images/corps-icon.png --center --wrap \
 --button="No:0" --button="Install Wine:2" \
@@ -160,7 +160,7 @@ elif  [[ $rc == 0 ]]; then
     yad --image=$DIR/images/corps-icon.png --center --button="gtk-ok:0" --title "Exit Selected" --text "Exiting installer now" ${r} ${c}
     exit 1
 fi
-
+fi
 echo "Now we will install the dependencies required" | yad \
 --text-info --image=$DIR/images/corps-icon.png --center --wrap \
 --button="No:0" --button="Install Dependencies:2" \
