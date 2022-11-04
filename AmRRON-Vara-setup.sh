@@ -139,7 +139,7 @@ if hash wine 2>/dev/null; then
 ${r} ${c}
 rc=$?
 if [[ $rc -eq 2 ]]; then
-  echo "Wine already installed"; return
+  echo "Wine already installed"
 elif  [[ $rc == 0 ]]; then
     yad --image=$DIR/images/corps-icon.png --center --button="gtk-ok:0" --title "Exit Selected" --text "Exiting installer now" ${r} ${c}
     exit 1
