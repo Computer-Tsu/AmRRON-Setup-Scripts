@@ -132,15 +132,15 @@ echo "${ERRCODE}" >> /tmp/vara_failures
 function install_vara () {
 
 if [[ OSCN = vanessa ]]; then
-  install install_vara_mint21
+  install_vara_mint21
 elif [[ OSCN = vanessa ]]; then
-  install install_vara_mint20.3
+  install_vara_mint20.3
 elif [[ OSCN = bullseye ]] && [[ $(uname -m) = aarch64 ]]; then
-install install_vara_pi64
+  install_vara_pi64
 elif [[ OSCN = bullseye ]] && [[ $(uname -m) = armv7l ]]; then
-install install_vara_pi_bullseye
+  install_vara_pi_bullseye
 elif [[ OSCN = buster ]]; then
-install install_vara_pi_buster
+  install_vara_pi_buster
 fi
 
 }
