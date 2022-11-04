@@ -134,7 +134,7 @@ function install_vara_mint21() {
 if hash wine 2>/dev/null; then 
   echo "Wine appears to already be installed.  Click OK to continue to the next step" | yad \
 --text-info --image=$DIR/images/corps-icon.png --center --wrap \
---button="No:0" --button="Install Wine:2" \
+--button="No:0" --button="OK:2" \
 --title "Wine Installation." \
 ${r} ${c}
 rc=$?
