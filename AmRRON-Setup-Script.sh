@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.4.1    ########################
+########################  AmRRON Setup Script v0.7.4.3  ########################
 ########################        Created by TB-14        ########################
-########################           18 OCT 22            ########################
+########################           05 NOV 22            ########################
 ################################################################################
 ################################################################################
 #
@@ -175,6 +175,12 @@ if hash garim 2>/dev/null; then
     GARIM=$(garim --version | head -n1 | awk -F ' ' '{print $2}')
         else
             GARIM="NOT INSTALLED"
+fi
+
+if hash varim 2>/dev/null; then
+    VARIM=$(varim --version | head -n1 | awk -F ' ' '{print $2}')
+        else
+            VARIM="NOT INSTALLED"
 fi
 
 if hash findardop 2>/dev/null; then
@@ -400,6 +406,12 @@ NEWGARIM=$(curl -s https://www.whitemesa.net/garim/garim.html | grep -m 1 \
 "armv7l.tar.gz" | awk -F '-' '{print $2}')
 if [[ $NEWGARIM == "" ]]; then
 	NEWGARIM="SERVER DOWN"
+fi
+
+NEWVARIM=$(curl -s https://www.whitemesa.net/varim/varim.html | grep -m 1 \
+"armv7l.tar.gz" | awk -F '-' '{print $2}')
+if [[ $NEWVARIM == "" ]]; then
+  NEWVARIM="SERVER DOWN"
 fi
 
 echo "60% Complete"
@@ -1211,7 +1223,39 @@ cd garim-${NEWGARIM} ||
   fi
    }
 
+function varim_install() {
+if [[ $NEWVARIM == "SERVER DOWN" ]]; then
+  echo "VARIM server unresponsive or broken link." >> /tmp/failures
+  return
+fi
 
+if [[ ${VARIM} == ${NEWVARIM} ]]; then
+            echo "VARIM is already at the most current version"
+
+         else
+              echo "Installing / Updating VARIM to version ${NEWVARIM}"
+      if [[ ${VARIM} == "NOT INSTALLED" ]]; then
+      sudo apt-get -y install build-essential libfltk1.3-dev zlib1g-dev ||
+      { ERRCODE="Failed to get dependencies for VARIM"; errors; return; }
+      fi
+    cd $USERDIR && wget -N https://www.whitemesa.net/varim/src/\
+varim-${NEWVARIM}.tar.gz ||
+      { ERRCODE="Failed to download VARIM"; errors; return; }
+
+    tar xzvf varim-${NEWVARIM}.tar.gz && rm varim-${NEWVARIM}.tar.gz && \
+cd varim-${NEWVARIM} ||
+    { ERRCODE="Failed to extract VARIM"; errors; return; }
+
+    ./configure && make && sudo make install ||
+      { ERRCODE="Failed to compile VARIM"; errors; return; }
+  
+#Cleanup space from compiling
+#if hash garim 2>/dev/null; then
+#  sudo rm -r $USERDIR/garim-${NEWGARIM}
+#fi
+
+  fi
+   }
 
 function pat_install() {
 if [[ $NEWPAT == "SERVER DOWN" ]]; then
@@ -1729,12 +1773,6 @@ Categories=Network;HamRadio;" > $HOME/Desktop/ardop-status.desktop ||
 wget -P $USERDIR/icons/ -N http://www.gencat.cat/llengua/appdelasetmana/img_app/2016_03_24_TNC/tnc_icon.png ||
 	{ ERRCODE="Failed to icon image for ardop-status tool"; errors; }
 	fi
-fi
-
-
-if [[ -f $USERDIR/garim-$NEWGARIM/garim.desktop ]]; then
-	cp $USERDIR/garim-$NEWGARIM/garim.desktop $HOME/Desktop/garim.desktop ||
-	{ ERRCODE="Failed to create desktop icon for GARIM"; errors; }
 fi
 
 
@@ -2952,6 +2990,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "ARDOPGUI" "Downloads the newest ARDOP Graphical User Interface" "Unknown" "${NEWARDOPGUI}" \
  false "ARIM" "Amateur Radio Instant Messanger" "${ARIM}" "${NEWARIM}" \
  false "GARIM" "Graphical ARIM interface" "${GARIM}" "${NEWGARIM}" \
+ false "VARIM" "VARA Graphical ARIM interface" "${VARIM}" "${NEWVARIM}" \
  false "PAT" "ARDOP email client / Winlink alternative" "${PAT}"  "${NEWPAT}" \
  false "FINDARDOP" "Program by KM4ACK to find ardop stations" "${FINDARDOPVER}" "Unable to determine" \
  false "VOACAP" "VOACAP Propagation tool and python GUI." "Unable to determine" "Unable to determine" \
@@ -2965,7 +3004,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 
 rc=$?
  if [[ $rc == 2 ]]; then
-  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS)
+  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS)
 
 	for i in "${radioArray[@]}"
 		do
@@ -3554,6 +3593,9 @@ cat /tmp/results | yad --text-info --center \
 	GARIM) echo "Updating GARIM"
    		garim_install
    		;;
+  VARIM) echo "Updating VARIM"
+      varim_install
+      ;;
 	WSJTX) echo "WSJTX not currently supported"
 		wsjtx_install
 		;;

@@ -1,6 +1,7 @@
 # Version 0.7.4.3
 - Testing g++ dependency for hamlib
 - Removed auto removal of source directories.
+- Added VARIM to install
 
 # Version 0.7.4.2
 - Pulling ardopc from gitlab folder due to website release version issues.
