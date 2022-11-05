@@ -256,6 +256,15 @@ winetricks -q dotnet35sp1 win7 sound=pulse ||
 winetricks -q vb6run pdh_nt4 win7 sound=pulse ||
 { ERRCODE="Failed to set winetricks vb6run pdh_nt4 win7 sound=pulse"; errors; }
 
+#cleanup cache from installers
+rm -rf ~/.cache/winetricks/ ||
+{ ERRCODE="Failed to remove ~/.cache/winetricks files.  These can be removed to free space."; errors; }
+
+echo "You will need to select your sound system for wine in the following dialog." | yad --image=$DIR/images/corps-icon.png \
+--text-info --wrap \
+--center --button="gtk-ok:0" \
+--title "WINECFG - Select audio." ${r} ${c}
+winecfg
 
 }
 
