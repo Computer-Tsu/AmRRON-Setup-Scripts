@@ -3,7 +3,7 @@
 - Removed auto removal of source directories.
 - Added VARIM to install
 - Tweaked dialout add function
-- Switched Chirp and Keepassxc to flatpak install due to snap failures
+- Switched Chirp and Keepassxc to flatpak install due to snap failures on Mint / snap installation on raspberry pi
 
 # Version 0.7.4.2
 - Pulling ardopc from gitlab folder due to website release version issues.
