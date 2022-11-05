@@ -1428,7 +1428,7 @@ if [[ ${CHIRP} == ${NEWCHIRP} ]]; then
              echo "Installing / Updating CHIRP to version ${NEWCHIRP}"
                     sleep 2
         if ! hash flatpak 2>/dev/null; then
-          sudo apt-get install flatpak ||
+          sudo apt-get install -y flatpak ||
           { ERRCODE="Failed to install flatpak."; errors; return; }
         fi
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo ||
@@ -2562,7 +2562,7 @@ sudo apt-get install -y snapd && sudo snap install core && sudo snap install kee
 function keepassxc_install() {
              
         if ! hash flatpak 2>/dev/null; then
-          sudo apt-get install flatpak ||
+          sudo apt-get install -y flatpak ||
           { ERRCODE="Failed to install flatpak."; errors; return; }
         fi
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo ||
