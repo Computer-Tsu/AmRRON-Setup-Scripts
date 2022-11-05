@@ -2,6 +2,7 @@
 - Testing g++ dependency for hamlib
 - Removed auto removal of source directories.
 - Added VARIM to install
+- Tweaked dialout add function
 
 # Version 0.7.4.2
 - Pulling ardopc from gitlab folder due to website release version issues.
