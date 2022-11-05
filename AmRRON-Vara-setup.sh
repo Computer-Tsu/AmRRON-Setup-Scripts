@@ -130,7 +130,7 @@ tested.\n\nThis installer has been tested on Raspberry Pi OS Buster and Bullseye
 #create a finish trap
 function finish {
 
-if [[ -f /tmp/failures ]]; then
+if [[ -f /tmp/varafailures ]]; then
 rm /tmp/varafailures
 fi
 
@@ -140,9 +140,9 @@ trap finish EXIT
 
 ##make sure we dont already have a cleanup, mastermenu, or results text file
 
-if [[ -f /tmp/failures ]]; then
-  echo "/tmp/failures file previously exists.  Moving to /tmp/failures.bak"
-  mv /tmp/failures /tmp/failures.bak
+if [[ -f /tmp/varafailures ]]; then
+  echo "/tmp/varafailures file previously exists.  Moving to /tmp/varafailures.bak"
+  mv /tmp/varafailures /tmp/varafailures.bak
 fi
 
 function confirm_mint21() {
