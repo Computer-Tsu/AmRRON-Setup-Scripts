@@ -239,14 +239,23 @@ sudo apt install -y wine-stable winetricks ||
 { ERRCODE="Failed to install wine-stable and winetricks"; errors; }
 
 #install with wintricks
-winetricks winxp ||
-{ ERRCODE="Failed to set winetricks winxp"; errors; }
-winetricks sound=pulse ||
-{ ERRCODE="Failed to set winetricks sound=pulse"; errors; }
-winetricks vb6run ||
-{ ERRCODE="Failed to set winetricks vb6run"; errors; }
-winetricks -q vcrun2015 ||
-{ ERRCODE="Failed to set winetricks -q vcrun2015"; errors; }
+#winetricks winxp ||
+#{ ERRCODE="Failed to set winetricks winxp"; errors; }
+#winetricks sound=pulse ||
+#{ ERRCODE="Failed to set winetricks sound=pulse"; errors; }
+#winetricks vb6run ||
+#{ ERRCODE="Failed to set winetricks vb6run"; errors; }
+#winetricks -q vcrun2015 ||
+#{ ERRCODE="Failed to set winetricks -q vcrun2015"; errors; }
+
+### Version 2 attempt
+DISPLAY=0 WINEARCH=win32 wine wineboot ||
+{ ERRCODE="Failed to set winearch=win32 and wineboot"; errors; }
+winetricks -q dotnet35sp1 win7 sound=pulse ||
+{ ERRCODE="Failed to set winetricks dotnet35sp1 win7 sound=pulse"; errors; }
+winetricks -q vb6run pdh_nt4 win7 sound=pulse ||
+{ ERRCODE="Failed to set winetricks vb6run pdh_nt4 win7 sound=pulse"; errors; }
+
 
 }
 
@@ -287,7 +296,7 @@ cd $HOME/Downloads && wget http://files.k6eta.com/pdh.dll.zip ||
 { ERRCODE="Failed to download k6eta pdh.dll drivers"; errors; }
 unzip pdh.dll.zip && rm pdh.dll.zip ||
 { ERRCODE="Failed to unzip k6eta drivers"; errors; }
-mv pdh.dll $HOME/.wine/drive_c/windows/system32
+mv pdh.dll $HOME/.wine/drive_c/windows/system32 ||
 { ERRCODE="Failed to move drivers to $HOME/.wine/drive_c/windows/system32"; errors; }
 
 }
