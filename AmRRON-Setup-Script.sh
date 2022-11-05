@@ -3531,7 +3531,7 @@ fi
 ##############################  Master Menu  ###################################
 ################################################################################
 
-function main_menu() {
+function old_main_menu() {
 
 yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --separator="" \
 --title "Select Categories" \
@@ -3573,6 +3573,67 @@ CHOICES=$(cat /tmp/mastermenu)
 
 }
 
+function main_menu() {
+
+yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --separator="" \
+--title "Select Categories" \
+--text "Select the categories of programs you would like to install. Easy Button does everything to default locations."  \
+--list --wrap-width=200 --wrap-cols=3 \
+--button="gtk-close:1" --button="Easy Button:2" --button="Install Selected:0" \
+--column="Tick" --column="Category" --column="Description" \
+ false "RADIO" "FLDIGI suite, ARDOP/ARIM, CHIRP, AmRRON Forms, etc." \
+ false "PACKET" "Minicom, GTKTerm, Direwolf, etc" \
+ false "SDR" "Nothing in here yet.  Stay tuned..." \
+ false "SECURITY" "Veracrypt, Fail2ban, KeepassXC, Bitmessage, disable wireless etc." \
+ false "OTHER" "Electrum, Hotspot, touch keyboard, gedit,etc" \
+ false "ICONS" "Creates Desktop Icons for installed programs" \
+ ${r} ${c} >>/tmp/mastermenu
+
+rc=$?
+
+ if [[ $rc == 2 ]]; then
+  cat /dev/null > /tmp/mastermenu
+  SECDIR=$HOME/Security
+  PACKETDIR=$HOME/Radio/Packet
+  USERDIR=$HOME/Radio
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA ICONS)
+
+  for i in "${easyArray[@]}"
+    do
+    echo "$i" >> /tmp/results
+
+    done
+
+  elif  [[ $rc == 1 ]]; then
+    yad --image=$DIR/images/corps-icon.png --center --button="gtk-ok:0" --title "Exit Selected" --text "Exiting installer now" ${r} ${c}
+    exit 1
+
+  fi
+
+CHOICES=$(cat /tmp/mastermenu)
+  while read mastermenu
+  do
+    case $mastermenu in
+      RADIO) echo "Selecting Radio Tools menu"
+        radio_installer
+        ;;
+      PACKET) echo "Selecting Packet Tools menu"
+        packet_installer
+        ;;
+      SECURITY) echo "selecting Security Tools menu"
+        security_installer
+        ;;
+      SDR) echo "selecting SDR Tools menu"
+        sdr_installer
+        ;;
+      OTHER) echo "selecting Other Tools menu"
+        other_installer
+        ;;
+      ICONS) echo "ICONS" >> /tmp/results
+    esac
+  done < /tmp/mastermenu
+
+}
 
 
 ################################################################################
