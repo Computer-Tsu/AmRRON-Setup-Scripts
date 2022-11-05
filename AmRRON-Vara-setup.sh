@@ -103,12 +103,7 @@ unzip Winlink_Express_install*.zip
 }
 
 
-echo $VARAHFVER $VARAFMVER $VARACHATVER
-megadl $VARAHFLINK
-megadl $VARAFMLINK
-megadl $VARACHATLINK
-wget -q -r -l1 -np -nd -A "Winlink_Express_install_*.zip" https://downloads.winlink.org/User%20Programs
-#usergroups
-#install_wine
-#installvara
-#installrmsexpress
+usergroups
+install_wine
+installvara
+installrmsexpress
