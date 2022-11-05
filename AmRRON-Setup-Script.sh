@@ -488,19 +488,6 @@ else
 fi
 fi
 
-MYUSER=$(whoami)
-CHK_DIALOUT=$(id -nG | grep dialout)
-CHK_TTY=$(id -nG | grep tty)
-CHK_AUDIO=$(id -nG | grep audio)
-
-if [ -z "$CHK_DIALOUT" ]; then
-echo "Adding user to dialout group"
-sudo usermod -a -G dialout $MYUSER ||
-{ ERRCODE="Failed to add user to dialout group"; errors; }
-else
-echo "User already in dialout group"
-fi
-
 }
 
 
