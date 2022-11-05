@@ -279,7 +279,7 @@ rm VARA\ FM\ $VARAFMVER\ Setup.zip VARA\ HF\ $VARAHFVER\ Setup.zip VARA\ Chat\ $
 /usr/bin/wine VARA\ setup\ \(Run\ as\ Administrator\).exe ||
 { ERRCODE="Failed to install VARA HF"; errors; }
 #install VARA Chat with wine
-/usr/bin/wine VARA\ Chat\ \(Run\ as\ Administrator\).exe ||
+/usr/bin/wine VARA\ Chat\ setup\ \(Run\ as\ Administrator\).exe ||
 { ERRCODE="Failed to install VARA Chat"; errors; }
 
 #Install Driver
