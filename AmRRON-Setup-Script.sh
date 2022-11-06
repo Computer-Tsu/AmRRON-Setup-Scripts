@@ -3594,8 +3594,17 @@ rc=$?
  if [[ $rc == 2 ]]; then
   cat /dev/null > /tmp/mastermenu
   SECDIR=$HOME/Security
+   if [[ ! -d $SECDIR ]]; then
+          mkdir -p $SECDIR
+          fi
   PACKETDIR=$HOME/Radio/Packet
+   if [[ ! -d $PACKETDIR ]]; then
+          mkdir -p $PACKETDIR
+          fi
   USERDIR=$HOME/Radio
+   if [[ ! -d $USERDIR ]]; then
+          mkdir -p $USERDIR
+          fi
   easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA ICONS)
 
   for i in "${easyArray[@]}"
