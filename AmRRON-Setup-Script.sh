@@ -1439,7 +1439,7 @@ if [[ ${CHIRP} == ${NEWCHIRP} ]]; then
           cd $USERDIR && wget -N https://trac.chirp.danplanet.com/chirp_daily/LATEST/chirp-daily-$NEWCHIRP.flatpak ||
           { ERRCODE="Failed to download new version of chirp."; errors; return; }
           
-          sudo flatpak install chirp-daily-$NEWCHIRP.flatpak ||
+          sudo flatpak install -y --noninteractive chirp-daily-$NEWCHIRP.flatpak ||
           { ERRCODE="Failed to install chirp flatpak."; errors; return; }
         
           else
@@ -2584,7 +2584,7 @@ function keepassxc_install() {
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo ||
           { ERRCODE="Failed to add flathub remote."; errors; return; }
                     
-          sudo flatpak install flathub org.keepassxc.KeePassXC ||
+          sudo flatpak install -y --noninteractive flathub org.keepassxc.KeePassXC ||
           { ERRCODE="Failed to install keepassxc flatpak."; errors; return; }
       
       else
@@ -4189,7 +4189,7 @@ rc=$?
   if [[ $rc -eq 2 ]]; then
 	sudo shutdown -r now
   elif [[ $rc -eq 1 ]]; then
-echo "Good luck and 73's" | yad --image=$DIR/images/corps-icon.png \
+echo "Good luck and 73's.   If you have any issues or suggestions please contact tb14@protonmail.com or submit a merge request on gitlab." | yad --image=$DIR/images/corps-icon.png \
 --text-info --wrap \
 --center --button="gtk-ok:0" \
 --title "Thank you." ${r} ${c}
