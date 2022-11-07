@@ -182,12 +182,20 @@ echo "Checking on current versions of VARA and RMS Express"
 echo 
 
 VARAHFVER=$(curl -s https://rosmodem.wordpress.com/ | grep -m 1 "VARA HF" | awk -F "VARA HF" '{print $2}' | awk -F " " '{print $1}' | sed s/\ //g)
+echo "VARA HF: ${VARAHFVER} available"
+
 VARAFMVER=$(curl -s https://rosmodem.wordpress.com/ | grep -m 1 "VARA FM" | awk -F "VARA FM" '{print $2}' | awk -F " " '{print $1}' | sed s/\ //g)
+echo "VARA FM: ${VARAFMVER} available"
+
 #VARACHATVER=$(curl -s https://rosmodem.wordpress.com/ | grep -m 1 "VARA Chat" | awk -F "VARA Chat" '{print $2}' | awk -F " " '{print $1}' | sed s/\ //g)
 
 
 VARAFMLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega.nz).*?(?=" target="_blank" rel="noopener noreferrer">VARA FM v)')
+echo "VARA FM URL: ${VARAFMLINK}"
+
 VARAHFLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega.nz).*?(?=" target="_blank" rel="noopener noreferrer">VARA HF v)')
+echo "VARA HF URL: ${VARAHFLINK}"
+
 #VARACHATLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega.nz).*?(?=" target="_blank" rel="noopener noreferrer">VARA Chat v)')
 
 function primer_menu() {
@@ -278,8 +286,8 @@ DISPLAY=0 WINEARCH=win32 wine wineboot ||
 { ERRCODE="Failed to set winearch=win32 and wineboot"; errors; return; }
 winetricks -q dotnet35sp1 win7 sound=pulse ||
 { ERRCODE="Failed to set winetricks dotnet35sp1 win7 sound=pulse"; errors; return; }
-winetricks -q vb6run pdh_nt4 win7 sound=pulse ||
-{ ERRCODE="Failed to set winetricks vb6run pdh_nt4 win7 sound=pulse"; errors; return; }
+winetricks -q vb6run win7 sound=pulse || # removed pdh_nt4
+{ ERRCODE="Failed to set winetricks vb6run win7 sound=pulse"; errors; return; }
 
 #cleanup cache from installers
 rm -rf ~/.cache/winetricks/ ||
@@ -373,6 +381,15 @@ yad --center --button="gtk-ok:0" \
 fi
 
 fi
+
+}
+
+function pi_install() {
+wget https://raw.githubusercontent.com/WheezyE/Winelink/main/install_winelink.sh
+
+sed -i 's/alsa/pulse/g' install_winelink.sh
+
+bash install_winelink.sh vara_only
 
 }
 
