@@ -13,6 +13,8 @@
 ### Using guidance and tools from TK-05, KM4ACK, ptitSeb, Box86, and KI7POL
 # Ask for the administrator password upfront
 clear;echo
+echo "###########################################"
+echo "###########################################"
 echo "╔═╗╔╦╗╦═╗╦═╗╔═╗╔╗╔  ╔═╗╔═╗╦═╗╔═╗╔═╗";
 echo "╠═╣║║║╠╦╝╠╦╝║ ║║║║  ║  ║ ║╠╦╝╠═╝╚═╗";
 echo "╩ ╩╩ ╩╩╚═╩╚═╚═╝╝╚╝  ╚═╝╚═╝╩╚═╩  ╚═╝";
