@@ -1,3 +1,6 @@
+# Version 0.7.4.5
+- Added ComstatX for Mint installations
+
 # Version 0.7.4.4
 - Added sudo keepalive loop for mint installs
 

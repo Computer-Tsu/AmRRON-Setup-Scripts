@@ -1567,6 +1567,31 @@ function amrronforms_install() {
             fi
  }
 
+function comstat_install() {
+
+if [[ $OSCN =~ una|vanessa ]]; then
+
+cd $USERDIR && wget https://github.com/W5DMH/CommStatX/raw/main/commstatx.tar.gz ||
+{ ERRCODE="Failed to download comstat archive"; errors; return; }
+
+tar -xzvf commstatx.tar.gz && rm comstatx.tar.gz||
+{ ERRCODE="Failed to extract comstat archive"; errors; return; }
+
+cd $USERDIR/comstatx ||
+{ ERRCODE="Failed to enter comstat directory"; errors; return; }
+
+python3 -m pip install --upgrade pip ||
+{ ERRCODE="Failed to perform python pip upgrade"; errors; return; }
+
+python3 install.py ||
+{ ERRCODE="Failed to install comstatx"; errors; return; }
+
+else
+  echo "Comstat install has not been tested on your distribution."
+
+fi
+
+}
 
 function js8call_install() {
 
@@ -3076,6 +3101,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "CHIRP" "Radio Programing Software" "${CHIRP}" "${NEWCHIRP}" \
  false "WSJTX" "WSJTX Weak Signal QSO program" "${WSJTXVER}" "${NEWWSJTX}" \
  false "JS8CALL" "JS8Call Weak Signal QSO program." "${JS8CALLVER}" "${NEWJS8CALLVER}" \
+ false "COMSTATX" "JS8Call mapping (Mint only)" "Unknown" "Beta 0.06" \
  false "PULSE" "Pulseaudio suite.  Includes pulseaudio, pavucontrol, and pulseaudio-utils." "Unable to determine" "Unable to determine" \
  false "UBLOX" "Installs programs and settings to use the UBLOX GPS for system time." "Unable to determine" "Unable to determine" \
  false "FORMS" "AmRRON Form templates will be downloaded." "Unknown" "Version 3" \
@@ -3083,7 +3109,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 
 rc=$?
  if [[ $rc == 2 ]]; then
-  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS)
+  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS)
 
 	for i in "${radioArray[@]}"
 		do
@@ -3648,7 +3674,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA ICONS)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA ICONS)
 
   for i in "${easyArray[@]}"
     do
@@ -3775,6 +3801,9 @@ cat /tmp/results | yad --text-info --center \
 	JS8CALL)
 		js8call_install
 		;;
+  COMSTATX)
+    comstat_install
+    ;;
 	UBLOX)
 		ublox_gps_setup
 		echo ublox >> /tmp/cleanup

@@ -182,7 +182,7 @@ fi
 
 #################
 echo 
-echo "Checking on current versions of VARA and RMS Express"
+echo "Checking on current versions of VARA HF and FM"
 echo 
 
 VARAHFVER=$(curl -s https://rosmodem.wordpress.com/ | grep -m 1 "VARA HF" | awk -F "VARA HF" '{print $2}' | awk -F " " '{print $1}' | sed s/\ //g)
