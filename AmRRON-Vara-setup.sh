@@ -192,15 +192,15 @@ VARAHFLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega
 
 function primer_menu() {
 
-echo "This program is designed to assist you with installing VARA HF, VARA FM \
-, and Winlink RMS Express on your linux machine.  The current version has \
+echo "This program is designed to assist you with installing VARA HF, VARA FM, \
+and Winlink RMS Express on your linux machine.  The current version has \
 only been tested on Mint 21.  I will continue to expand support for Mint 20 and Rasberry Pi OS \
 in the future.
 
 Super User (sudo) priveledges are required to perform the apt-get \
 commands.
 
-You will be asked for your password in the terminal to perform some \
+You should have been asked for your password in the terminal to perform some \
 tasks but you should not run the entire program as Root. \
 
 You will need to accept agreements and interact with the installers.
