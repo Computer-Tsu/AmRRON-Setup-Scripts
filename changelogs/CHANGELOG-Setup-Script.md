@@ -1,3 +1,6 @@
+# Version 0.7.4.4
+- Added sudo keepalive loop for mint installs
+
 # Version 0.7.4.3
 - Testing g++ dependency for hamlib
 - Removed auto removal of source directories.

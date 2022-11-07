@@ -170,12 +170,12 @@ fi
 
 function confirm_os() {
 
-if [[ $OSCN =~ buster|bullseye|una|vanessa ]]; then
+if [[ $OSCN =~ una|vanessa ]]; then
   echo "Continuing with install"
 else
    yad --image=$DIR/images/corps-icon.png --center \
       --title "Not Supported OS" \
-      --text "::: Exiting due to unsupported OS.  This script has only been tested on Mint 21 at this time." ${r} ${c}
+      --text "::: Exiting due to unsupported OS.  This script has only been tested on Mint 20.3 and 21 at this time." ${r} ${c}
       exit 1
 fi
 }
