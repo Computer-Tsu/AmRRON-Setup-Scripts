@@ -170,12 +170,12 @@ fi
 
 function confirm_os() {
 
-if [[ $OSCN =~ una|vanessa ]]; then
+if [[ $OSCN =~ bullseye|una|vanessa ]]; then
   echo "Continuing with install"
 else
    yad --image=$DIR/images/corps-icon.png --center \
       --title "Not Supported OS" \
-      --text "::: Exiting due to unsupported OS.  This script has only been tested on Mint 20.3 and 21 at this time." ${r} ${c}
+      --text "::: Exiting due to unsupported OS.  This script has only been tested on Raspberry Pi Bullseye, Mint 20.3 and 21 at this time." ${r} ${c}
       exit 1
 fi
 }
@@ -205,13 +205,12 @@ echo "VARA HF URL: ${VARAHFLINK}"
 function primer_menu() {
 
 echo "This program is designed to assist you with installing VARA HF and VARA FM, \
-on your linux machine.  The current version has only been tested on Mint 21.  I will \
-continue to expand support for Mint 20 and Rasberry Pi OS in the future.
+on your linux machine.  The current version has been tested on Raspberry Pi Bullseye 64bit, Mint 20.3, and Mint 21. \
 
 Super User (sudo) priveledges are required to perform the apt-get \
 commands.
 
-You should have been asked for your password in the terminal to perform some \
+If on Mint, you should have been asked for your password in the terminal to perform some \
 tasks but you should not run the entire program as Root. \
 
 You will need to accept agreements and interact with the installers.
@@ -220,7 +219,7 @@ line of this script to alsa if you desire to use alsa instead.
 
 This will: \
 check and add user to the dialout, audio, and tty usergroups; \
-Install wine and winetricks; download and install VARA HF and FM" | yad \
+install wine and winetricks; download and install VARA HF and FM" | yad \
 --image=$DIR/images/corps-icon.png \
 --text-info \
 --wrap \
@@ -429,7 +428,7 @@ rc=$?
   if [[ $rc -eq 2 ]]; then
   sudo shutdown -r now
   elif [[ $rc -eq 1 ]]; then
-echo "Good luck and 73's" | yad --image=$DIR/images/corps-icon.png \
+echo "Good luck and 73's.   If you have any issues or suggestions please contact tb14@protonmail.com or submit a merge request on gitlab." | yad --image=$DIR/images/corps-icon.png \
 --text-info --wrap \
 --center --button="gtk-ok:0" \
 --title "Thank you." ${r} ${c}
