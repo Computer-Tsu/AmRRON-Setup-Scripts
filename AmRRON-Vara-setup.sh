@@ -331,14 +331,14 @@ megadl ${VARAFMLINK} ||
 #{ ERRCODE="Failed to download VARA Chat"; errors; return; }
 
 
-unzip VARA\ FM\ $VARAFMVER\ Setup.zip ||
+unzip VARA\ FM\ $VARAFMVER*.zip ||
 { ERRCODE="Failed to unzip VARA FM"; errors; return; }
-unzip VARA\ HF\ $VARAHFVER\ Setup.zip ||
+unzip VARA\ HF\ $VARAHFVER*.zip ||
 { ERRCODE="Failed to unzip VARA HF"; errors; return; }
 #unzip VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 #{ ERRCODE="Failed to unzip VARA Chat"; errors; return; }
 
-rm VARA\ FM\ $VARAFMVER\ Setup.zip VARA\ HF\ $VARAHFVER\ Setup.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
+rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 { ERRCODE="Failed to remove VARA zip files"; errors; return; }
 #install VARA FM with wine
 /usr/bin/wine VARA\ FM\ setup\ \(Run\ as\ Administrator\).exe ||
