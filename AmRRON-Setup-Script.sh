@@ -1502,13 +1502,16 @@ if [[ ${WSJTXVER} == ${NEWWSJTX} ]]; then
       #install from source 
         sudo apt install -y qtmultimedia5-dev libqt5serialport5-dev qttools5-dev qttools5-dev-tools libqt5multimedia5-plugins libboost-all-dev libfftw3-dev libreadline-dev libusb-1.0-0-dev libudev-dev portaudio19-dev cmake libgfortran5
         
-        cd $USERDIR && wget -N https://physics.princeton.edu/pulsar/K1JT/wsjtx-${NEWWSJTX}.tgz
+#        cd $USERDIR && curl -sL https://sourceforge.net/projects/wsjt/files/wsjtx-${NEWWSJTX}/wsjtx-${NEWWSJTXr}.tgz/download
 
 
-WSJTXPKG=$(curl -s https://physics.princeton.edu/pulsar/k1jt/wsjtx.html | grep .tgz | sed 's/.*="//;s/">.*$//' | head -1)
-WSJTXDIR=$(echo $WSJTXPKG | sed 's/.tgz//')
+#WSJTXPKG=$(curl -sL https://sourceforge.net/projects/wsjt/files/wsjtx-${NEWWSJTX} | grep .tgz | sed 's/.*="//;s/">.*$//' | head -1)
+#WSJTXDIR=$(echo $WSJTXPKG | sed 's/.tgz//')
+WSJTXPKG=wsjtx-${NEWWSJTX}.tgz
+WSJTXDIR=wsjtx-${NEWWSJTX}
 
-  wget -P $USERDIR/ -N https://physics.princeton.edu/pulsar/k1jt/$WSJTXPKG ||
+#  wget -P $USERDIR/ -N https://physics.princeton.edu/pulsar/k1jt/$WSJTXPKG ||
+  cd $USERDIR && curl -sL https://sourceforge.net/projects/$WSJTXDIR/$WSJTXPKG/download ||
         { ERRCODE="Failed to download WSJTX"; errors; return; }
 
   cd $USERDIR && tar -xvf $USERDIR/$WSJTXPKG && rm $USERDIR/$WSJTXPKG ||
