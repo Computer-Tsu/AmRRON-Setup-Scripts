@@ -868,7 +868,7 @@ fi
             			./configure --enable-optimizations=native && make && sudo make install ||
          		  	{ ERRCODE="Failed to compile FLWRAP"; errors; return; }
         			else
-		        	  ./configure && make && sudo make \
+		        	  ./configure CXXFLAGS="-std=c++14" && make && sudo make \
 install ||
 { ERRCODE="Failed to compile FLWRAP"; errors; return; }
 	fi
