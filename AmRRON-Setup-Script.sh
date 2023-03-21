@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.4.4  ########################
+########################  AmRRON Setup Script v0.7.4.5  ########################
 ########################        Created by TB-14        ########################
-########################           06 NOV 22            ########################
+########################           21 MAR 23            ########################
 ################################################################################
 ################################################################################
 #
@@ -374,7 +374,7 @@ fi
 echo "Please wait while I determine the most current versions available...."
 
 NEWHAMLIB=$(curl -s https://sourceforge.net/projects/hamlib/files/latest/download | \
-grep -o https://downloads.sourceforge.net/project/hamlib/hamlib/[0-9].[0-9] | \
+grep -o https://downloads.sourceforge.net/project/hamlib/hamlib/[^/]*/ | \
 head -n 1 | awk -F "/" '{print $7}')
 if [[ $NEWHAMLIB == "" ]]; then
 	NEWHAMLIB="SERVER DOWN"
