@@ -450,7 +450,7 @@ fi
 echo "70% Complete"
 
 NEWCHIRP=$(curl -sL https://trac.chirp.danplanet.com/download\?stream\=next | \
-grep .tar.gz | awk -F 'chirp-daily-' '{print $2}' | head -c 8)
+grep .tar.gz | awk -F 'chirp-' '{print $2}' | head -c 8)
 if [[ $NEWCHIRP == "" ]]; then
 	NEWCHIRP="SERVER DOWN"
 fi
