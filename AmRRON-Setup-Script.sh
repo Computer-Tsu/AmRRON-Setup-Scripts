@@ -1505,6 +1505,9 @@ if [[ ${CHIRP} == ${NEWCHIRP} ]]; then
         tar -xvf chirp-$NEWCHIRP.tar.gz && cd chirp-$NEWCHIRP/ ||
         { ERRCODE="Failed to extract Chirp-Next"; errors; return; }
 
+        sudo apt install -y git python3-wxgtk4.0 python3-serial python3-six python3-future python3-requests python3-pip ||
+        { ERRCODE="Failed to install python dependencies for Chirp-Next"; errors; return; }
+
         sudo python3 setup.py install ||
         { ERRCODE="Failed to install Chirp-Next"; errors; return; }
         fi
@@ -3119,7 +3122,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "CHIRP" "Radio Programing Software" "${CHIRP}" "${NEWCHIRP}" \
  false "WSJTX" "WSJTX Weak Signal QSO program" "${WSJTXVER}" "${NEWWSJTX}" \
  false "JS8CALL" "JS8Call Weak Signal QSO program." "${JS8CALLVER}" "${NEWJS8CALLVER}" \
- false "COMSTATX" "JS8Call mapping (Mint only)" "Unknown" "Beta 0.06" \
+ false "COMSTATX" "JS8Call mapping (Mint only)" "Unknown" "Unknown" \
  false "PULSE" "Pulseaudio suite.  Includes pulseaudio, pavucontrol, and pulseaudio-utils." "Unable to determine" "Unable to determine" \
  false "UBLOX" "Installs programs and settings to use the UBLOX GPS for system time." "Unable to determine" "Unable to determine" \
  false "FORMS" "AmRRON Form templates will be downloaded." "Unknown" "Version 3" \
