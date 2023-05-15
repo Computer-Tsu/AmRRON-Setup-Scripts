@@ -1539,7 +1539,11 @@ WSJTXPKG=wsjtx-${NEWWSJTX}.tgz
 WSJTXDIR=wsjtx-${NEWWSJTX}
 
 #  wget -P $USERDIR/ -N https://physics.princeton.edu/pulsar/k1jt/$WSJTXPKG ||
-  cd $USERDIR && curl -sL https://sourceforge.net/projects/$WSJTXDIR/$WSJTXPKG/download ||
+
+#  cd $USERDIR && curl -sL https://sourceforge.net/projects/$WSJTXDIR/$WSJTXPKG/download ||
+#       { ERRCODE="Failed to download WSJTX"; errors; return; }
+
+ cd $USERDIR && wget --tries 2 --connect-timeout=60 https://sourceforge.net/projects/wsjt/files/$WSJTXPKG ||
         { ERRCODE="Failed to download WSJTX"; errors; return; }
 
   cd $USERDIR && tar -xvf $USERDIR/$WSJTXPKG && rm $USERDIR/$WSJTXPKG ||
