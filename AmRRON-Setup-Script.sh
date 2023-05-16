@@ -2110,13 +2110,13 @@ Terminal=false
 Type=Application
 Categories=Radio;" > $HOME/Desktop/chirp.desktop ||
     { ERRCODE="Failed to create desktop icon for chirp"; errors; }
-fi
+
 
 if [[ ! -f $USERDIR/icons/chirp.png ]]; then
     mkdir -p $USERDIR/icons && wget --no-check-certificate -P $USERDIR/icons/chirp.png -N https://user-images.githubusercontent.com/46135240/61046260-f7616a80-a3dc-11e9-9bb3-da248bcb73a9.png ||
     { ERRCODE="Failed to icon image for chirp"; errors; }
     fi
-
+fi
 
 
 if [[ -f $USERDIR/commstatone/commstat.py ]]; then
