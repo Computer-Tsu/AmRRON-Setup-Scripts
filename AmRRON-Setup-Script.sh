@@ -2852,11 +2852,11 @@ if [[ $VCVER == $NEWVC ]]; then
   elif [[ $OSCN = "bullseye" ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Debian-11-${SYS}.deb"
   
-  elif [[ $OSCN =~ "vanessa" ]]; then
-      VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Debian-11-${SYS}.deb"
+  elif [[ $OSCN =~ (vanessa|vera|victoria) ]]; then
+      VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-22.04-${SYS}.deb"
 
   elif [[ $OSCN =~ (ulyana|ulyssa|uma|una) ]]; then
-      VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Debian-10-${SYS}.deb"
+      VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-20.04-${SYS}.deb"
 
   elif [[ $OSCN =~ (eoan|focal|amber) ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-19.10-${SYS}.deb"
