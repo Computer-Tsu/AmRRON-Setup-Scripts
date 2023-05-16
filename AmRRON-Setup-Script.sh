@@ -2086,6 +2086,53 @@ if hash yaac 2>/dev/null; then
 
 fi
 
+if hash gpa 2>/dev/null; then
+echo "[Desktop Entry]
+Name=GnuPrivacyAssist
+GenericName=GPA
+Comment=GPG Key Management
+Exec=gpa
+Icon=gpa
+Terminal=false
+Type=Application
+Categories=Network;Security;" > $HOME/Desktop/gpa.desktop ||
+    { ERRCODE="Failed to create desktop icon for GPA"; errors; }
+fi
+
+if hash chirp 2>/dev/null; then
+echo "[Desktop Entry]
+Name=Chirp
+GenericName=Chirp
+Comment=Radio Programing
+Exec=chirp
+Icon=chirp
+Terminal=false
+Type=Application
+Categories=Radio;" > $HOME/Desktop/chirp.desktop ||
+    { ERRCODE="Failed to create desktop icon for chirp"; errors; }
+fi
+
+if [[ -f $USERDIR/commstatone/commstat.py ]]; then
+
+echo "[Desktop Entry]
+Name=CommstatOne
+GenericName=CommstatOne
+Comment=Commstat JS8 SA Tool
+Path=$USERDIR/commstatone/
+Exec=python3 commstat.py
+Icon=$USERDIR/icons/commstat.jpg
+Terminal=false
+Type=Application
+Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
+{ ERRCODE="Failed to create desktop icon for CommstatOne"; errors; }
+
+if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
+    mkdir -p $USERDIR/icons && wget --no-check-certificate -P $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
+    { ERRCODE="Failed to icon image for commstat"; errors; }
+    fi
+fi
+
+
 chmod +x $HOME/Desktop/*.desktop
 
 }
