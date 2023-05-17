@@ -2113,7 +2113,7 @@ Categories=Radio;" > $HOME/Desktop/chirp.desktop ||
 
 
 if [[ ! -f $USERDIR/icons/chirp.png ]]; then
-    mkdir -p $USERDIR/icons && wget --no-check-certificate -P $USERDIR/icons/chirp.png -N https://user-images.githubusercontent.com/46135240/61046260-f7616a80-a3dc-11e9-9bb3-da248bcb73a9.png ||
+    mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/chirp.png -N https://user-images.githubusercontent.com/46135240/61046260-f7616a80-a3dc-11e9-9bb3-da248bcb73a9.png ||
     { ERRCODE="Failed to icon image for chirp"; errors; }
     fi
 fi
@@ -2134,7 +2134,7 @@ Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
 { ERRCODE="Failed to create desktop icon for CommstatOne"; errors; }
 
 if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
-    mkdir -p $USERDIR/icons && wget --no-check-certificate -P $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
+    mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
     { ERRCODE="Failed to icon image for commstat"; errors; }
     fi
 fi
