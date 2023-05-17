@@ -1,3 +1,12 @@
+# Version 0.7.5.0
+- Fixed Hamlib link
+- Moved Chirp to Chirp Next
+- Fixed Voacapl for Mint 21.1
+- Fixed Mint 21.1 Version checking
+- Fixed Veracrypt links
+- Fixed WSJTX Download
+- Fixed FLWrap compile error
+
 # Version 0.7.4.5
 - Added ComstatX for Mint installations
 
