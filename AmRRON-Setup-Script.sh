@@ -3235,7 +3235,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "VARIM" "VARA Graphical ARIM interface" "${VARIM}" "${NEWVARIM}" \
  false "PAT" "ARDOP email client / Winlink alternative" "${PAT}"  "${NEWPAT}" \
  false "FINDARDOP" "Program by KM4ACK to find ardop stations" "${FINDARDOPVER}" "Unable to determine" \
- false "VOACAP" "VOACAP Propagation tool and python GUI." "Unable to determine" "Unable to determine" \
+ false "VOACAP" "VOACAP Propagation tool and python GUI." "${VOACAPLVER}" "${NEWVOACAPL}" \
  false "CHIRP" "Radio Programing Software" "${CHIRP}" "${NEWCHIRP}" \
  false "WSJTX" "WSJTX Weak Signal QSO program" "${WSJTXVER}" "${NEWWSJTX}" \
  false "JS8CALL" "JS8Call Weak Signal QSO program." "${JS8CALLVER}" "${NEWJS8CALLVER}" \
