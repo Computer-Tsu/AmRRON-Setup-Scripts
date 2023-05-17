@@ -1446,7 +1446,8 @@ fi
 
     fi
 
-    sudo apt-get -y install build-essential python3-matplotlib python3-cartopy python3-scipy ||
+
+    sudo apt-get -y install build-essential yelp-tools python3-matplotlib python3-cartopy python3-scipy ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
     cd $USERDIR && wget -N https://github.com/jawatson/pythonprop/archive/refs/tags/v0.30.1.tar.gz ||
