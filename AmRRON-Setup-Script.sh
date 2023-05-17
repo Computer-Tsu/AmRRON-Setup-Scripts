@@ -1462,6 +1462,9 @@ fi
     ./autogen.sh && ./configure && sudo make install ||
         { ERRCODE="Failed to compile VOACAPL pythonprop GUI"; errors; return; }
 
+    cp $USERDIR/pythonprop-0.30.1/data/voacapgui.desktop ~/Desktop/ ||
+        { ERRCODE="Failed to copy VOACAPL pythonprop GUI desktop shortcut"; errors; return; }
+
 #else
 
  #     { echo voacap_os >> /tmp/cleanup; } && { ERRCODE="VOACAP GUI is not supported on your OS."; errors; return; }
