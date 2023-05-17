@@ -1421,7 +1421,7 @@ function voacap_install() {
                 { ERRCODE="Failed to extract VOACAPL"; errors; return; }
 
 
-    ./configure && make -j4 && sudo make install ||
+    ./configure && make -j 1 && sudo make install ||
                 { ERRCODE="Failed to compile VOACAPL"; errors; return; }
 
 
