@@ -1417,7 +1417,7 @@ function voacap_install() {
     cd $USERDIR && wget -N https://github.com/jawatson/voacapl/archive/refs/tags/v.0.7.6.tar.gz ||
                 { ERRCODE="Failed to download VOACAPL"; errors; return; }
 
-    tar -xzf voacapl-0.7.6.tar.gz && rm voacapl-0.7.6.tar.gz && cd voacapl-0.7.6 ||
+    tar -xzf v.0.7.6.tar.gz && rm v.0.7.6.tar.gz && cd voacapl-v.0.7.6 ||
                 { ERRCODE="Failed to extract VOACAPL"; errors; return; }
 
 
@@ -1435,7 +1435,7 @@ function voacap_install() {
                 { ERRCODE="Failed to download VOACAPL pythonprop GUI"; errors; return; }
 
 
-    tar -xzf pythonprop-0.30.1.tar.gz && rm pythonprop-0.30.1tar.gz && cd pythonprop-0.30.1 ||
+    tar -xzf v0.30.1.tar.gz && rm v0.30.1.tar.gz && cd pythonprop-0.30.1 ||
         { ERRCODE="Failed to extract VOACAPL pythonprop GUI"; errors; return; }
 
 
