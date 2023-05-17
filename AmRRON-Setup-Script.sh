@@ -1411,8 +1411,8 @@ function voacap_install() {
 
   
 
-  sudo apt-get -y install gfortran ||
-                { ERRCODE="Failed to get gfortran dependency for VOACAPL"; errors; return; }
+  sudo apt-get install -y gfortran yelp python3-gi python3-gi-cairo rarian-compat gnome-doc-utils pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev ||
+                { ERRCODE="Failed to get dependencies for VOACAPL"; errors; return; }
 
     cd $USERDIR && wget -N https://github.com/jawatson/voacapl/archive/refs/tags/v.0.7.6.tar.gz ||
                 { ERRCODE="Failed to download VOACAPL"; errors; return; }
