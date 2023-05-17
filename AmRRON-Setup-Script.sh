@@ -1426,14 +1426,15 @@ fi
 
          else
               echo "Installing / Updating VOACAPL to version ${NEWVOACAPL}"
+              NEWVOACAPLFILE=v.${NEWVOACAPL}.tar.gz
 
   sudo apt-get install -y gfortran yelp python3-gi python3-gi-cairo pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev ||
                 { ERRCODE="Failed to get dependencies for VOACAPL"; errors; return; }
 
-    cd $USERDIR && wget -N https://github.com/jawatson/voacapl/archive/refs/tags/v.0.7.6.tar.gz ||
+    cd $USERDIR && wget -N https://github.com/jawatson/voacapl/archive/refs/tags/${NEWVOACAPLFILE} ||
                 { ERRCODE="Failed to download VOACAPL"; errors; return; }
 
-    tar -xzf v.0.7.6.tar.gz && rm v.0.7.6.tar.gz && cd voacapl-v.0.7.6 ||
+    tar -xzf ${NEWVOACAPLFILE} && rm ${NEWVOACAPLFILE} && cd voacapl-v.${NEWVOACAPL} ||
                 { ERRCODE="Failed to extract VOACAPL"; errors; return; }
 
 
