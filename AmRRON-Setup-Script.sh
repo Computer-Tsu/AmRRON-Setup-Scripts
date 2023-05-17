@@ -1457,7 +1457,7 @@ fi
         { ERRCODE="Failed to extract VOACAPL pythonprop GUI"; errors; return; }
 
 
-    ./configure && sudo make install ||
+    ./autogen.sh && ./configure && sudo make install ||
         { ERRCODE="Failed to compile VOACAPL pythonprop GUI"; errors; return; }
 
 #else
