@@ -355,8 +355,11 @@ else
   BMVER="NOT INSTALLED"
 fi
 
-
-
+if hash voacapl 2>/dev/null; then
+    VOACAPLVER=$(voacapl --version | awk -F 'release' '{print $2}' | sed s/\ //)
+else
+    VOACAPLVER="NOT INSTALLED"
+fi
 }
 
 
@@ -461,6 +464,11 @@ NEWELECTRUM=$(curl -s https://github.com/spesmilo/electrum/blob/master/RELEASE-\
 NOTES | grep Release | head -n 1 | grep -o '[0-9].[0-9].[0-9]')
 if [[ $NEWELECTRUM == "" ]]; then
 	NEWELECTRUM="SERVER DOWN"
+fi
+
+NEWVOACAPL=$(curl -sL https://api.github.com/repos/jawatson/voacapl/releases/latest | grep tag_name | awk -F 'v.' '{print $2}' | sed s/\",//)
+if [[ $NEWVOACAPL == "" ]]; then
+    NEWVOACAPL="SERVER DOWN"
 fi
 
 echo "90% Complete"
@@ -1409,7 +1417,15 @@ fi
 
 function voacap_install() {
 
-  
+  if [[ $NEWVOACAPL == "SERVER DOWN" ]]; then
+    echo "VOACAPL server unresponsive or broken link." >> /tmp/failures
+    return
+fi
+    if [[ ${VOACAPLVER} == ${NEWVOACAPL} ]]; then
+            echo "VOACAPL is already at the most current version"
+
+         else
+              echo "Installing / Updating VOACAPL to version ${NEWVOACAPL}"
 
   sudo apt-get install -y gfortran yelp python3-gi python3-gi-cairo pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev ||
                 { ERRCODE="Failed to get dependencies for VOACAPL"; errors; return; }
@@ -1427,6 +1443,8 @@ function voacap_install() {
 
     makeitshfbc ||
                 { ERRCODE="VOACAPL makeitshfbc failed"; errors; return; }
+
+    fi
 
     sudo apt-get -y install build-essential python3-matplotlib python3-cartopy python3-scipy ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
