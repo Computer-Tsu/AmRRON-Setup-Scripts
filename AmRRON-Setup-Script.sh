@@ -3,7 +3,7 @@
 ################################################################################
 ########################  AmRRON Setup Script v0.7.5.0  ########################
 ########################        Created by TB-14        ########################
-########################           17 MAY 23            ########################
+########################           18 MAY 23            ########################
 ################################################################################
 ################################################################################
 #
@@ -530,7 +530,7 @@ function noOS_Support() {
 	yad --image=$DIR/images/corps-icon.png --center --no-buttons \
 		--title "INVALID OS DETECTED" \
 		--text "A valid OS was not detected.\n\nThis installer was designed for \
-Debian based distros; specifically Raspbian Stretch, Linux Mint 18.3 / 19.1 and Ubuntu 18.04." \
+Debian based distros; specifically Raspberry Pi OS Buster and Bullseye (32bit and 64bit), Linux Mint 20.3 and 21." \
 		${r} ${c}
 		exit 1
 
@@ -4155,7 +4155,7 @@ Please navigate to your Radio directory and enter the commstatone directory.  Ty
 to make the installation script executable and then run the script with './linuxinstall.sh'. After installation, \
 type python commstat.py or python3 commstat.py from the installaion directory or use the desktop launcher. \
 
-You will need to provide the path to you DIRECTED.TXT file of JS8Call.  Setup JS8Call first then "
+You will need to provide the path to you DIRECTED.TXT file of JS8Call.  Setup JS8Call first then determine the location of the DIRECTED.TXT file for your installation. "
   cleanupyad
         ;;
   
