@@ -1448,7 +1448,7 @@ fi
     fi
 
 
-    sudo apt-get -y install build-essential yelp-tools python3-matplotlib python3-cartopy python3-scipy ||
+    sudo apt-get -y install build-essential yelp-tools python3-matplotlib python3-cartopy python3-scipy autotools-dev ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
     cd $USERDIR && wget -N https://github.com/jawatson/pythonprop/archive/refs/tags/v0.30.1.tar.gz ||
@@ -4151,8 +4151,11 @@ ARDOP_GUI on a 64bit OS prior to Mint 19+ and Ubuntu 18.04+"
       comstatone)
 TITLE="ComstatONE Downloaded"
 TEXT="ComstatONE has been downloaded but requires manual installation for now.  \
-Please navigate to your Radio directory and enter the commstatone directory.  Type chmod +x linuxinstall.sh \
-to run after installation, type python commstat.py or python3 commstat.py"
+Please navigate to your Radio directory and enter the commstatone directory.  Type 'chmod +x linuxinstall.sh' \
+to make the installation script executable and then run the script with './linuxinstall.sh'. After installation, \
+type python commstat.py or python3 commstat.py from the installaion directory or use the desktop launcher. \
+
+You will need to provide the path to you DIRECTED.TXT file of JS8Call.  Setup JS8Call first then "
   cleanupyad
         ;;
   
