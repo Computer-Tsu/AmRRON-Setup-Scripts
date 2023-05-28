@@ -1,3 +1,7 @@
+# Version 0.7.5.1
+- Added install option for Kleopatra GnuPG key manager and crypto GUI
+- Changed Easy button / Security tools Install All option to choose Kleopatra instead of GPA.
+
 # Version 0.7.5.0
 - Fixed Hamlib link
 - Moved Chirp to Chirp Next

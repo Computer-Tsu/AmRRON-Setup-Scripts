@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.5.0  ########################
+########################  AmRRON Setup Script v0.7.5.1  ########################
 ########################        Created by TB-14        ########################
-########################           18 MAY 23            ########################
+########################           28 MAY 23            ########################
 ################################################################################
 ################################################################################
 #
@@ -339,6 +339,12 @@ if hash gpa 2>/dev/null; then
 	GPAVER="INSTALLED"
 else
 	GPAVER="NOT INSTALLED"
+fi
+
+if hash kleopatra 2>/dev/null; then
+    KLEOPATRAVER="INSTALLED"
+else
+    KLEOPATRAVER="NOT INSTALLED"
 fi
 
 if hash veracrypt 2>/dev/null; then
@@ -2163,6 +2169,19 @@ Categories=Network;Security;" > $HOME/Desktop/gpa.desktop ||
     { ERRCODE="Failed to create desktop icon for GPA"; errors; }
 fi
 
+if hash kleopatra 2>/dev/null; then
+echo "[Desktop Entry]
+Name=Kleopatra
+GenericName=Kleopatra
+Comment=GPG Key Management
+Exec=kleopatra
+Icon=kleopatra
+Terminal=false
+Type=Application
+Categories=Network;Security;" > $HOME/Desktop/kleopatra.desktop ||
+    { ERRCODE="Failed to create desktop icon for Kleopatra"; errors; }
+fi
+
 if hash chirp 2>/dev/null; then
 echo "[Desktop Entry]
 Name=Chirp
@@ -2815,6 +2834,10 @@ function gpa_install() {
 sudo apt-get install -y gpa
 }
 
+function kleopatra_install() {
+sudo apt-get install -y kleopatra scdaemon
+}
+
 function harden_ssh() {
 if [[ ! -f $HOME/.ssh/authorized_keys ]]; then
 	mkdir -p $HOME/.ssh/ && touch $HOME/.ssh/authorized_keys ||
@@ -3449,6 +3472,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "PFE" "Paranoia Tools File Encrypter.  Encrypt/Decrypt files" "${PFEVER}" \
  false "GTKHASH" "GTK based file hash tool" "${GTKHASHVER}" \
  false "GPA" "GNU Privacy Assist Key Manager" "${GPAVER}" \
+ false "KLEOPATRA" "GnuPG Certificate Manager and Crypto tool" "${KLEOPATRAVER}" \
  false "VERACRYPT" "Disk/File Encryption. $NEWVC" "${VCVER}" \
  false "BITMESSAGE" "Bitmessage secure decentralized email" "${BMVER}" \
  false "HARDEN_SSH" "Change folder permissions and provide SSH tips document." "" \
@@ -3460,7 +3484,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 rc=$?
 
  if [[ $rc == 2 ]]; then
-  securityArray=(FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA)
+  securityArray=(FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA)
 
 	for i in "${securityArray[@]}"
 		do
@@ -3817,7 +3841,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH GPA ICONS)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS)
 
   for i in "${easyArray[@]}"
     do
@@ -4011,6 +4035,9 @@ cat /tmp/results | yad --text-info --center \
 	GPA) echo "Installing GNU Privacy Assist"
 		gpa_install
 		;;
+    KLEOPATRA) echo "Installing Kleopatra GnuPG manager"
+        kleopatra_install
+        ;;
 	HARDEN_SSH) echo "Hardening SSH and creating guide at $HOME/Documents"
 		harden_ssh
 	        ;;
