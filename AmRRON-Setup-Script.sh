@@ -1741,12 +1741,14 @@ function ublox_gps_setup() {
 #fi
 
 #Bullseye and Mint 21
-if [[ $OSCN =~ (bullseye|vanessa) ]]; then
-sudo apt install -y gpsd gpsd-clients chrony gpsd-tools
+if [[ $OSCN =~ (bullseye|vanessa|vera) ]]; then
+sudo apt install -y gpsd gpsd-clients chrony gpsd-tools ||
+       { ERRCODE="Failed to install gpsd related packages"; errors; return; }
 
 #Buster
 elif [[ $OSCN = buster ]]; then
-sudo apt install -y gpsd gpsd-clients chrony python-gps
+sudo apt install -y gpsd gpsd-clients chrony python-gps ||
+       { ERRCODE="Failed to install gpsd related packages"; errors; return; }
 
 #Mint 20.3
 elif [[ $OSCN = una ]]; then 
