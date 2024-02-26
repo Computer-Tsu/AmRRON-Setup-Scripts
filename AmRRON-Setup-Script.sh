@@ -1603,7 +1603,8 @@ if [[ ${WSJTXVER} == ${NEWWSJTX} ]]; then
 #WSJTXPKG=$(curl -sL https://sourceforge.net/projects/wsjt/files/wsjtx-${NEWWSJTX} | grep .tgz | sed 's/.*="//;s/">.*$//' | head -1)
 #WSJTXDIR=$(echo $WSJTXPKG | sed 's/.tgz//')
 WSJTXPKG=wsjtx-${NEWWSJTX}.tgz
-WSJTXDIR=wsjtx-${NEWWSJTX}
+WSJTXBASEDIRVER=$(${NEWWSJTX} | awk -F "-" '{print $1}')
+WSJTXDIR=$(wsjtx-${WSJTXBASEDIRVER})
 
 #  wget -P $USERDIR/ -N https://physics.princeton.edu/pulsar/k1jt/$WSJTXPKG ||
 
