@@ -170,7 +170,7 @@ fi
 
 function confirm_os() {
 
-if [[ $OSCN =~ bullseye|una|vanessa ]]; then
+if [[ $OSCN =~ bullseye|una|vanessa|vera|victoria|virginia ]]; then
   echo "Continuing with install"
 else
    yad --image=$DIR/images/corps-icon.png --center \
