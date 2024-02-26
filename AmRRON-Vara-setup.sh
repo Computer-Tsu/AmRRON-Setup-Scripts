@@ -194,7 +194,7 @@ echo "VARA FM: ${VARAFMVER} available"
 #VARACHATVER=$(curl -s https://rosmodem.wordpress.com/ | grep -m 1 "VARA Chat" | awk -F "VARA Chat" '{print $2}' | awk -F " " '{print $1}' | sed s/\ //g)
 
 
-VARAFMLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAFMVER}%20setup.zip
+VARAFMLINK=https://downloads.winlink.org/VARA%20Products/VARA%20FM%20${VARAFMVER}%20setup.zip
 echo "VARA FM URL: ${VARAFMLINK}"
 
 VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20setup.zip
@@ -319,23 +319,23 @@ fi
 cd $HOME/Downloads
 wget ${VARAHFLINK} ||
 { ERRCODE="Failed to download VARA HF"; errors; return; }
-#wget ${VARAFMLINK} ||
-#{ ERRCODE="Failed to download VARA FM"; errors; return; }
+wget ${VARAFMLINK} ||
+{ ERRCODE="Failed to download VARA FM"; errors; return; }
 
 
-#unzip VARA\ FM\ $VARAFMVER*.zip ||
-#{ ERRCODE="Failed to unzip VARA FM"; errors; return; }
+unzip VARA\ FM\ $VARAFMVER*.zip ||
+{ ERRCODE="Failed to unzip VARA FM"; errors; return; }
 unzip VARA\ HF\ $VARAHFVER*.zip ||
 { ERRCODE="Failed to unzip VARA HF"; errors; return; }
 #unzip VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 #{ ERRCODE="Failed to unzip VARA Chat"; errors; return; }
 
-rm VARA\ HF\ $VARAHFVER*.zip ||
-#rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
+#rm VARA\ HF\ $VARAHFVER*.zip ||
+rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 { ERRCODE="Failed to remove VARA zip files"; errors; return; }
 #install VARA FM with wine
-#/usr/bin/wine VARA\ FM\ setup\ \(Run\ as\ Administrator\).exe ||
-#{ ERRCODE="Failed to install VARA FM"; errors; return; }
+/usr/bin/wine VARA\ FM\ setup\ \(Run\ as\ Administrator\).exe ||
+{ ERRCODE="Failed to install VARA FM"; errors; return; }
 #install VARA with wine
 /usr/bin/wine VARA\ setup\ \(Run\ as\ Administrator\).exe ||
 { ERRCODE="Failed to install VARA HF"; errors; return; }
