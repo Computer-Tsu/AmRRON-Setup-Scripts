@@ -1,3 +1,7 @@
+# Version 0.7.5.3
+- Fixed WSJTX install
+- Moved ICOM Grid Square Map to setup-scripts/Files for storage.  Icom no longer hosts file.
+
 # Version 0.7.5.2
 - Added Linux Mint version checking for 21.1 / 21.2 / 21.3
 
