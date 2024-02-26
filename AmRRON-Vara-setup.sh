@@ -319,22 +319,23 @@ fi
 cd $HOME/Downloads
 wget ${VARAHFLINK} ||
 { ERRCODE="Failed to download VARA HF"; errors; return; }
-wget ${VARAFMLINK} ||
-{ ERRCODE="Failed to download VARA FM"; errors; return; }
+#wget ${VARAFMLINK} ||
+#{ ERRCODE="Failed to download VARA FM"; errors; return; }
 
 
-unzip VARA\ FM\ $VARAFMVER*.zip ||
-{ ERRCODE="Failed to unzip VARA FM"; errors; return; }
+#unzip VARA\ FM\ $VARAFMVER*.zip ||
+#{ ERRCODE="Failed to unzip VARA FM"; errors; return; }
 unzip VARA\ HF\ $VARAHFVER*.zip ||
 { ERRCODE="Failed to unzip VARA HF"; errors; return; }
 #unzip VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 #{ ERRCODE="Failed to unzip VARA Chat"; errors; return; }
 
-rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
+rm VARA\ HF\ $VARAHFVER*.zip ||
+#rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHATVER\ Setup.zip ||
 { ERRCODE="Failed to remove VARA zip files"; errors; return; }
 #install VARA FM with wine
-/usr/bin/wine VARA\ FM\ setup\ \(Run\ as\ Administrator\).exe ||
-{ ERRCODE="Failed to install VARA FM"; errors; return; }
+#/usr/bin/wine VARA\ FM\ setup\ \(Run\ as\ Administrator\).exe ||
+#{ ERRCODE="Failed to install VARA FM"; errors; return; }
 #install VARA with wine
 /usr/bin/wine VARA\ setup\ \(Run\ as\ Administrator\).exe ||
 { ERRCODE="Failed to install VARA HF"; errors; return; }
