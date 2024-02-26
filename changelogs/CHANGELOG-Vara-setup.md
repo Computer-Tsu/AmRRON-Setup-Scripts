@@ -1,3 +1,8 @@
+# Version 0.4
+- Updated Linux Mint version checking through 21.3
+- Updated download links to point to downloads.winlink.org
+- Removed MegaDL
+
 # Version 0.3
 - Installs on Bullseye 64bit.
 

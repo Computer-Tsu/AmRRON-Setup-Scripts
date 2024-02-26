@@ -1,4 +1,6 @@
 # Tri-Mode Setup Changelog
+# Version 0.6.3
+ - Added Linux Mint version checking for 21.1 / 21.2 / 21.3
 
 # Version 0.6.2
  - Updated OS support list

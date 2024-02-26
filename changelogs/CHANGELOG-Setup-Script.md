@@ -1,3 +1,6 @@
+# Version 0.7.5.2
+- Added Linux Mint version checking for 21.1 / 21.2 / 21.3
+
 # Version 0.7.5.1
 - Added install option for Kleopatra GnuPG key manager and crypto GUI
 - Changed Easy button / Security tools Install All option to choose Kleopatra instead of GPA.
