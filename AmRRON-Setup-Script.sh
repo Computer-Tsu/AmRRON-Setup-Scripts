@@ -506,8 +506,8 @@ fi
 
 
 #NEWWSJTX=$(curl -s https://physics.princeton.edu/pulsar/K1JT/wsjtx.html | grep -o "wsjtx_[0-9].[0-9].[0-9]*" | awk -F "_" '{print $2}' | head -n 1)
-NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep -o "wsjtx-[0-9].[0-9].[0-9]*" | awk -F "-" '{print $2}' | head -n 1)
-
+#NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep -o "wsjtx-[0-9].[0-9].[0-9]*" | awk -F "-" '{print $2}' | head -n 1)
+NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep "released" | awk -F "title=" '{print $2}' | awk -F "/" '{print $2}')
 NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//' | sed 's/js8call-//;s/.tgz.*$//')
 
 echo "100% Complete"
@@ -1340,11 +1340,7 @@ function getardoptools_install() {
   if ! hash evince; then
   sudo apt-get install -y evince
 fi
-  if [[ ! -f $USERDIR/2013_GridSquareMap.pdf ]]; then
-  wget -P $USERDIR -N http://www.icomamerica.com/en/amateur/amateurtools/2013_\
-GridSquareMap.pdf && cp $USERDIR/2013_GridSquareMap.pdf $HOME/Documents/grid-map.pdf ||
-{ ERRCODE="Failed to download ICOM Grid Square Map"; errors; return; }
-fi
+  
   # Get ardop list script
 
 if ! hash getardoplist; then
