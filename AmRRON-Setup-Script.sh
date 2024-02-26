@@ -1605,6 +1605,11 @@ if [[ ${WSJTXVER} == ${NEWWSJTX} ]]; then
 WSJTXPKG=wsjtx-${NEWWSJTX}.tgz
 WSJTXBASEDIRVER=$(${NEWWSJTX} | awk -F "-" '{print $1}')
 WSJTXDIR=$(wsjtx-${WSJTXBASEDIRVER})
+### Testing
+echo $WSJTXPKG
+echo $WSJTXBASEDIRVER
+echo $WSJTXDIR
+###
 
 #  wget -P $USERDIR/ -N https://physics.princeton.edu/pulsar/k1jt/$WSJTXPKG ||
 
