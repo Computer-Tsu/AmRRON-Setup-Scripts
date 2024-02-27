@@ -1,3 +1,6 @@
+# Version 0.5
+- Download link changed and added additional space.  Hard coded into link for current version.  Will likely break on version change.
+
 # Version 0.4
 - Updated Linux Mint version checking through 21.3
 - Updated download links to point to downloads.winlink.org

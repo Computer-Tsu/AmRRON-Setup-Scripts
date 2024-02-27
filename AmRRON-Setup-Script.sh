@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.7.5.3  ########################
+########################  AmRRON Setup Script v0.7.5.4  ########################
 ########################        Created by TB-14        ########################
-########################           26 Feb 2024          ########################
+########################           27 Feb 2024          ########################
 ################################################################################
 ################################################################################
 #
@@ -471,7 +471,7 @@ echo "80% Complete"
 #if [[ $NEWELECTRUM == "" ]]; then
 #	NEWELECTRUM="SERVER DOWN"
 #fi
-NEWELECTRUM="SERVER DOWN"
+#NEWELECTRUM="SERVER DOWN"
 
 NEWVOACAPL=$(curl -sL https://api.github.com/repos/jawatson/voacapl/releases/latest | grep tag_name | awk -F 'v.' '{print $2}' | sed s/\",//)
 if [[ $NEWVOACAPL == "" ]]; then
@@ -3416,7 +3416,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "MATCHBOX_KEYBOARD" "Touchscreen keyboard" "${KEYBOARDVER}" \
  false "SCREEN" "Useful tool for terminal management." "${SCREENVER}" \
  false "SPEEDTEST" "Run internet speedtests from the command line." "${SPEEDTESTVER}" \
- false "ELECTRUM" "Electrum BTC Wallet." "" \
+ false "ELECTRUM" "No longer supported." "" \
  false "RASPAP" "Turn your Pi 3 into an Access Point (Hotspot)." "" \
  false "CONKY" "Conky system monitor" "${CONKYVER}" \
  false "LIBREOFFICE" "LibreOffice Suite" "${LIBREVER}" \
@@ -3424,7 +3424,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 rc=$?
 
  if [[ $rc == 2 ]]; then
-  otherArray=(GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE)
+  otherArray=(GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE)
 
 	for i in "${otherArray[@]}"
 		do
@@ -3857,7 +3857,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "PACKET" "Minicom, GTKTerm, Direwolf, etc" \
  false "SDR" "Nothing in here yet.  Stay tuned..." \
  false "SECURITY" "Veracrypt, Fail2ban, KeepassXC, Bitmessage, disable wireless etc." \
- false "OTHER" "Electrum, Hotspot, touch keyboard, gedit,etc" \
+ false "OTHER" "Hotspot, touch keyboard, gedit,etc" \
  false "ICONS" "Creates Desktop Icons for installed programs" \
  ${r} ${c} >>/tmp/mastermenu
 
@@ -3878,7 +3878,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST ELECTRUM CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOP ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL COMSTATX PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS)
 
   for i in "${easyArray[@]}"
     do
@@ -4051,9 +4051,6 @@ cat /tmp/results | yad --text-info --center \
 	RASPAP)
 		raspap_install
 		;;
-	ELECTRUM) echo "Installing Electrum Bitcoin Wallet"
-		electrum_install
-	  	;;
 	CONKY)
 		conky_install
 		;;
@@ -4310,11 +4307,8 @@ cleanupyad
   	noelectrum)
 
 TITLE="Electrum Unavailable"
-TEXT="You have selected to install Electrum on a Raspberry Pi or a system \
-that does not natively support Python 3.6.1 or greater.
-
-At this time, the required Python3 modules are not compatible with your system \
-or will need to be self satisfied."
+TEXT="This script no longer supports installing electrum.  You will need to manually determine \
+how you will need to install it for your system."
 cleanupyad
 
 	;;

@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.0.4  #########################
+ #######################       AmRRON Vara Setup v.0.5  #########################
  #######################        Created by TB-14        #########################
- #######################          26 Feb 2024           #########################
+ #######################          27 Feb 2024           #########################
  ################################################################################
  ################################################################################
 
@@ -197,7 +197,7 @@ echo "VARA FM: ${VARAFMVER} available"
 VARAFMLINK=https://downloads.winlink.org/VARA%20Products/VARA%20FM%20${VARAFMVER}%20setup.zip
 echo "VARA FM URL: ${VARAFMLINK}"
 
-VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20setup.zip
+VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20%20setup.zip
 echo "VARA HF URL: ${VARAHFLINK}"
 
 #VARACHATLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega.nz).*?(?=" target="_blank" rel="noopener noreferrer">VARA Chat v)')
