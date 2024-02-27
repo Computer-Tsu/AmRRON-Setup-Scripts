@@ -1,3 +1,6 @@
+# Version 0.7.5.4
+- Removed Electrum install option.  No longer supported via this script.
+
 # Version 0.7.5.3
 - Fixed WSJTX install
 - Moved ICOM Grid Square Map to setup-scripts/Files for storage.  Icom no longer hosts file.
