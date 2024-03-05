@@ -1,3 +1,5 @@
+# Version 0.6
+- Another edit because download link format changed.
 # Version 0.5
 - Download link changed and added additional space.  Hard coded into link for current version.  Will likely break on version change.
 
