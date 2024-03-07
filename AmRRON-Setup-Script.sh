@@ -133,9 +133,7 @@ cd $DIR && git remote set-url origin https://gitlab.com/amrron/setup-scripts.git
 
 GITSTATUS=$(git fetch --dry-run &2>/dev/null)
 
-if [[ $GITSTATUS == '' ]]; then
-    echo 'Your repo is up to date'
-else
+if [[ $GITSTATUS != '' ]]; then
     echo $GITSTATUS
     echo
     echo
