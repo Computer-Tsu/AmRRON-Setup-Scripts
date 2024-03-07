@@ -131,7 +131,7 @@ function check_repo_version() {
 
 cd $DIR && git remote set-url origin https://gitlab.com/amrron/setup-scripts.git/
 
-GITSTATUS=$(git fetch --dry-run)
+GITSTATUS="$(git fetch --dry-run)"
 
 if [[ "${GITSTATUS}" != '' ]]; then
     echo "${GITSTATUS}"
