@@ -129,7 +129,10 @@ echo "${ERRCODE}" >> /tmp/failures
 
 function check_repo_version() {
 
-echo $DIR
+
+GITSTATUS=$(cd $DIR && git status | grep 'Your branch is up to date')
+
+echo $GITSTATUS
 
 
 }
