@@ -130,8 +130,9 @@ echo "${ERRCODE}" >> /tmp/failures
 function check_repo_version() {
 
 cd $DIR && git remote set-url origin https://gitlab.com/amrron/setup-scripts.git/
+GITSTATUS=$(git fetch --dry-run | grep -o testing)
 
-if [[ $(git fetch --dry-run) ]]; then
+if [[ $GITSTATUS == "testing" ]]; then
     echo
     echo
     echo  "Your repo is out of date.  Run the command 'git pull' in the setup-scripts \n
