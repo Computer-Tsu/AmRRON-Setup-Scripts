@@ -148,12 +148,9 @@ fi
 
 function check_repo_version() {
 
-    echo "To ensure your scripts are up to date with current features and fixes, Quit this installer and run the command \
-    \
-    git pull\
-    \
-    in the setup-scripts directory and then relaunch the scripts.\
-    If your repo is up to date, click continue." | yad \
+    echo 'To ensure your scripts are up to date with current features and fixes, \
+    Quit this installer and run the command \n git pull \n in the setup-scripts \
+    directory and then relaunch the scripts. If your repo is up to date, click continue.' | yad \
 --image=$DIR/images/corps-icon.png \
 --center \
 --text-info \
