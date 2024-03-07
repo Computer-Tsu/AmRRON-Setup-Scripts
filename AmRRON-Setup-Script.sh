@@ -133,8 +133,8 @@ cd $DIR && git remote set-url origin https://gitlab.com/amrron/setup-scripts.git
 
 GITSTATUS=$(git fetch --dry-run)
 
-if [[ $GITSTATUS != '' ]]; then
-    echo $GITSTATUS
+if [[ "${GITSTATUS}" != '' ]]; then
+    echo "${GITSTATUS}"
     echo
     echo
     echo  "Your repo is out of date.  Run the command 'git pull' in the setup-scripts \n
