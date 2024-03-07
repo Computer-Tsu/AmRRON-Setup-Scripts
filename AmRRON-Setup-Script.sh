@@ -140,6 +140,9 @@ if [[ "${GITSTATUS}" != '' ]]; then
     echo  "Your repo is out of date.  Run the command 'git pull' in the setup-scripts \n
     directory in order to pull the most recent updates and fixes for the script and then \n
     re-run the script." 
+else
+    echo "Repository is up to date.  Continuing with script"
+    sleep 3
 fi
 
 
