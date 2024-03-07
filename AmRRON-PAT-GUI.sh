@@ -56,7 +56,12 @@ date, click continue." | yad \
 --button="Continue:0" \
 --title "Ensure your scripts are up to date." \
 ${r} ${c}
-
+rc=$?
+  if [[ $rc == 0 ]]; then
+    echo "Continuing with current version"
+    elif  [[ $rc == 1 ]]; then
+        exit 1
+  fi
 }
 
 function dep_check() {
