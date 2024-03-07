@@ -124,6 +124,16 @@ function errors() {
 echo "${ERRCODE}" >> /tmp/failures
 	}
 
+
+### Check if scripts are up to date
+
+function check_repo_version() {
+
+echo $DIR
+
+
+}
+
 # Set variables used in the script.
 
 # Determine what is already installed.
@@ -4504,17 +4514,18 @@ exit 1
 ################################################################################
 
 set_screen_size
-check_installed_programs
-query_updates
-add_dialout
-primer_menu
+check_repo_version
+#check_installed_programs
+#query_updates
+#add_dialout
+#primer_menu
 #notify_sources_menu
-system_update_menu
-swap_size_check
-main_menu
-selection_results
-failure_handling
-final_cleanup
+#system_update_menu
+#swap_size_check
+#main_menu
+#selection_results
+#failure_handling
+#final_cleanup
 
 ################################################################################
 ################################################################################
