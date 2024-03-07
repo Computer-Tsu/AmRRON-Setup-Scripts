@@ -1,3 +1,5 @@
+# Version 0.8
+- Added prompt for running git pull command.
 # Version 0.6
 - Another edit because download link format changed.
 # Version 0.5

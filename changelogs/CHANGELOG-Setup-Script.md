@@ -1,4 +1,4 @@
-# Version 0.7.6
+# Version 0.8
 - Added checking for script currency.
 # Version 0.7.5.4
 - Removed Electrum install option.  No longer supported via this script.
