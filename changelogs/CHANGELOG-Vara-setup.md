@@ -1,3 +1,5 @@
+# Version 0.8.1
+- Again modified link address due to extra spaces input in filename.
 # Version 0.8
 - Added prompt for running git pull command.
 # Version 0.6
