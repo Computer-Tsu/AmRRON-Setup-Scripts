@@ -1,3 +1,6 @@
+# Version 0.8.1
+- Fixed email address for contacting me for issues.  Now tangobravo14@protonmail.com
+
 # Version 0.8
 - Added checking for script currency.
 # Version 0.7.5.4
