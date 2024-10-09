@@ -1,3 +1,5 @@
+# Version 0.8.3
+- added options for install of FLMSG 4.0.19 and FLAMP 2.2.14 for stability testing.
 # Version 0.8.2
 - added Virginia to Comstat support
 # Version 0.8.1
