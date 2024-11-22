@@ -1,3 +1,5 @@
+# Version 0.8.2
+- Modified Vara HF download link.  Moved DLL download to prior to VARA download in case link breaks.
 # Version 0.8.1
 - Again modified link address due to extra spaces input in filename.
 # Version 0.8

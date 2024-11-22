@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################  AmRRON Tri-Mode Setup v0.7    #########################
+ #######################  AmRRON Tri-Mode Setup v0.7.1  #########################
  #######################        Created by TB-14        #########################
  #######################          07 Mar 2024           #########################
  ################################################################################
@@ -112,7 +112,7 @@ SOURCE="${BASH_SOURCE[0]}"
     VER=$(grep "VERSION_ID" /etc/os-release | awk -F "=" '{print $2}' | tr -d '"')
     declare -A VER_MAP=(["11"]="bullseye" ["10"]="buster" ["9"]="stretch" ["8"]="jessie" ["16.04"]="xenial" \
     ["14.04"]="trusty" ["18.04"]="bionic" ["18.10"]="cosmic" ["19.04"]="disco" ["19.10"]="eoan" ["20.04"]="focal" ["18"]="sara" ["18.1"]="serena" \
-    ["18.2"]="sonya" ["18.3"]="sylvia" ["19"]="tara" ["19.1"]="tessa" ["19.2"]="tina" ["19.3"]="tricia" ["20"]="ulyana" ["20.3"]="una" ["21"]="vanessa" ["21.1"]="vera" ["21.2"]="victoria" ["21.3"]="virginia" )
+    ["18.2"]="sonya" ["18.3"]="sylvia" ["19"]="tara" ["19.1"]="tessa" ["19.2"]="tina" ["19.3"]="tricia" ["20"]="ulyana" ["20.3"]="una" ["21"]="vanessa" ["21.1"]="vera" ["21.2"]="victoria" ["21.3"]="virginia" ["22"]="wilma")
     OSCN=${VER_MAP["${VER}"]}
 
   fi
@@ -120,7 +120,7 @@ SOURCE="${BASH_SOURCE[0]}"
   case ${PLAT} in
     Raspbian|Debian|Linuxmint)
       case ${OSCN} in
-        buster|bullseye|una|vanessa|vera|victoria|virginia)
+        buster|bullseye|una|vanessa|vera|victoria|virginia|wilma)
           ;;
         *)
           maybeOS_Support

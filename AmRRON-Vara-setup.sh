@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.0.8.1 ########################
+ #######################       AmRRON Vara Setup v.0.8.2 ########################
  #######################        Created by TB-14         ########################
  #######################          08 APR 2024            ########################
  ################################################################################
@@ -159,7 +159,7 @@ tested.\n\nThis installer has been tested on Raspberry Pi OS Buster and Bullseye
   case ${PLAT} in
     Raspbian|Debian|Linuxmint)
       case ${OSCN} in
-        buster|bullseye|una|vanessa|vera|victoria|virginia)
+        buster|bullseye|una|vanessa|vera|victoria|virginia|wilma)
           ;;
         *)
           maybeOS_Support
@@ -219,7 +219,7 @@ echo "VARA FM: ${VARAFMVER} available"
 VARAFMLINK=https://downloads.winlink.org/VARA%20Products/VARA%20FM%20${VARAFMVER}%20%20setup.zip
 echo "VARA FM URL: ${VARAFMLINK}"
 
-VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20%20setup.zip
+VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20setup.zip
 echo "VARA HF URL: ${VARAHFLINK}"
 
 #VARACHATLINK=$(curl -s https://rosmodem.wordpress.com/ | grep -oP '(?=https://mega.nz).*?(?=" target="_blank" rel="noopener noreferrer">VARA Chat v)')
@@ -294,16 +294,6 @@ export WINEARCH=win32
 sudo apt install -y wine-stable winetricks || 
 { ERRCODE="Failed to install wine-stable and winetricks"; errors; return; }
 
-#install with wintricks
-#winetricks winxp ||
-#{ ERRCODE="Failed to set winetricks winxp"; errors; return; }
-#winetricks sound=pulse ||
-#{ ERRCODE="Failed to set winetricks sound=pulse"; errors; return; }
-#winetricks vb6run ||
-#{ ERRCODE="Failed to set winetricks vb6run"; errors; return; }
-#winetricks -q vcrun2015 ||
-#{ ERRCODE="Failed to set winetricks -q vcrun2015"; errors; return; }
-
 ### Version 2 attempt
 DISPLAY=0 WINEARCH=win32 wine wineboot ||
 { ERRCODE="Failed to set winearch=win32 and wineboot"; errors; return; }
@@ -338,11 +328,21 @@ sudo apt install -y curl p7zip-full ||
 
 fi
 
+#Install Driver
+cd $HOME/Downloads && wget http://files.k6eta.com/pdh.dll.zip ||
+{ ERRCODE="Failed to download k6eta pdh.dll drivers"; errors; return; }
+unzip pdh.dll.zip && rm pdh.dll.zip ||
+{ ERRCODE="Failed to unzip k6eta drivers"; errors; return; }
+mv pdh.dll $HOME/.wine/drive_c/windows/system32 ||
+{ ERRCODE="Failed to move drivers to $HOME/.wine/drive_c/windows/system32"; errors; return; }
+
+
+
 cd $HOME/Downloads
 wget ${VARAHFLINK} ||
-{ ERRCODE="Failed to download VARA HF"; errors; return; }
+{ ERRCODE="Failed to download VARA HF.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
 wget ${VARAFMLINK} ||
-{ ERRCODE="Failed to download VARA FM"; errors; return; }
+{ ERRCODE="Failed to download VARA FM.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
 
 
 unzip VARA\ FM\ $VARAFMVER*.zip ||
@@ -364,14 +364,6 @@ rm VARA\ FM\ $VARAFMVER*.zip VARA\ HF\ $VARAHFVER*.zip || #VARA\ Chat\ $VARACHAT
 #install VARA Chat with wine
 #/usr/bin/wine VARA\ Chat\ setup\ \(Run\ as\ Administrator\).exe ||
 #{ ERRCODE="Failed to install VARA Chat"; errors; return; }
-
-#Install Driver
-cd $HOME/Downloads && wget http://files.k6eta.com/pdh.dll.zip ||
-{ ERRCODE="Failed to download k6eta pdh.dll drivers"; errors; return; }
-unzip pdh.dll.zip && rm pdh.dll.zip ||
-{ ERRCODE="Failed to unzip k6eta drivers"; errors; return; }
-mv pdh.dll $HOME/.wine/drive_c/windows/system32 ||
-{ ERRCODE="Failed to move drivers to $HOME/.wine/drive_c/windows/system32"; errors; return; }
 
 }
 
