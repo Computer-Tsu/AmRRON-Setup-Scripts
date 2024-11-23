@@ -1,4 +1,6 @@
 # Tri-Mode Setup Changelog
+# Version 0.7.1
+- Added version checking support for Mint 22.
 # Version 0.7
 - Added prompt for running git pull command.
 # Version 0.6.3
