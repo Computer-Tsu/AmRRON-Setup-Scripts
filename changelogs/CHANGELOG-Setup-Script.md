@@ -1,3 +1,5 @@
+# Version 0.8.4
+- found compiling issue with JS8Call when running Hamlib 4.6.  Set hamlib 4.5.5 option and default to that for easy button.  Alternative is to install 4.6 and use flatpak or appimage version of JS8Call.
 # Version 0.8.3
 - added options for install of FLMSG 4.0.19 and FLAMP 2.2.14 for stability testing.
 # Version 0.8.2
