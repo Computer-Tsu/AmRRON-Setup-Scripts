@@ -1551,7 +1551,7 @@ function voacap_install_old() {
                 { ERRCODE="VOACAPL makeitshfbc failed"; errors; return; }
 
 	sudo apt-get -y install yelp python3-gi python3-gi-cairo rarian-compat gnome-doc-utils \
-pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev gettext ||
+pkg-config python3-dateutil python3-cairocffi libgtk-3-dev gettext ||
                 { ERRCODE="Failed to get dependencies for VOACAPL pythonprop GUI"; errors; return; }
 
 	cd $USERDIR && wget -N www.qsl.net/hz1jw/pythonprop/downloads/pythonprop-0.28.tar.gz ||
@@ -1586,7 +1586,7 @@ fi
               echo "Installing / Updating VOACAPL to version ${NEWVOACAPL}"
               NEWVOACAPLFILE=v.${NEWVOACAPL}.tar.gz
 
-  sudo apt-get install -y gfortran yelp python3-gi python3-gi-cairo pkg-config python3-dateutil python3-mpltoolkits.basemap python3-cairocffi libgtk-3-dev ||
+  sudo apt-get install -y gfortran yelp python3-gi python3-gi-cairo pkg-config python3-dateutil python3-cairocffi libgtk-3-dev ||
                 { ERRCODE="Failed to get dependencies for VOACAPL"; errors; return; }
 
     cd $USERDIR && wget -N https://github.com/jawatson/voacapl/archive/refs/tags/${NEWVOACAPLFILE} ||
