@@ -3226,6 +3226,9 @@ if [[ $VCVER == $NEWVC ]]; then
   elif [[ $OSCN = "bullseye" ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Debian-11-${SYS}.deb"
   
+  elif [[ $OSCN =~ (wilma) ]]; then
+      VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-24.04-${SYS}.deb"
+
   elif [[ $OSCN =~ (vanessa|vera|victoria|virginia) ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-22.04-${SYS}.deb"
 
