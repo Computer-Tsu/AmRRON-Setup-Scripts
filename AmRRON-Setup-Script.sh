@@ -1727,7 +1727,7 @@ if [[ ${CHIRP} == ${NEWCHIRP} ]]; then
         tar -xvf chirp-$NEWCHIRP.tar.gz && cd chirp-$NEWCHIRP/ ||
         { ERRCODE="Failed to extract Chirp-Next"; errors; return; }
 
-        sudo apt install -y git python3-wxgtk4.0 python3-serial python3-six python3-future python3-requests python3-pip pipx3 python3-yattag ||
+        sudo apt install -y git python3-wxgtk4.0 python3-serial python3-six python3-future python3-requests python3-pip pipx python3-yattag ||
         
 
         { ERRCODE="Failed to install python dependencies for Chirp-Next"; errors; return; }

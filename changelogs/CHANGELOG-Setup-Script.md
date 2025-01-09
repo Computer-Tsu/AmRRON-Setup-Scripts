@@ -1,3 +1,5 @@
+# Version 0.8.5
+- Fixed veracrypt and chirp installations on Mint 22.
 # Version 0.8.4
 - found compiling issue with JS8Call when running Hamlib 4.6.  Set hamlib 4.5.5 option and default to that for easy button.  Alternative is to install 4.6 and use flatpak or appimage version of JS8Call.
 # Version 0.8.3
