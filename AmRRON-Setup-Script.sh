@@ -3257,9 +3257,14 @@ VCFILE=$(echo ${VCLINK} | awk -F '/' '{print $8}')
     cd $SECDIR && wget -N ${VCLINK} ||
       { ERRCODE="Failed to download Veracrypt"; errors; return; }
 
+       if [[ $OSCN = "wilma" ]]; then
+        sudo apt-get install -y libccid pcscd
+
+    else
         sudo apt-get install -y libwxgtk3.0-gtk3-0v5 libwxbase3.0-0v5 ||
         { ERRCODE="Failed to get dependencies for Veracrypt"; errors; return; }
-
+    fi
+    
         sudo apt-get install -y ${SECDIR}/${VCFILE} ||
         { ERRCODE="Failed to install Veracrypt"; errors; return; }
 fi
