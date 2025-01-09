@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.8.5    ########################
+########################  AmRRON Setup Script v0.8.6    ########################
 ########################        Created by TB-14        ########################
 ########################           09 JAN 2025          ########################
 ################################################################################
@@ -3494,7 +3494,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 --column="Installed version" --column="Updated Version" \
  false "HAMLIB" "Hamlib libraries provide rig control for your radio" \
  "${HAMLIB}" "${NEWHAMLIB}" \
-  false "HAMLIB4.5.5" "Hamlib 4.5.5 libraries provide rig control for your radio" \
+  false "HAMLIB4.5.5" "Hamlib 4.5.5 | JS8Call will not build with Hamlib 4.6.  4.5.5 is default with Easy Button" \
  "${HAMLIB}" "${NEWHAMLIB}" \
  false "FLDIGI" "FLDIGI Radio Program" "${FLDIGI}" "${NEWFLDIGI}" \
  false "FLMSG" "FLMSG Radio Program" "${FLMSG}" "${NEWFLMSG}" \
@@ -3762,7 +3762,10 @@ function primer_menu() {
 echo "This program will assist you in installing or updating radio tools on your \
 machine.
 
-It is currently designed and tested for use with Raspberry Pi OS Buster, Bullseye, Bullseye 64bit, Linux Mint 20.3, and Linux Mint 21.
+It is recommended to use on a dedicated machine with a fresh install of Linux Mint 22 \
+with the Cinammon desktop environment.  
+
+It is currently designed and tested mostly for Linux Mint 21.3, and Linux Mint 22.
 
 If you previously installed FLDIGI on this machine using a package \
 manager, please quit the installer, remove FLDIGI, and restart the program.

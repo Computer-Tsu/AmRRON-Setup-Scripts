@@ -1,3 +1,5 @@
+# Version 0.8.6
+- Fixed voacap install issues.
 # Version 0.8.5
 - Fixed veracrypt and chirp installations on Mint 22.
 # Version 0.8.4
