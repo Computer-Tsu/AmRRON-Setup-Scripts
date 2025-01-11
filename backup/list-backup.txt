@@ -10,6 +10,7 @@ HOMEDIR/.ssh/authorized_keys
 HOMEDIR/.ssh/config
 HOMEDIR/.config/
 HOMEDIR/garim/
+HOMEDIR/varim/
 HOMEDIR/.nbems/
 HOMEDIR/.fldigi/
 HOMEDIR/.wl2k/
@@ -17,3 +18,6 @@ HOMEDIR/.conkyrc
 HOMEDIR/.flrig/
 HOMEDIR/.gnupg/
 HOMEDIR/.gtktermrc
+HOMEDIR/direwolf.conf
+HOMEDIR/.wine/drive_c/VARA/VARA.ini
+HOMEDIR/.wine/drive_c/
