@@ -1857,7 +1857,7 @@ function amrronforms_install() {
 
       if ls $FORMSDIR/*zip 1>/dev/null 2>&1; then
         echo "Extracting forms..."
-           unzip -j $FORMSDIR/'*'.zip -d $FORMSDIR/ && rm $FORMSDIR/*.zip ||
+           unzip -oj $FORMSDIR/'*'.zip -d $FORMSDIR/ && rm $FORMSDIR/*.zip ||
        { ERRCODE="Failed to move forms to $HOME/.nbems/CUSTOM/"; errors; return; }
             else
                 echo "All custom forms are already installed."
@@ -3517,7 +3517,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "COMSTATX" "JS8Call mapping (Mint only)" "Unknown" "Unknown" \
  false "PULSE" "Pulseaudio suite.  Includes pulseaudio, pavucontrol, and pulseaudio-utils." "Unable to determine" "Unable to determine" \
  false "UBLOX" "Installs programs and settings to use the UBLOX GPS for system time." "Unable to determine" "Unable to determine" \
- false "FORMS" "AmRRON Form templates will be downloaded." "Unknown" "Version 5.00" \
+ false "FORMS" "AmRRON Form templates will be downloaded." "Unknown" "Version 5.0 / 5.1" \
  ${r} ${c} >>/tmp/results
 
 rc=$?
