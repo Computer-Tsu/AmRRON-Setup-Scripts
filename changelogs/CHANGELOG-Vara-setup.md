@@ -1,3 +1,5 @@
+# Version 0.9.0
+- Fixed Mint 22 OS detection support.  Added VarAC to install if running Mint 22.
 # Version 0.8.2
 - Modified Vara HF download link.  Moved DLL download to prior to VARA download in case link breaks.
 # Version 0.8.1
