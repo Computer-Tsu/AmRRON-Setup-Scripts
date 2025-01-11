@@ -1,5 +1,5 @@
 #!/bin/bash
-NOW=$(date +"%m-%d-%Y")
+NOW=$(date +"%Y%m%d")
 FILE="config-backup.$NOW.tar.bz"
 
 clear
@@ -16,7 +16,7 @@ echo
 select yn in "Yes" "No"; do
 	case $yn in
 		Yes ) 
-			tar -cvjf $FILE -T $HOME/setup-scripts/backup/list-backup.txt
+			tar -cvjf $HOME/$FILE --exclude=trace.txt* -T $HOME/setup-scripts/backup/list-backup.txt
 			break;;
 
 		No ) break;;
