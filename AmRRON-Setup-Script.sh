@@ -4434,9 +4434,24 @@ ARDOP_GUI on a 64bit OS prior to Mint 19+ and Ubuntu 18.04+"
       comstatone)
 TITLE="ComstatONE Downloaded"
 TEXT="ComstatONE has been downloaded but requires manual installation for now.  \
-Please navigate to your Radio directory and enter the commstatone directory.  Type 'chmod +x linuxinstall.sh' \
+MINT 21.3: Please navigate to your Radio directory and enter the commstatone directory.  Type 'chmod +x linuxinstall.sh' \
 to make the installation script executable and then run the script with './linuxinstall.sh'. After installation, \
 type python commstat.py or python3 commstat.py from the installaion directory or use the desktop launcher. \
+
+MINT 22: I'll be working on this soon to automate but for now you need to create a virtual python environment.\
+I'll place a help file in your setup-scripts/Files directory with this information.
+
+        cd ~/Radio/commstatone
+        python3 -m venv venv
+        source venv/bin/activate
+        pip3 install pyqt5
+        pip3 install pyqtwebengine
+        ./linuxinstall.sh
+
+    To Run next time: cd ~/Radio/commstatone
+                        source /venv/bin/activate
+                        python3 commstat.py
+
 
 You will need to provide the path to you DIRECTED.TXT file of JS8Call.  Setup JS8Call first then determine the location of the DIRECTED.TXT file for your installation. "
   cleanupyad
