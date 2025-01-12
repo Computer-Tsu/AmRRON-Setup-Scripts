@@ -7,3 +7,5 @@ The backup.sh script will read the directories or files you have listed in the l
 LIMITATIONS:
 -- YOU must ensure the files and directories listed in the list-backup.txt file are correct and what you need to backup.
 -- YOU must have the same user name (home directory name) on the machine you are restoring to.  e.g.  if your current machine is user AB01 and home directory is then /home/AB01/, the new install must have the same name.
+-- If you have special udev rules established, after using the restore.sh script make sure to run 'sudo udevadm control --reload-rules'.   If not, the rules will be removed from your system.
+
