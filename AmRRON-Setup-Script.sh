@@ -1867,7 +1867,7 @@ function amrronforms_install() {
 
 function comstat_install() {
 
-if [[ $OSCN =~ una|vanessa|vera|virginia ]]; then
+if [[ $OSCN =~ una|vanessa|vera|virginia|wilma ]]; then
 
 cd $USERDIR && git clone https://github.com/W5DMH/commstatone.git ||
 { ERRCODE="Failed to download comstat archive"; errors; return; }
