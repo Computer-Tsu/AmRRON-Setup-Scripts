@@ -574,6 +574,7 @@ bash install_winelink.sh vara_only
 }
 
 function complete() {
+  rm /tmp/results
 echo "All selected updates have been completed." | yad --image=$DIR/images/donate.png \
 --text-info --center --wrap --button="gtk-ok:0" \
 --title "Complete" ${r} ${c}
