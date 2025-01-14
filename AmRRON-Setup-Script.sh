@@ -1803,6 +1803,8 @@ pip3 install pyqtwebengine ||
 
 fi
 
+}
+
 
 function js8call_install() {
 
