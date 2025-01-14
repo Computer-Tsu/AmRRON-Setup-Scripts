@@ -4376,10 +4376,13 @@ ARDOP_GUI on a 64bit OS prior to Mint 19+ and Ubuntu 18.04+"
  	
       comstatone)
 TITLE="ComstatONE Downloaded"
-TEXT="ComstatONE has been downloaded but requires manual installation for now.  \
+TEXT="ComstatONE has been downloaded but requires manual installation for now.
+
+
 MINT 21.3: Please navigate to your Radio directory and enter the commstatone directory.  \
 Run the script with './linuxinstall.sh'. After installation, \
-type python commstat.py or python3 commstat.py from the installaion directory or use the desktop launcher. \
+type python commstat.py or python3 commstat.py from the installaion directory or use the desktop launcher.
+
 
 MINT 22: This script should have created your python virtual environment.  You will need to execute the following to complete install.
 
