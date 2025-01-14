@@ -1850,7 +1850,8 @@ Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
 
  fi
 
-chmod +x $HOME/Desktop/commstat.desktop
+chmod +x $HOME/Desktop/commstat.desktop ||
+{ ERRCODE="Failed to make desktop icon for CommstatOne executable"; errors; }
 
 if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
     mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
@@ -4153,9 +4154,9 @@ cat /tmp/results | yad --text-info --center \
 	GARIM) echo "Updating GARIM"
    		garim_install
    		;;
-  VARIM) echo "Updating VARIM"
+    VARIM) echo "Updating VARIM"
       varim_install
-      ;;
+        ;;
 	WSJTX) echo "WSJTX not currently supported"
 		wsjtx_install
 		;;
@@ -4183,9 +4184,9 @@ cat /tmp/results | yad --text-info --center \
 	JS8CALL)
 		js8call_install
 		;;
-  COMMSTATONE)
-    comstat_install
-    ;;
+    COMMSTATONE)
+        comstat_install
+        ;;
 	UBLOX)
 		ublox_gps_setup
 		echo ublox >> /tmp/cleanup
