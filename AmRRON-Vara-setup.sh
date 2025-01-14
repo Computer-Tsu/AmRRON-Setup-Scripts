@@ -452,11 +452,11 @@ function installermenu() {
 --list --wrap-width=150 --wrap-cols=3 \
 --button="gtk-close:1" --button="Install All:2" --button="Install Selected:0" \
 --column="Tick" --column="Category" --column="Description" --column="Installed" \
- false "WINE" "Windows compatibility layer" \
- false "VARAHF" "Vara HF modem" \
- false "VARAFM" "Vara FM modem" \
- false "VARAC" "VarAC keyboard to keyboard chat program"\
- false "RMSEXPRESS" "Winlink RMS Express" \
+ false "WINE" "Windows compatibility layer" "" \
+ false "VARAHF" "Vara HF modem" "" \
+ false "VARAFM" "Vara FM modem" "" \
+ false "VARAC" "VarAC keyboard to keyboard chat program" "" \
+ false "RMSEXPRESS" "Winlink RMS Express" "" \
   ${r} ${c} >>/tmp/results
 rc=$?
 
