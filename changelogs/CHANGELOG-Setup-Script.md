@@ -1,3 +1,5 @@
+# Version 0.9.2
+- Final CommstatOne Mint 22 fully automated install.
 # version 0.9.1
 - Fixing Commstat installation on Mint 22 with python virtual environments and Desktop launcher.
 # Version 0.9.0
