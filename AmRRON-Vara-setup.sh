@@ -382,7 +382,7 @@ echo "Driver already installed"
 fi
 
 cd $HOME/Downloads/ && wget ${VARAFMLINK} ||
-ERRCODE="Failed to download VARA FM.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
+{ ERRCODE="Failed to download VARA FM.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
 
 unzip VARA\ FM\ $VARAFMVER*.zip ||
 { ERRCODE="Failed to unzip VARA FM"; errors; return; }
@@ -392,6 +392,7 @@ unzip VARA\ FM\ $VARAFMVER*.zip ||
 { ERRCODE="Failed to install VARA FM"; errors; return; }
 
 }
+
 
 
 
