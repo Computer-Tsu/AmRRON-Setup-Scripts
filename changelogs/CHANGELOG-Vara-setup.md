@@ -1,3 +1,5 @@
+# Version 0.9.1
+- Fixed errors, cleaned up code, added RMS Express support. Added menus.  Still need to clean up menu.
 # Version 0.9.0
 - Fixed Mint 22 OS detection support.  Added VarAC to install if running Mint 22.
 # Version 0.8.2
