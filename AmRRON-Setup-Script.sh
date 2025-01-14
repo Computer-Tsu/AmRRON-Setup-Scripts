@@ -1810,7 +1810,8 @@ pip3 install pyqt5 ||
 pip3 install pyqtwebengine ||
 { ERRCODE="Failed to download pyqtwebengine dependency"; errors; return; }
 
-
+deactivate ||
+{ ERRCODE="Failed to deactivate python virtual environment"; errors; return; }
 
 fi
 
@@ -1843,6 +1844,11 @@ Type=Application
 Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
 { ERRCODE="Failed to create desktop icon for CommstatOne"; errors; }
  fi
+
+if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
+    mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
+    { ERRCODE="Failed to icon image for commstat"; errors; }
+    fi
 
 fi
 
