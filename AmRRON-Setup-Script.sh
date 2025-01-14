@@ -4163,9 +4163,6 @@ cat /tmp/results | yad --text-info --center \
 	PULSE) echo "Installing pulseaudio suite"
 		pulse_audio_suite_install
 		;;
-  	FORMS) echo "Retriving AmRRON Forms"
-   		amrronforms_install
-   		;;
   	ICONS) echo "Creating Desktop Shortcuts."
    	 	echo desktopshortcuts >> /tmp/cleanup
    		;;
@@ -4281,6 +4278,9 @@ cat /tmp/results | yad --text-info --center \
 	LIBREOFFICE) echo "Installing LibreOffice Suite"
 		libreoffice_install
 		;;
+    FORMS) echo "Retriving AmRRON Forms"
+        amrronforms_install
+        ;;
 esac
 done < /tmp/results
 
