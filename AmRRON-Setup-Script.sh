@@ -1844,6 +1844,7 @@ Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
 { ERRCODE="Failed to create desktop icon for CommstatOne"; errors; }
  fi
 
+fi
 
 }
 
