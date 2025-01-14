@@ -1789,7 +1789,7 @@ fi
 
 if [[ $OSCN = wilma ]]; then
 
-cd ~/Radio/commstatone && sudo apt install python3.12-venv ||
+cd ~/Radio/commstatone && sudo apt install -y python3.12-venv ||
 { ERRCODE="Failed to install python3.12-venv virtual environment dependencies"; errors; return; }
 
 python3 -m venv venv ||
