@@ -1822,7 +1822,7 @@ fi
 
 if [[ -f $USERDIR/commstatone/commstat.py ]]; then
 
-    if [[ OSCN = wilma ]]; then
+    if [[ $OSCN = wilma ]]; then
 echo "[Desktop Entry]
 Name=CommstatOne
 GenericName=CommstatOne
