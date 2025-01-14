@@ -1847,7 +1847,10 @@ Terminal=false
 Type=Application
 Categories=Radio;" > $HOME/Desktop/commstat.desktop ||
 { ERRCODE="Failed to create desktop icon for CommstatOne"; errors; }
+
  fi
+
+chmod +x $HOME/Desktop/commstat.desktop
 
 if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
     mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
