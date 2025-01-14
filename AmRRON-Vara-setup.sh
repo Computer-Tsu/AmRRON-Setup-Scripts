@@ -396,7 +396,7 @@ unzip VARA\ FM\ $VARAFMVER*.zip ||
 
 
 
-function installvarac() {
+function install_varac() {
 
 if [[ $OSCN = una ]]; then
 sudo apt install -y curl libcurl4-openssl-dev libssl-dev ||
