@@ -1,3 +1,5 @@
+# Version 0.9.3
+- Testing changing order of commstat install.
 # Version 0.9.2
 - Final CommstatOne Mint 22 fully automated install.
 # version 0.9.1
