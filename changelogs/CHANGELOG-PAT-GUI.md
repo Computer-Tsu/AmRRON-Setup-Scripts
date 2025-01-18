@@ -1,4 +1,6 @@
 # PAT-GUI Changelog
+# Version 0.7
+- Fixed copy of grid square map to Documents.
 # Version 0.6
 - Added prompt for running git pull command.
 # Version 0.5.3

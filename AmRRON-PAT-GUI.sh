@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #################  AmRRON PAT Setup and Alias Manager v0.6    ##################
+ #################  AmRRON PAT Setup and Alias Manager v0.7    ##################
  #################              Created by TB-14               ##################
- #################                07 Mar 24                    ##################
+ #################                18 JAN 25                    ##################
  ################################################################################
  ################################################################################
 
@@ -93,7 +93,9 @@ ed50cbf48ed223efd/raw/efe402285290b46c700d9d29e285c0686b79314f/getardoplist ||
 fi
 
 if [[ ! -f $HOME/Documents/grid-map.pdf ]]; then
-    wget -O $HOME/Documents/grid-map.pdf http://www.icomamerica.com/en/amateur/amateurtools/2013_GridSquareMap.pdf
+    #wget -O $HOME/Documents/grid-map.pdf http://www.icomamerica.com/en/amateur/amateurtools/2013_GridSquareMap.pdf
+    cp $HOME/setup-scripts/Files/2013_GridSquareMap.pdf $HOME/Documents/grid-map.pdf ||
+                    { echo "Failed to copy grid square map to Documents folder"; }
 fi
 
 }
