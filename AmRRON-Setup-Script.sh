@@ -402,7 +402,7 @@ else
   VCVER="NOT INSTALLED"
 fi
 
-if hash pybitmessage; then
+if hash pybitmessage 2>/dev/null; then
   BMVER="INSTALLED"
 elif [ -f $HOME/Security/PyBitmessage*.AppImage ]; then
   BMVER="INSTALLED-AppImage" 
