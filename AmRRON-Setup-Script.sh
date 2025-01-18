@@ -4368,8 +4368,9 @@ TEXT="This installer compiled the current fork of ardop from https://github.com/
 
   You can run the setup script and choose ARDOPC for the old version if you have issues.
 
-  Version checking is not currently supported from the script.  Re-running the ARDOPCF selection \
-  will pull the most current build."
+  Installed Version checking is determined by a text file located in your ARDOP directory.
+  Please do not remove this file or add other text files in this directory.
+  Re-running the ARDOPCF selection will query if there is more current build."
     cleanupyad
 
     ;;
