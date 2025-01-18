@@ -3462,7 +3462,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "FLRIG" "FLRIG Radio Control Program" "${FLRIG}" "${NEWFLRIG}" \
  false "FLWRAP" "FLWRAP Radio Control Program" "${FLWRAP}" "${NEWFLWRAP}" \
  false "ARDOP" "Downloads the newest ARDOP v1 TNC" "Unknown" "${NEWARDOP}" \
- false "ARDOPCF" "Downloads the newest ARDOPCF TNC fork" "Unknown" "${NEWARDOPCF}" \
+ false "ARDOPCF" "Downloads the newest ARDOPCF TNC fork" "${ARDOPCFVER}" "${NEWARDOPCF}" \
  false "ARDOPGUI" "Downloads the newest ARDOP Graphical User Interface" "Unknown" "${NEWARDOPGUI}" \
  false "ARIM" "Amateur Radio Instant Messanger" "${ARIM}" "${NEWARIM}" \
  false "GARIM" "Graphical ARIM interface" "${GARIM}" "${NEWGARIM}" \
