@@ -1,3 +1,5 @@
+# Version 0.9.7
+- another fix for commstatone automation
 # Version 0.9.6
 - ardopcf install and ardopgui dependency fix
 # Version 0.9.5

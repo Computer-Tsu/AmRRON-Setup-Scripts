@@ -1,7 +1,7 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.9.6    ########################
+########################  AmRRON Setup Script v0.9.7    ########################
 ########################        Created by TB-14        ########################
 ########################           18 JAN 2025          ########################
 ################################################################################
@@ -1793,7 +1793,7 @@ fi
 
 if [[ $OSCN =~ wilma|xia ]]; then
 
-cd ~/Radio/commstatone && sudo apt install -y python3.12-venv ||
+cd ~/Radio/commstatone && sudo apt install -y python3.12-venv python3-pyqt5.qtwebengine ||
 { ERRCODE="Failed to install python3.12-venv virtual environment dependencies"; errors; return; }
 
 sed -i -e '110d' install.py ||
@@ -1805,13 +1805,13 @@ python3 -m venv venv ||
 source venv/bin/activate ||
 { ERRCODE="Failed to activate python virtual environment"; errors; return; }
 
-pip3 install pyqt5 ||
-{ ERRCODE="Failed to download pyqt5 dependency"; errors; return; }
+pip3 install pyqt5 psutil||
+{ ERRCODE="Failed to download pyqt5 and psutil dependency"; errors; return; }
 
 pip3 install pyqtwebengine ||
 { ERRCODE="Failed to download pyqtwebengine dependency"; errors; return; }
 
-bash linuxinstall.sh ||
+python3 install.py ||
 { ERRCODE="Failed to run linux install"; errors; return; }
 
 deactivate ||
