@@ -1,4 +1,6 @@
 # PAT-GUI Changelog
+# Version 0.8
+- Fixed PAT-GUI to add rig definition to varahf as well as ARDOP
 # Version 0.7
 - Fixed copy of grid square map to Documents.
 # Version 0.6

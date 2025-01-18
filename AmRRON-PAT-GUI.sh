@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #################  AmRRON PAT Setup and Alias Manager v0.7    ##################
+ #################  AmRRON PAT Setup and Alias Manager v0.8    ##################
  #################              Created by TB-14               ##################
  #################                18 JAN 25                    ##################
  ################################################################################
@@ -211,7 +211,7 @@ if [[ $CHANGEDEF == "TRUE" ]]; then
 
     if [[ $NEWRIG != "" ]]; then
 
-   jq '.hamlib_rigs = {'\"$NEWRIG\"': {"address": "127.0.0.1:4532", "network": "tcp"}}' $PATCONFIG | jq '.ardop.rig = '\"${NEWRIG}\"'' | jq '.ardop.ptt_ctrl = true' > $TMPFILE
+   jq '.hamlib_rigs = {'\"$NEWRIG\"': {"address": "127.0.0.1:4532", "network": "tcp"}}' $PATCONFIG | jq '.ardop.rig = '\"${NEWRIG}\"'' | jq '.varahf.rig = '\"${NEWRIG}\"'' | jq '.ardop.ptt_ctrl = true' | jq '.varahf.ptt_ctrl = true' > $TMPFILE
     cp $TMPFILE $PATCONFIG
 
     else
