@@ -324,7 +324,7 @@ if [[ $OSCN = una ]]; then
 sudo apt install -y curl libcurl4-openssl-dev libssl-dev ||
 { ERRCODE="Failed to install dependencies for pulling vara installation files"; errors; return; }
 
-elif [[ $OSCN =~ (vera|vanessa|victoria|virginia|wilma) ]]; then
+elif [[ $OSCN =~ (vera|vanessa|victoria|virginia|wilma|xia) ]]; then
 
 sudo apt install -y curl p7zip-full winbind||
 { ERRCODE="Failed to install dependencies for pulling vara installation files"; errors; return; }
@@ -363,7 +363,7 @@ if [[ $OSCN = una ]]; then
 sudo apt install -y curl libcurl4-openssl-dev libssl-dev ||
 { ERRCODE="Failed to install dependencies for pulling vara installation files"; errors; return; }
 
-elif [[ $OSCN =~ (vera|vanessa|victoria|virginia|wilma) ]]; then
+elif [[ $OSCN =~ (vera|vanessa|victoria|virginia|wilma|xia) ]]; then
 
 sudo apt install -y curl p7zip-full winbind||
 { ERRCODE="Failed to install dependencies for pulling vara installation files"; errors; return; }
@@ -399,7 +399,7 @@ unzip VARA\ FM\ $VARAFMVER*.zip ||
 function install_varac() {
 
 
-if [[ $OSCN = wilma ]]; then
+if [[ $OSCN =~ wilma|xia ]]; then
 
 if [[ ! -f $HOME/.wine/drive_c/windows/system32/pdh.dll ]]; then
 cd $HOME/Downloads && wget http://files.k6eta.com/pdh.dll.zip ||

@@ -1,3 +1,5 @@
+# Version 0.9.3
+- Fixing issues with Mint 22.1 support
 # Version 0.9.2
 - added Mint 22.1 to the supported list
 # Version 0.9.1

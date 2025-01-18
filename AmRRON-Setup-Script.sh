@@ -1776,7 +1776,7 @@ function amrronforms_install() {
 
 function comstat_install() {
 
-if [[ $OSCN =~ una|vanessa|vera|virginia|wilma ]]; then
+if [[ $OSCN =~ una|vanessa|vera|virginia|wilma|xia ]]; then
 
 cd $USERDIR && git clone https://github.com/W5DMH/commstatone.git ||
 { ERRCODE="Failed to download comstat archive"; errors; return; }
@@ -1790,7 +1790,7 @@ else
 
 fi
 
-if [[ $OSCN = wilma ]]; then
+if [[ $OSCN =~ wilma|xia ]]; then
 
 cd ~/Radio/commstatone && sudo apt install -y python3.12-venv ||
 { ERRCODE="Failed to install python3.12-venv virtual environment dependencies"; errors; return; }
@@ -1822,7 +1822,7 @@ fi
 
 if [[ -f $USERDIR/commstatone/commstat.py ]]; then
 
-    if [[ $OSCN = wilma ]]; then
+   if [[ $OSCN =~ wilma|xia ]]; then
 echo "[Desktop Entry]
 Name=CommstatOne
 GenericName=CommstatOne
@@ -2381,7 +2381,7 @@ fi
 
 if [[ -f $USERDIR/commstatone/commstat.py ]]; then
 
-    if [[ $OSCN = wilma ]]; then
+   if [[ $OSCN =~ wilma|xia ]]; then
 echo "[Desktop Entry]
 Name=CommstatOne
 GenericName=CommstatOne
@@ -3185,7 +3185,7 @@ if [[ $VCVER == $NEWVC ]]; then
   elif [[ $OSCN = "bullseye" ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Debian-11-${SYS}.deb"
   
-  elif [[ $OSCN =~ (wilma) ]]; then
+  elif [[ $OSCN =~ (wilma|xia) ]]; then
       VCLINK=$"https://launchpad.net/veracrypt/trunk/${NEWVC}/+download/veracrypt-${NEWVC}-Ubuntu-24.04-${SYS}.deb"
 
   elif [[ $OSCN =~ (vanessa|vera|victoria|virginia) ]]; then
@@ -3214,7 +3214,7 @@ VCFILE=$(echo ${VCLINK} | awk -F '/' '{print $8}')
     cd $SECDIR && wget -N ${VCLINK} ||
       { ERRCODE="Failed to download Veracrypt"; errors; return; }
 
-       if [[ $OSCN = "wilma" ]]; then
+      if [[ $OSCN =~ wilma|xia ]]; then
         sudo apt-get install -y libccid pcscd
 
     else
