@@ -1,3 +1,5 @@
+# Version 0.9.6
+- ardopcf install and ardopgui dependency fix
 # Version 0.9.5
 - Fixing issues with Mint 22.1 support
 # Version 0.9.4
