@@ -576,7 +576,10 @@ echo "All selected updates have been completed." | yad --image=$DIR/images/donat
 --text-info --center --wrap --button="gtk-ok:0" \
 --title "Complete" ${r} ${c}
 
-echo "You will need to set your sound card usage in each program on first use.  
+echo "You will need to set your sound card usage in each program on first use. 
+
+If you installed VarAC, ensure you check the box for Linux Compatible Mode in the \
+Settings -- Misc tab. 
 
 It is recommended to restart your system before continuing.
 
