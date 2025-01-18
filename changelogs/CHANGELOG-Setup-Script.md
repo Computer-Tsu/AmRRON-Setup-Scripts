@@ -1,3 +1,5 @@
+# Version 0.9.4
+- added Mint 22.1 to the supported list
 # Version 0.9.3
 - Testing changing order of commstat install.
 # Version 0.9.2

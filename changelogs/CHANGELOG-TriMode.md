@@ -1,4 +1,6 @@
 # Tri-Mode Setup Changelog
+# Version 0.7.2
+- added Mint 22.1 to the supported list
 # Version 0.7.1
 - Added version checking support for Mint 22.
 # Version 0.7

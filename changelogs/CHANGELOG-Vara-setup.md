@@ -1,3 +1,5 @@
+# Version 0.9.2
+- added Mint 22.1 to the supported list
 # Version 0.9.1
 - Fixed errors, cleaned up code, added RMS Express support. Added menus.  Still need to clean up menu.
 # Version 0.9.0
