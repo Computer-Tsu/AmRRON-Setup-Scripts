@@ -416,7 +416,7 @@ else
     VOACAPLVER="NOT INSTALLED"
 fi
 
-if [[ -f $HOME/Radio/ARDOP/*.txt ]]; then 
+if [ -f $HOME/Radio/ARDOP/*.txt ]; then 
     ARDOPCFVER=$(ls $HOME/Radio/ARDOP/v* | awk -F 'ARDOP/v' '{print $2}' | awk -F '.txt' '{print $1}' )
 else
     ARDOPCFVER="NOT INSTALLED"
