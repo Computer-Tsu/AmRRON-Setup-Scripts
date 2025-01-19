@@ -1,3 +1,5 @@
+# Version 0.9.4.1
+- Edited the note to reference com33.
 # Version 0.9.4
 - Added instructions for adding com port mapping for RMS Express
 # Version 0.9.3

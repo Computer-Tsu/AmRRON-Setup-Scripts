@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.0.9.4 ########################
- #######################        Created by TB-14         ########################
- #######################          18 JAN 2025            ########################
+ #######################       AmRRON Vara Setup v.0.9.4.1 ######################
+ #######################        Created by TB-14           ######################
+ #######################          18 JAN 2025              ######################
  ################################################################################
  ################################################################################
 
@@ -242,13 +242,15 @@ You will need to accept agreements and interact with the installers.
 Wine is set to default to pulseaudio.  You can modify the winetricks sound=pulse \
 line of this script to alsa if you desire to use alsa instead.
 
-If you choose to install and use RMS Express, you will need to map the windows com port to \
-your radio location (i.e. ttyUSB0).  Take a note of these instructions:
+If you choose to install and use RMS Express, you may need to map the windows com port to \
+your radio location (i.e. ttyUSB1).  com33 should default to your /dev/ttyUSB0 device.
+
+If you need to map something else, take a note of these instructions:
 
 From the terminal run: wine regedit
 Create a string value entry in HKEY_LOCAL_MACHINE -> Software -> Wine -> Ports
 Name: com1
-Data: ttyUSB0
+Data: ttyUSB1
 
 This script will: \
 check and add user to the dialout, audio, and tty usergroups; \
