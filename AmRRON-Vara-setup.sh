@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.0.9.3 ########################
+ #######################       AmRRON Vara Setup v.0.9.4 ########################
  #######################        Created by TB-14         ########################
  #######################          18 JAN 2025            ########################
  ################################################################################
@@ -242,9 +242,17 @@ You will need to accept agreements and interact with the installers.
 Wine is set to default to pulseaudio.  You can modify the winetricks sound=pulse \
 line of this script to alsa if you desire to use alsa instead.
 
-This will: \
+If you choose to install and use RMS Express, you will need to map the windows com port to \
+your radio location (i.e. ttyUSB0).  Take a note of these instructions:
+
+From the terminal run: wine regedit
+Create a string value entry in HKEY_LOCAL_MACHINE -> Software -> Wine -> Ports
+Name: com1
+Data: ttyUSB0
+
+This script will: \
 check and add user to the dialout, audio, and tty usergroups; \
-install wine and winetricks; download and install VARA HF and FM" | yad \
+install wine and winetricks; download and install VARA HF,FM, VarAC, and RMS Express." | yad \
 --image=$DIR/images/corps-icon.png \
 --text-info \
 --wrap \
