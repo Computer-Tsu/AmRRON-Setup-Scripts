@@ -1,3 +1,5 @@
+# Version 0.9.7.1
+- Changed order of commstat in array.
 # Version 0.9.7
 - another fix for commstatone automation
 # Version 0.9.6
