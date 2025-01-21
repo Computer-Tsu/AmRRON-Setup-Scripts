@@ -1,3 +1,5 @@
+# Version 0.9.7.2
+- Changed FLAMP v. 2.2.14 to be default due to transmit bug in 2.2.13
 # Version 0.9.7.1
 - Changed order of commstat in array.
 # Version 0.9.7
