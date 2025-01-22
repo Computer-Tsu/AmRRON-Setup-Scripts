@@ -1528,7 +1528,7 @@ sudo apt-get -y install pulseaudio pavucontrol pulseaudio-utils ||
 
 function pipewire() {
 
-    sudo apt purge pipewire pipewire-bin ||
+    sudo apt purge -y pipewire pipewire-bin ||
     { ERRCODE="Failed to purge pipewire"; errors; return; }
 
     systemctl enable --user pulseaudio ||
