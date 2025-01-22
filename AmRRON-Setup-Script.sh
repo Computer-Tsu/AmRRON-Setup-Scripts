@@ -1528,12 +1528,14 @@ sudo apt-get -y install pulseaudio pavucontrol pulseaudio-utils ||
 
 function pipewire() {
 
+if [[ $OSCN =~ wilma|xia ]]; then
+
     sudo apt purge -y pipewire pipewire-bin ||
     { ERRCODE="Failed to purge pipewire"; errors; return; }
 
     systemctl enable --user pulseaudio ||
     { ERRCODE="Failed to enable legacy pulseaudio support"; errors; return; }
-
+fi
 
 }
 
