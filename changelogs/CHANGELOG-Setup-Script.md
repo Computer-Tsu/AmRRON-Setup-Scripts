@@ -1,3 +1,5 @@
+# Version 1.0
+- Release with PDF version 1.0.  Also fixed WSJT-X version checking for RC8
 # Version 0.9.8
 - Fixed version checking for ublox gpsd. Fix veracrypt version checking. Added Menu option for removing pipewire.
 # Version 0.9.7.2

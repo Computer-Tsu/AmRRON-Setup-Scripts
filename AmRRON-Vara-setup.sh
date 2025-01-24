@@ -9,7 +9,7 @@
 
 
 ### This script will perform basic setup for VARA.
-### Tested on Mint 21
+### Tested on Mint 22.1
 ### Using guidance and tools from TK-05, KM4ACK, ptitSeb, Box86, and KI7POL
 # Ask for the administrator password upfront
 clear;echo
@@ -231,6 +231,8 @@ echo "This program is designed to assist you with installing VARA HF and VARA FM
 on your linux machine.  The current version has been tested on Mint 21.3, and Mint 22. \
 
 VarAC only works on Mint 22 at this time.\
+
+All future updates will be focused on Mint 22.1 support only.
 
 Super User (sudo) priveledges are required to perform the apt-get \
 commands.

@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v0.9.8    ########################
+########################  AmRRON Setup Script v1.0      ########################
 ########################        Created by TB-14        ########################
-########################           22 JAN 2025          ########################
+########################           23 JAN 2025          ########################
 ################################################################################
 ################################################################################
 #
@@ -572,7 +572,8 @@ fi
 
 #NEWWSJTX=$(curl -s https://physics.princeton.edu/pulsar/K1JT/wsjtx.html | grep -o "wsjtx_[0-9].[0-9].[0-9]*" | awk -F "_" '{print $2}' | head -n 1)
 #NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep -o "wsjtx-[0-9].[0-9].[0-9]*" | awk -F "-" '{print $2}' | head -n 1)
-NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep "released" | awk -F "title=" '{print $2}' | awk -F "/" '{print $2}' | awk -F "wsjtx-" '{print $2}')
+#NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep "released" | awk -F "title=" '{print $2}' | awk -F "/" '{print $2}' | awk -F "wsjtx-" '{print $2}')
+NEWWSJTX=$(curl -sL https://wsjt.sourceforge.io/wsjtx.html | grep "Candidate release" | awk -F "<i>WSJT-X " '{print $2}' | awk -F "</i>" '{print $1}')
 NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//' | sed 's/js8call-//;s/.tgz.*$//')
 
 echo "100% Complete"
@@ -3736,10 +3737,12 @@ function primer_menu() {
 echo "This program will assist you in installing or updating radio tools on your \
 machine.
 
-It is recommended to use on a dedicated machine with a fresh install of Linux Mint 22 \
+It is recommended to use on a dedicated machine with a fresh install of Linux Mint 22.1 \
 with the Cinammon desktop environment.  
 
 It is currently designed and tested mostly for Linux Mint 21.3, and Linux Mint 22.
+
+Future updates will only be made for Mint 22.1 support.
 
 If you previously installed FLDIGI on this machine using a package \
 manager, please quit the installer, remove FLDIGI, and restart the program.
