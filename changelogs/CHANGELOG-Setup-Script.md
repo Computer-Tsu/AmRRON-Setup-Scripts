@@ -1,5 +1,5 @@
 # Version 1.0.1
-- Added cleaned version of commstat database to get rid of old entries.
+- Added cleaned version of commstat database to get rid of old entries. Update to PDF.
 # Version 1.0
 - Release with PDF version 1.0.  Also fixed WSJT-X version checking for RC8
 # Version 0.9.8
