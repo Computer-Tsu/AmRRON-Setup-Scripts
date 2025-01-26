@@ -834,8 +834,7 @@ fi
 #		sudo apt-get install -y cmake build-essential libusb-1.0-0.dev libudev-dev libltdl-dev libusb-1.0-0 libsamplerate0 libsamplerate0-dev libsigx-2.0-dev libsigc++-2.0-dev libpopt-dev tcl8.6-dev libspeex-dev libasound2-dev alsa-utils libgcrypt20-dev libpopt-dev libfltk1.3-dev libpng++-dev portaudio19-dev libpulse-dev libportaudiocpp0 libsndfile1-dev ||
 		sudo apt-get install -y libfltk1.3-dev $LIBJPG libxft-dev libxinerama-dev libxcursor-dev libsndfile1-dev libsamplerate0-dev portaudio19-dev libpulse-dev libusb-1.0-0-dev texinfo libudev-dev || { ERRCODE="Failed to get dependencies for FLDIGI."; errors; return; }
 
-                  cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
-/files/fldigi/fldigi-${NEWFLDIGI}.tar.gz ||
+                  cd $USERDIR && wget -N https://www.w1hkj.org/files/fldigi/fldigi-${NEWFLDIGI}.tar.gz ||
                   { ERRCODE="Failed to download FLDIGI"; errors; return; }
 
                   tar xzvf fldigi-${NEWFLDIGI}.tar.gz && rm fldigi-${NEWFLDIGI}.\
@@ -872,8 +871,7 @@ fi
 
        else
               echo "Installing / Updating FLMSG to version ${NEWFLMSG}"
-            	cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi/\
-files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
+            	cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
             		  { ERRCODE="Failed to download FLMSG"; errors; return; }
             	  tar xzvf flmsg-${NEWFLMSG}.tar.gz && rm flmsg-${NEWFLMSG}.tar.gz\
                  && cd flmsg-${NEWFLMSG} ||
@@ -937,8 +935,7 @@ fi
          else
               echo "Installing / Updating FLAMP to version ${NEWFLAMP}"
                     sleep 2
-                  cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
-/files/flamp/flamp-${NEWFLAMP}.tar.gz ||
+                  cd $USERDIR && wget -N https://www.w1hkj.org/files/flamp/flamp-${NEWFLAMP}.tar.gz ||
                       { ERRCODE="Failed to download FLAMP"; errors; return; }
                   tar xzvf flamp-${NEWFLAMP}.tar.gz && \
                   rm flamp-${NEWFLAMP}.tar.gz && cd flamp-${NEWFLAMP} ||
@@ -1003,8 +1000,7 @@ fi
          else
               echo "Installing / Updating FLRIG to version ${NEWFLRIG}"
                     sleep 2
-                  cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
-/files/flrig/flrig-${NEWFLRIG}.tar.gz ||
+                  cd $USERDIR && wget -N https://www.w1hkj.org/files/flrig/flrig-${NEWFLRIG}.tar.gz ||
                       { ERRCODE="Failed to download FLRIG"; errors; return; }
                   tar xzvf flrig-${NEWFLRIG}.tar.gz && rm flrig-${NEWFLRIG}\
 .tar.gz && cd flrig-${NEWFLRIG} ||
@@ -1043,8 +1039,7 @@ fi
             else
               echo "Installing / Updating FLWRAP to version ${NEWFLWRAP}"
                     sleep 2
-                  cd $USERDIR && wget -N https://sourceforge.net/projects/fldigi\
-/files/flwrap/flwrap-${NEWFLWRAP}.tar.gz ||
+                  cd $USERDIR && wget -N https://www.w1hkj.org/files/flwrap/flwrap-${NEWFLWRAP}.tar.gz ||
                       { ERRCODE="Failed to download FLWRAP"; errors; return; }
                   tar xzvf flwrap-${NEWFLWRAP}.tar.gz && rm flwrap-${NEWFLWRAP}\
 .tar.gz && cd flwrap-${NEWFLWRAP} ||
