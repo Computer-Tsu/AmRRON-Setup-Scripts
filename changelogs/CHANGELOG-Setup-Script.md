@@ -1,5 +1,5 @@
 # Version 1.0.2
-- Updated FL Suite links as updates are no longer being sent to sourceforge.
+- Updated FL Suite links as updates are no longer being sent to sourceforge. JS8Call now compiles with Hamlib 4.6.1. Hamlib 4.5.5 no longer default.  Option left in menu for now.
 # Version 1.0.1
 - Added cleaned version of commstat database to get rid of old entries. Update to PDF.
 # Version 1.0
