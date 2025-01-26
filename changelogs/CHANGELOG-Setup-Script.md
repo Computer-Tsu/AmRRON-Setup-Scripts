@@ -1,3 +1,5 @@
+# Version 1.0.2
+- Updated FL Suite links as updates are no longer being sent to sourceforge.
 # Version 1.0.1
 - Added cleaned version of commstat database to get rid of old entries. Update to PDF.
 # Version 1.0
