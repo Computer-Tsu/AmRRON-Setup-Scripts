@@ -1490,7 +1490,8 @@ function getardoptools_install() {
   if ! hash evince; then
   sudo apt-get install -y evince
 fi
-  
+  cp $USERDIR/Files/2013_GridSquareMap.pdf $HOME/Documents/grid-map.pdf ||
+  { ERRCODE="Failed to copy grid-map.pdf to Documents folder for findardop / findvara"; errors; return; }
   # Get ardop list script
 
 if ! hash getardoplist; then
