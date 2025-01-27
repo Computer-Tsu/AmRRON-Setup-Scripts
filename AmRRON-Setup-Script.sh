@@ -93,7 +93,7 @@ function check_for_updates() {
 
  git fetch
  HEADHASH=$(git rev-parse HEAD)
- UPSTREAMHASH=$(git rev-parse master@{upstream})
+ UPSTREAMHASH=$(git rev-parse testing@{upstream})
 
  if [ "$HEADHASH" != "$UPSTREAMHASH" ]
  then
