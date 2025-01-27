@@ -22,7 +22,7 @@ echo "###########################################"
 echo "###########################################"
 
 if $(sudo -n true); then 
-  return;
+  echo "sudo is active"
 else 
 echo "You will be prompted for your sudo password"
 echo "below in order to install vara dependencies."
