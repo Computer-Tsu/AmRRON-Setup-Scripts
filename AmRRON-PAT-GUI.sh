@@ -127,7 +127,7 @@ rm /tmp/removealiases
 fi
 
 if [[ -f /tmp/removealiases2 ]]; then
-rm /tmp/removealiases
+rm /tmp/removealiases2
 fi
 
 
