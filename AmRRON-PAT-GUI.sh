@@ -399,13 +399,13 @@ CURRENT=$(cat /tmp/currentaliases | yad --image=$DIR/images/corps-icon.png --cen
     --title "Current Aliases" \
     --text "Select any aliases you would like to remove" \
     --list \
-    --print-column=2 \
     --column="Saved Alias" \
     --column="Name-Dist-Freq" \
     --column="Alias" \
     --button="Exit:1" \
     --button="Return:2" \
     --button="Apply:0"   ${r} ${c} > /tmp/removealiases)
+#--print-column=2 \
 
 rc=$?
 
