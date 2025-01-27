@@ -126,6 +126,11 @@ if [[ -f /tmp/removealiases ]]; then
 rm /tmp/removealiases
 fi
 
+if [[ -f /tmp/removealiases2 ]]; then
+rm /tmp/removealiases
+fi
+
+
 if [[ -f /tmp/banner.png ]]; then
 rm /tmp/banner.png
 fi
@@ -409,17 +414,19 @@ CURRENT=$(cat /tmp/currentaliases | yad --image=$DIR/images/corps-icon.png --cen
 
 rc=$?
 
+sed -i 's/TRUE,//g' /tmp/removealiases
+awk -F ":" '{print $1}' /tmp/removealiases > /tmp/removealiases2
+
 if [[ $rc -eq 0 ]]; then
 
+sed -i 
 while read file;
 do
-    TOREMOVE=$(echo $file | awk -F "|" '{print $2}' | awk -F ":" '{print $1}')
-
-   jq 'del(.connect_aliases.'$TOREMOVE')' $PATCONFIG > $TMPFILE
+   jq 'del(.connect_aliases.'$file')' $PATCONFIG > $TMPFILE
 
    cp $TMPFILE $PATCONFIG
 
-done < /tmp/removealiases
+done < /tmp/removealiases2
 
 { findalias_menu; return; }
 
