@@ -63,7 +63,7 @@ if $(sudo -n true); then
   return;
 else 
 echo "You will be prompted for your sudo password"
-echo "below in order to install vara dependencies."
+echo "below in order to install dependencies."
 echo "###########################################"
 echo "###########################################"
 sudo -v
@@ -92,8 +92,8 @@ function check_for_updates() {
 
 
  git fetch
- HEADHASH=$(git rev-parse HEAD)
- UPSTREAMHASH=$(git rev-parse testing@{upstream})
+ HEADHASH=$(git rev-parse HEAD > /dev/null)
+ UPSTREAMHASH=$(git rev-parse testing@{upstream} > /dev/null)
 
  if [ "$HEADHASH" != "$UPSTREAMHASH" ]
  then
