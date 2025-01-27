@@ -262,6 +262,7 @@ FINDALIAS=$(yad --center --wrap --show-uri \
     --button="VARA:3" \
     --button="ARDOP:2" \
     --button="Exit:1" \
+    --button="Manage Existing Aliases:4"
 ${c} ${r})
 rc=$?
 if [[ $rc -eq 2 ]]; then
@@ -286,6 +287,8 @@ elif [[ $rc -eq 3 ]]; then
     MODEUPDATE=getvaralist
     LISTLOC="$HOME/Documents/vara-list"
     LISTTXT=varalist.txt
+elif [[ $rc -eq 4 ]]; then
+    { manage_aliases; return; }
 fi
 
 
