@@ -83,9 +83,9 @@ function check_for_updates() {
  echo -e ${ACTION}Checking Git repo
  echo -e =======================${NOCOLOR}
  BRANCH=$(git rev-parse --abbrev-ref HEAD)
- if [ "$BRANCH" != "master" ]
+ if [ "$BRANCH" != "testing" ]
  then
-   echo -e ${ERROR}Not on master. Aborting. ${NOCOLOR}
+   echo -e ${ERROR}Not on testing. Aborting. ${NOCOLOR}
    echo
    exit 0
  fi
