@@ -336,7 +336,7 @@ TUNEMODE=$(echo $FINDALIAS | awk -F "," '{print $4}' | awk '{print $1}')
 
 
 #cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$7,$11}' | sed 's/^/false /' | tr ' ' '\012' > /tmp/stationlist
-cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$(NF-4),$(NF-0)}' | sed 's/^/false /' | tr ' ' '\012' > /tmp/stationlist
+cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$(NF-4),$(NF-0)}' | sed 's/^/false /' | tr ' ' '\012' | sed 's/&/&amp;/g' > /tmp/stationlist
 
 
 cat /tmp/stationlist | yad --image=$DIR/images/corps-icon.png --center \
@@ -391,7 +391,7 @@ fi
 
 function manage_aliases() {
 
-jq .connect_aliases $PATCONFIG | sed '/^}/d' | sed '/^{/d' | sed 's/^ *//g' | sed 's/^/false /' | tr ' ' '\012' > /tmp/currentaliases
+jq .connect_aliases $PATCONFIG | sed '/^}/d' | sed '/^{/d' | sed 's/^ *//g' | sed 's/^/false /' | tr ' ' '\012' | sed 's/&/&amp;/g' > /tmp/currentaliases
 
 
 
