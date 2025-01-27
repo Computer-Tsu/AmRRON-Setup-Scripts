@@ -284,7 +284,7 @@ elif [[ $rc -eq 3 ]]; then
     fi
     MODE=vara
     MODEUPDATE=getvaralist
-    LISTLOC="$HOME/Documents/var-list"
+    LISTLOC="$HOME/Documents/vara-list"
     LISTTXT=varalist.txt
 fi
 
