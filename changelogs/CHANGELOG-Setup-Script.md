@@ -1,3 +1,5 @@
+# Version 1.0.3
+- Added git repo checking before the script runs instead of just a note.
 # Version 1.0.2
 - Updated FL Suite links as updates are no longer being sent to sourceforge. JS8Call now compiles with Hamlib 4.6.1. Hamlib 4.5.5 no longer default.  Option left in menu for now.  Added getvaralist / findvara commands for offline vara winlink station lists.
 # Version 1.0.1

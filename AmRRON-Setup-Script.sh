@@ -4834,7 +4834,7 @@ exit 1
 
 check_for_updates
 set_screen_size
-check_repo_version
+#check_repo_version
 check_installed_programs
 query_updates
 add_dialout
