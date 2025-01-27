@@ -7,6 +7,7 @@
  ################################################################################
  ################################################################################
 
+### This needs to be looked at again.
 
 ### This script will update callsigns across all the radio applications.
 
