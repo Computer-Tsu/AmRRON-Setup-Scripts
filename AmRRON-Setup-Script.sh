@@ -105,6 +105,7 @@ function check_for_updates() {
  fi
 }
 
+function yad_install() {
 # Find out if we have yad and install if not
 echo "Yad is used to create the interactive menus this program uses."
 echo "If yad is not installed, we will attempt to install it now."
@@ -114,6 +115,7 @@ sudo apt-get -y install yad ||
 { echo "Yad install failed.  Yad is required to run this installer.  Please install yad and try again or check your internet connection."; exit 1; }
 
 fi
+}
 
 # Find the screen size. Will default to 800x480 if it can not be detected.
 function set_screen_size() {
@@ -4833,6 +4835,7 @@ exit 1
 ################################################################################
 
 check_for_updates
+yad_install
 set_screen_size
 #check_repo_version
 check_installed_programs
