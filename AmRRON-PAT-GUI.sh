@@ -413,7 +413,7 @@ if [[ $rc -eq 0 ]]; then
 
 while read file;
 do
-    TOREMOVE=$(echo $file | awk -F ":" '{print $1}')
+    TOREMOVE=$(echo $file | awk -F "|" '{print $2}' | awk -F ":" '{print $1}')
 
    jq 'del(.connect_aliases.'$TOREMOVE')' $PATCONFIG > $TMPFILE
 
