@@ -272,6 +272,7 @@ if [[ $rc -eq 2 ]]; then
     fi
     MODE=ardop
     MODEUPDATE=getardoplist
+    LISTLOC="$HOME/Documents/ardop-list"
     LISTTXT=ardoplist.txt
 elif [[ $rc -eq 1 ]]; then
     exit 1
@@ -283,6 +284,7 @@ elif [[ $rc -eq 3 ]]; then
     fi
     MODE=vara
     MODEUPDATE=getvaralist
+    LISTLOC="$HOME/Documents/var-list"
     LISTTXT=varalist.txt
 fi
 
