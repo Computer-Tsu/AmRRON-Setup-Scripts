@@ -1,3 +1,5 @@
+# Version 1.0
+- Added git repo checking before the script runs instead of just a note.
 # Version 0.9.4.1
 - Edited the note to reference com33.
 # Version 0.9.4

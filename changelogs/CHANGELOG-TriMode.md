@@ -1,4 +1,6 @@
 # Tri-Mode Setup Changelog
+# Version 0.7.3
+- Added git repo checking before the script runs instead of just a note.
 # Version 0.7.2
 - added Mint 22.1 to the supported list
 # Version 0.7.1

@@ -1,4 +1,6 @@
 # PAT-GUI Changelog
+# Version 1.1
+- Added git repo checking before the script runs instead of just a note.
 # Version 1.0
 - Added option to select VARA or ARDOP stations for creating aliases. Fixed errors.
 # Version 0.8
