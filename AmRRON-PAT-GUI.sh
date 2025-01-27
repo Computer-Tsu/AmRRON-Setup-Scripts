@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #################  AmRRON PAT Setup and Alias Manager v0.8    ##################
+ #################  AmRRON PAT Setup and Alias Manager v1.0    ##################
  #################              Created by TB-14               ##################
- #################                18 JAN 25                    ##################
+ #################                26 JAN 25                    ##################
  ################################################################################
  ################################################################################
 
@@ -331,7 +331,9 @@ BAND=$(echo $FINDALIAS | awk -F "," '{print $1}' | tr [:upper:] [:lower:])
 GRID=$(echo $FINDALIAS | awk -F "," '{print $2}')
 TUNEMODE=$(echo $FINDALIAS | awk -F "," '{print $4}' | awk '{print $1}')
 
-cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$7,$11}' | sed 's/^/false /' | tr ' ' '\012' > /tmp/stationlist
+
+#cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$7,$11}' | sed 's/^/false /' | tr ' ' '\012' > /tmp/stationlist
+cat $LISTLOC/${BAND}${LISTTXT} | awk '$2 ~/'${GRID}'/{print $1,$2,$3,$4,$(NF-4),$(NF-0)}' | sed 's/^/false /' | tr ' ' '\012' > /tmp/stationlist
 
 
 cat /tmp/stationlist | yad --image=$DIR/images/corps-icon.png --center \
