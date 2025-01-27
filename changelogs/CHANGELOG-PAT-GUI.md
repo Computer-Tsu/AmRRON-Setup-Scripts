@@ -1,6 +1,6 @@
 # PAT-GUI Changelog
 # Version 1.0
-- Added option to select VARA or ARDOP stations for creating aliases.
+- Added option to select VARA or ARDOP stations for creating aliases. Fixed errors.
 # Version 0.8
 - Fixed PAT-GUI to add rig definition to varahf as well as ARDOP
 # Version 0.7
