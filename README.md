@@ -36,19 +36,9 @@ You could also run the script by double clicking and selecting 'Run in terminal'
 
 If you run into errors, please attempt again and run with bash -x to see the output.  If you can provide the final section of that that shows the error along with your system information it will assist in troubleshooting.   Thank you.
 
-# Common Errors
+# Setup-Guide
 
- - Hamlib and the FLDIGI suite are hosted on sourceforge.  Lately it appears sourceforge has periods of down time.  If the script is unable to download one of these programs or query sourceforge for the current version, you should receive an error message at the end of the install process.  These problems are usually fixed by simply re-running the setup script later and selecting the items that failed to download.
- - If Hamlib fails to be installed before FLDigi is compiled, FLDigi will be compiled without hamlib support.  If you need that functionality do the following after you successfully install hamlib:
- 
-        cd ~/Radio/fldigi-4.1.01   
-                # Use the appropriate version number
- 
-        ./configure --enable-optimizations=native  
-                # (For Pi, do not add the enable optimizations)
-                # You should see hamlib support marked yes
-
-        make && sudo make install
+Please read the included AmRRON-Setup-Guide.pdf.  This document is a full walkthrough of installing linux and how to use the scripts.  It will also walk through the basic setup of each program.
 
         
 
