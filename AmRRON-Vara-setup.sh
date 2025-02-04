@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.1.0     ######################
+ #######################       AmRRON Vara Setup v.1.0.1   ######################
  #######################        Created by TB-14           ######################
- #######################          27 JAN 2025              ######################
+ #######################          04 FEB 2025              ######################
  ################################################################################
  ################################################################################
 
@@ -464,6 +464,9 @@ sudo apt install -y curl p7zip-full winbind||
 
 winetricks -q dotnet48 ||
 { ERRCODE="Failed to install winetricks dotnet48"; errors; return; }
+
+winetricks -q d3dcompiler_47 ||
+{ ERRCODE="Failed to install winetricks d3dcompiler_47"; errors; return; }
 
 cd $HOME/setup-scripts/Files/ && wine VarAC_Installer_V10_4_3.exe ||
 { ERRCODE="Failed to install VarAC"; errors; return; }

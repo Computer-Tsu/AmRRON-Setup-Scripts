@@ -1,3 +1,5 @@
+# Version 1.0.1
+- added dependency d3dcompiler_47 to address black text fields on VarAC
 # Version 1.0
 - Added git repo checking before the script runs instead of just a note.
 # Version 0.9.4.1
