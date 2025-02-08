@@ -1,4 +1,6 @@
 # PAT-GUI Changelog
+# Version 1.1.1
+- removed sed argument that messed up aliases
 # Version 1.1
 - Added git repo checking before the script runs instead of just a note.
 # Version 1.0
