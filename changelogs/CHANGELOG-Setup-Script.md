@@ -1,3 +1,5 @@
+# Version 1.2.1
+- Added --use-dummy-sudo-password to veracrypt desktop launcher due to bug in current veracrypt. 1.26.18
 # Version 1.1
 - Added git repo checking before the script runs instead of just a note.
 # Version 1.0.2
