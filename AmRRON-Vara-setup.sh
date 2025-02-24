@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.1.0     ######################
+ #######################       AmRRON Vara Setup v.1.0.1   ######################
  #######################        Created by TB-14           ######################
- #######################          27 JAN 2025              ######################
+ #######################          23 FEB 2025              ######################
  ################################################################################
  ################################################################################
 
@@ -253,7 +253,7 @@ echo "VARA FM: ${VARAFMVER} available"
 VARAFMLINK=https://downloads.winlink.org/VARA%20Products/VARA%20FM%20${VARAFMVER}%20setup.zip
 echo "VARA FM URL: ${VARAFMLINK}"
 
-VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20setup.zip
+VARAHFLINK=https://downloads.winlink.org/VARA%20Products/VARA%20HF%20${VARAHFVER}%20%20setup.zip
 echo "VARA HF URL: ${VARAHFLINK}"
 
 #https://downloads.winlink.org/VARA%20Products/VARA%20HF%20v4.8.9%20setup.zip
