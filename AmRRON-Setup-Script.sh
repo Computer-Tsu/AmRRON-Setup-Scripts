@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v1.2.1    ########################
+########################  AmRRON Setup Script v1.2.2    ########################
 ########################        Created by TB-14        ########################
-########################           08 FEB 2025          ########################
+########################           29 MAR 2025          ########################
 ################################################################################
 ################################################################################
 #
@@ -2532,7 +2532,34 @@ function minicom_install() {
 sudo apt-get -y install minicom
 }
 
+function qttermtcp_install() {
+sudo apt install -y libqt5serialport5:i386 libqt5multimedia5:i386 ||
+    { ERRCODE="Failed to install dependencies for QTtermTCP"; errors; return; }
 
+cd $PACKETDIR && wget -P $PACKETDIR -N http://www.cantab.net/users/john.wiseman/Downloads/QtTermTCP ||
+    { ERRCODE="Failed to download QTtermTCP"; errors; return; }
+
+chmod +x $PACKETDIR/QtTermTCP ||
+ { ERRCODE="Failed to make QTtermTCP executable"; errors; return; }
+
+if [[ ! -f $USERDIR/icons/qttermtcp_icon.png ]]; then
+    mkdir -p $USERDIR/icons && wget --no-check-certificate -P $USERDIR/icons/ -N https://static-00.iconduck.com/assets.00/terminal-icon-256x256-5xq7v80y.png ||
+    { ERRCODE="Failed to icon image for QtTermTCP"; errors; }
+    fi
+
+echo "[Desktop Entry]
+Name=QtTermTCP
+GenericName=QtTermTCP
+Comment=Terminal for packet.
+Path=$PACKETDIR/
+Exec=$PACKETDIR/QtTermTCP
+Icon=$USERDIR/icons/commstat.jpg
+Terminal=false
+Type=Application
+Categories=Radio;" > $HOME/Desktop/qttermtcp.desktop ||
+{ ERRCODE="Failed to create desktop icon for QtTermTCP"; errors; }
+
+}
 function gtkterm_install() {
 sudo apt-get -y install gtkterm
 }
@@ -3652,6 +3679,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 --column="Tick" --column="Category" --column="Description" --column="Installed" \
  false "MINICOM" "Basic command line serial terminal.  Useful for SSH access." "${MINICOMVER}" \
  false "GTKTERM" "GTK based terminal - Recommended" "${GTKTERMVER}" \
+ false "QTTERMTCP" "QT based terminal" "" \
  false "PUTTY" "Popular graphical terminal" "${PUTTYVER}" \
  false "DIREWOLF" "Soundcard TNC" "" \
  false "YAAC" "Yet Another APRS Client" "${YAACVER}" \
@@ -3660,7 +3688,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 rc=$?
 
  if [[ $rc == 2 ]]; then
-  packetArray=(MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE)
+  packetArray=(MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE)
 
 	for i in "${packetArray[@]}"
 		do
@@ -4158,7 +4186,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
 
   for i in "${easyArray[@]}"
     do
@@ -4313,6 +4341,9 @@ cat /tmp/results | yad --text-info --center \
 	GTKTERM) echo "Installing GtkTerm"
 		gtkterm_install
 	  	;;
+    QTTERMTCP) echo "Installing QtTermTCP"
+        qttermtcp_install
+        ;;
 	PUTTY) echo "Installing Putty"
 		putty_install
 	  	;;

@@ -1,3 +1,5 @@
+# Version 1.2.2
+- Added QtTermTCP to installer.
 # Version 1.2.1
 - Added --use-dummy-sudo-password to veracrypt desktop launcher due to bug in current veracrypt. 1.26.18
 # Version 1.1
