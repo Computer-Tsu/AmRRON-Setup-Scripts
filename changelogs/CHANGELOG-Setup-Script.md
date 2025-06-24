@@ -1,3 +1,5 @@
+# Version 1.2.3
+- Added JS8Call 2.2.0 as default.
 # Version 1.2.2
 - Added QtTermTCP to installer.
 # Version 1.2.1

@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v1.2.2    ########################
+########################  AmRRON Setup Script v1.2.3    ########################
 ########################        Created by TB-14        ########################
-########################           29 MAR 2025          ########################
+########################           24 JUN 2025          ########################
 ################################################################################
 ################################################################################
 #
@@ -2010,6 +2010,34 @@ if [[ ${JS8CALLVER} == ${NEWJS8CALLVER} ]]; then
 fi
 }
 
+function js8call_2.2.0_install() {
+
+wget -P ~/Downloads -N http://files.js8call.com/2.2.0/js8call_2.2.0_20.04_amd64.deb ||
+{ ERRCODE="Failed to download JS8Call 2.2.0"; errors; return; }
+
+if [[ ${JS8CALLVER} == "2.2.1-devel" ]]; then
+            echo "JS8Call 2.2.1-devel currently installed.  Removing 2.2.1-devel"
+            cd ~/Radio/js8call && sudo make uninstall && cd $USERDIR ||
+            { ERRCODE="Failed to uninstall JS8Call 2.2.1-devel"; errors; return; }
+fi
+
+if hash js8call 2>/dev/null; then
+sudo apt uninstall js8call -y ||
+{ ERRCODE="Failed to uninstall JS8Call"; errors; return; }
+
+fi
+
+cd ~/Downloads && sudo apt install ./js8call_2.2.0_20.04_amd64.deb ||
+{ ERRCODE="Failed to install JS8Call 2.2.0"; errors; return; }
+
+sudo apt-mark hold js8call ||
+{ ERRCODE="Failed to mark JS8Call as hold"; errors; return; }
+
+rm ~/Downloads/js8call_2.2.0_20.04_amd64.deb ||
+{ ERRCODE="Failed to delete js8call deb file from Downloads directory"; errors; return; }
+
+}
+
 function ublox_gps_setup() {
 
 #Deps from Debian 10
@@ -3604,7 +3632,8 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "CHIRP" "Radio Programing Software" "${CHIRP}" "${NEWCHIRP}" \
  false "WSJTX" "WSJTX Weak Signal QSO program Release Candidate" "${WSJTXVER}" "${NEWWSJTX}" \
  false "WSJTX_STABLE" "WSJTX Weak Signal QSO program General Availability Release" "${WSJTXVER}" "${NEWWSJTX_STABLE}" \
- false "JS8CALL" "JS8Call Weak Signal QSO program." "${JS8CALLVER}" "${NEWJS8CALLVER}" \
+ false "JS8CALL" "JS8Call Weak Signal QSO program. Builds 2.2.1-devel" "${JS8CALLVER}" "${NEWJS8CALLVER}" \
+ false "JS8CALL_2.2.0" "JS8Call Weak Signal QSO program. Stable v. 2.2.0" "${JS8CALLVER}" "${NEWJS8CALLVER}" \
  false "COMMSTATONE" "JS8Call mapping (Mint only)" "Unknown" "Unknown" \
  false "PULSE" "Pulseaudio suite.  Includes pulseaudio, pavucontrol, and pulseaudio-utils." "Unable to determine" "Unable to determine" \
  false "PIPEWIRE" "Removes Pipewire and reverts system to pulseaudio." "Unable to determine" "Unable to determine" \
@@ -3614,7 +3643,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 
 rc=$?
  if [[ $rc == 2 ]]; then
-  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL PULSE UBLOX FORMS COMMSTATONE)
+  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL_2.2.0 PULSE UBLOX FORMS COMMSTATONE)
 
 	for i in "${radioArray[@]}"
 		do
@@ -4186,7 +4215,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX_STABLE JS8CALL_2.2.0 PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
 
   for i in "${easyArray[@]}"
     do
@@ -4328,6 +4357,9 @@ cat /tmp/results | yad --text-info --center \
 	JS8CALL)
 		js8call_install
 		;;
+    JS8CALL_2.2.0)
+        js8call_2.2.0_install
+        ;;
     COMMSTATONE)
         comstat_install
         ;;
