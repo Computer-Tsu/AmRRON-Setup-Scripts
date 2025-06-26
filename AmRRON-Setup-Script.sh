@@ -2001,7 +2001,7 @@ if [[ ${JS8CALLVER} == "2.2.1-devel" ]]; then
 fi
 
 if hash js8call 2>/dev/null; then
-sudo apt remove js8call -y ||
+sudo apt remove js8call -y --allow-change-held-packages ||
 { ERRCODE="Failed to uninstall JS8Call"; errors; return; }
 
 fi
