@@ -472,7 +472,7 @@ WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
         fi
 
 
-cd $HOME/setup-scripts/Files/ && wine VarAC_Installer_V11_0_7.exe ||
+cd $HOME/setup-scripts/Files/ && wine VarAC_Installer_V11_4_0.exe ||
 { ERRCODE="Failed to install VarAC"; errors; return; }
 
 else
@@ -645,7 +645,7 @@ rc=$?
   if [[ $rc -eq 2 ]]; then
   sudo shutdown -r now
   elif [[ $rc -eq 1 ]]; then
-echo "Good luck and 73's.   If you have any issues or suggestions please contact tb14@protonmail.com or submit a merge request on gitlab." | yad --image=$DIR/images/corps-icon.png \
+echo "Good luck and 73's.   If you have any issues or suggestions please contact tangobravo14@protonmail.com or submit a merge request on gitlab." | yad --image=$DIR/images/corps-icon.png \
 --text-info --wrap \
 --center --button="gtk-ok:0" \
 --title "Thank you." ${r} ${c}

@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v1.2.3    ########################
+########################  AmRRON Setup Script v1.2.4    ########################
 ########################        Created by TB-14        ########################
-########################           24 JUN 2025          ########################
+########################           26 JUN 2025          ########################
 ################################################################################
 ################################################################################
 #
@@ -469,8 +469,13 @@ fi
 
 echo "10% Complete"
 
-NEWFLMSG=$(curl -s https://www.w1hkj.org/files/flmsg/ | grep -Eo flmsg-'[0-9]{1,4}.[0-9]{1,4}.[0-9]{1,4}'.tar.gz | \
-    sort -rn | head -n 1 | awk -F "-" '{print $2}' | awk -F ".tar.gz" '{print $1}')
+#NEWFLMSG=$(curl -s https://www.w1hkj.org/files/flmsg/ | grep -Eo flmsg-'[0-9]{1,4}.[0-9]{1,4}.[0-9]{1,4}'.tar.gz | \
+#    sort -rn | head -n 1 | awk -F "-" '{print $2}' | awk -F ".tar.gz" '{print $1}')
+NEWFLMSG=$(curl -s https://www.w1hkj.org/files/flmsg/ | \
+    grep -Eo 'flmsg-[0-9]+(\.[0-9]+)+\.tar\.gz' | \
+    sort -V | tail -n 1 | \
+    sed -E 's/flmsg-([0-9.]+)\.tar\.gz/\1/')
+
 if [[ $NEWFLMSG == "" ]]; then
 	NEWFLMSG="SERVER DOWN"
 fi
@@ -590,7 +595,8 @@ fi
 #NEWWSJTX=$(curl -sL https://sourceforge.net/projects/wsjt/files | grep "released" | awk -F "title=" '{print $2}' | awk -F "/" '{print $2}' | awk -F "wsjtx-" '{print $2}')
 NEWWSJTX=$(curl -sL https://wsjt.sourceforge.io/wsjtx.html | grep "Candidate release" | awk -F "<i>WSJT-X " '{print $2}' | awk -F "</i>" '{print $1}')
 NEWWSJTX_STABLE=$(curl -sL https://wsjt.sourceforge.io/wsjtx.html | grep "Latest General Availability (GA) releases" | awk -F "<i>WSJT-X " '{print $2}' | awk -F " " '{print $1}')
-NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//' | sed 's/js8call-//;s/.tgz.*$//')
+#NEWJS8CALLVER=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//' | sed 's/js8call-//;s/.tgz.*$//')
+NEWJS8CALLVER=$(curl -s https://api.github.com/repos/js8call/js8call/releases/latest | grep '"tag_name"' | sed -E 's/.*"v?([^"]+)".*/\1/')
 
 echo "100% Complete"
 
@@ -1976,36 +1982,36 @@ if [[ $NEWJS8CALLVER == "SERVER DOWN" ]]; then
   return
 fi
 
+NEWJS8CALLURL=$(curl -s https://api.github.com/repos/js8call/js8call/releases/latest | grep "browser_download_url" | grep ".deb" | cut -d '"' -f 4)
+JS8CALL_DEB_NAME=$(basename "$NEWJS8CALLURL")
+
 if [[ ${JS8CALLVER} == ${NEWJS8CALLVER} ]]; then
             echo "JS8Call is already at the most current version"
 
-        elif [[ ${JS8CALLVER} == "2.2.1-devel" ]] && [[ ${NEWJS8CALLVER} == "2.2.0" ]]; then
-            echo "JS8Call is already at the most current version"
-
-         else
-
-  sudo apt-get install -y build-essential gfortran autoconf automake libtool cmake git asciidoctor libfftw3-dev qtdeclarative5-dev texinfo libqt5multimedia5 libqt5multimedia5-plugins qtmultimedia5-dev libusb-1.0.0-dev libqt5serialport5-dev asciidoc libudev-dev
-
-  JS8PKG=$(curl -s http://files.js8call.com/latest.html | grep .tgz | sed 's/.*js8call-/js8call-/;s/<.*$//')
-  JS8VERSION=$(echo $JS8PKG | sed 's/js8call-//;s/.tgz.*$//')
+else
 
 
-  wget -P $USERDIR/ -N http://files.js8call.com/$JS8VERSION/$JS8PKG ||
-        { ERRCODE="Failed to download JS8Call"; errors; return; }
+wget -P ~/Downloads -N $NEWJS8CALLURL ||
+{ ERRCODE="Failed to download JS8Call"; errors; return; }
 
-  cd $USERDIR && tar -xvf $USERDIR/$JS8PKG && rm $USERDIR/$JS8PKG ||
-  { ERRCODE="Unable to extract JS8call Source Code"; errors; return; }
+if [[ ${JS8CALLVER} == "2.2.1-devel" ]]; then
+            echo "JS8Call 2.2.1-devel currently installed.  Removing 2.2.1-devel"
+            cd ~/Radio/js8call && sudo make uninstall && cd $USERDIR ||
+            { ERRCODE="Failed to uninstall JS8Call 2.2.1-devel"; errors; return; }
+fi
 
-  cd $USERDIR/js8call
+if hash js8call 2>/dev/null; then
+sudo apt uninstall js8call -y ||
+{ ERRCODE="Failed to uninstall JS8Call"; errors; return; }
 
-  cmake . && cmake --build . -- -j4 && sudo make install ||
-   { ERRCODE="Failed to build JS8Call."; errors; return; }
+fi
 
+cd ~/Downloads && sudo apt install ./$JS8CALL_DEB_NAME ||
+{ ERRCODE="Failed to install $JS8CALL_DEB_NAME"; errors; return; }
 
-#Cleanup space from compiling
-#if hash js8call 2>/dev/null; then
-#  sudo rm -r $USERDIR/js8call
-#fi
+rm ~/Downloads/$JS8CALL_DEB_NAME ||
+{ ERRCODE="Failed to delete js8call deb file from Downloads directory"; errors; return; }
+
 
 fi
 }

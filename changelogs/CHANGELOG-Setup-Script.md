@@ -1,3 +1,5 @@
+# Version 1.2.4
+- Fixed JS8Call to pull 2.3.0.   2.2.0 is still default easy button until 2.3.0 is tested and post TREX.
 # Version 1.2.3
 - Added JS8Call 2.2.0 as default.
 # Version 1.2.2
