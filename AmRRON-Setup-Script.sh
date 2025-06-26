@@ -2006,7 +2006,7 @@ sudo apt remove js8call -y --allow-change-held-packages ||
 
 fi
 
-cd ~/Downloads && sudo apt install ./$JS8CALL_DEB_NAME ||
+cd ~/Downloads && sudo apt install -y ./$JS8CALL_DEB_NAME ||
 { ERRCODE="Failed to install $JS8CALL_DEB_NAME"; errors; return; }
 
 rm ~/Downloads/$JS8CALL_DEB_NAME ||
