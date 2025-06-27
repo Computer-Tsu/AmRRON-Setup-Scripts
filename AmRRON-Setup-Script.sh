@@ -1995,6 +1995,22 @@ rm /tmp/js8call* 2>/dev/null ||
 
 }
 
+function flmsgviewer_install() {
+
+if [[ -d "$USERDIR/flmsg-viewer" ]]; then
+    echo "Checking for update" &&  cd $USERDIR/flmsg-viewer && git pull ||
+    { ERRCODE="Failed to run git pull for flmsg-viewer"; errors; return; }
+
+else
+    cd $USERDIR && git clone https://gitlab.com/amrron/flmsg-viewer.git ||
+    { ERRCODE="Failed to clone flmsg-viewer"; errors; return; }
+fi
+
+
+
+
+}
+
 function ublox_gps_setup() {
 
 #Deps from Debian 10
@@ -2503,6 +2519,30 @@ if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
     mkdir -p $USERDIR/icons && wget --no-check-certificate -O $USERDIR/icons/commstat.jpg -N https://amrron.com/wp-content/uploads/2023/02/JS8Call_Commstat_Data.jpg ||
     { ERRCODE="Failed to icon image for commstat"; errors; }
     fi
+fi
+
+
+chmod +x $HOME/Desktop/*.desktop
+
+}
+
+if [[ -d "$USERDIR/flmsg-viewer" ]]; then
+
+echo "[Desktop Entry]
+Name=FLMSG_Viewer
+GenericName=FLMSG_Viewer
+Comment=Viewer for FLMSG 
+Path=$USERDIR/flmsg-viewer/flmsgviewer3_8_Share
+Exec=/usr/bin/python3 $USERDIR/flmsg-viewer/flmsgviewer3_8_Share/flmsgviewer.py
+Icon=$USERDIR/flmsg-viewer/flmsgviewer3_8_Share/app_icon.png
+Terminal=false
+Type=Application
+Categories=Radio;" > $HOME/Desktop/flmsgviewer.desktop ||
+{ ERRCODE="Failed to create desktop icon for flmsgviewer"; errors; }
+
+fi
+
+
 fi
 
 
@@ -3600,7 +3640,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 
 rc=$?
  if [[ $rc == 2 ]]; then
-  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 PULSE UBLOX FORMS COMMSTATONE)
+  radioArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 FLMSG_VIEWER PULSE UBLOX FORMS COMMSTATONE)
 
 	for i in "${radioArray[@]}"
 		do
@@ -4172,7 +4212,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 FLMSG_VIEWER PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
 
   for i in "${easyArray[@]}"
     do
@@ -4313,6 +4353,9 @@ cat /tmp/results | yad --text-info --center \
 		;;
     JS8CALL_2.2.0)
         js8call_2.2.0_install
+        ;;
+    FLMSG_VIEWER)
+        flmsgviewer_install
         ;;
     COMMSTATONE)
         comstat_install

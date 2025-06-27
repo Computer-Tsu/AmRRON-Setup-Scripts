@@ -1,3 +1,5 @@
+# Version 1.2.6
+- Added FLMSG-Viewer
 # Version 1.2.5.1
 - Added break if commstat exists and was selected again.
 - Moved JS8Call download to /tmp/ to avoid error if downloaded file exists. Fixed wrong command for removing old js8.
