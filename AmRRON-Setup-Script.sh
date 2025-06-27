@@ -2522,10 +2522,6 @@ if [[ ! -f $USERDIR/icons/commstat.jpg ]]; then
 fi
 
 
-chmod +x $HOME/Desktop/*.desktop
-
-}
-
 if [[ -d "$USERDIR/flmsg-viewer" ]]; then
 
 echo "[Desktop Entry]
