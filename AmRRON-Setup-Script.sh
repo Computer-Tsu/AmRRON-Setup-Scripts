@@ -2543,9 +2543,6 @@ Categories=Radio;" > $HOME/Desktop/flmsgviewer.desktop ||
 fi
 
 
-fi
-
-
 chmod +x $HOME/Desktop/*.desktop
 
 }
