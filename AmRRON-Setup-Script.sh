@@ -1984,7 +1984,7 @@ sudo apt remove js8call -y --allow-change-held-packages ||
 
 fi
 
-cd /tmp/ && sudo apt install ./js8call_2.2.0_20.04_amd64.deb ||
+cd /tmp/ && sudo apt install -y ./js8call_2.2.0_20.04_amd64.deb ||
 { ERRCODE="Failed to install JS8Call 2.2.0"; errors; return; }
 
 sudo apt-mark hold js8call ||
