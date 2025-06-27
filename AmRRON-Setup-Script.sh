@@ -3610,6 +3610,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "FLAMP" "FLAMP Radio Program" "${FLAMP}" "${NEWFLAMP}" \
  false "FLRIG" "FLRIG Radio Control Program" "${FLRIG}" "${NEWFLRIG}" \
  false "FLWRAP" "FLWRAP Radio Control Program" "${FLWRAP}" "${NEWFLWRAP}" \
+ false "FLMSG_VIEWER" "Viewer program for tracking recieved msgs" "Unable to determine" "Unable to determine" \
  false "ARDOP" "Downloads the newest ARDOP v1 TNC" "Unknown" "${NEWARDOP}" \
  false "ARDOPCF" "Downloads the newest ARDOPCF TNC fork" "${ARDOPCFVER}" "${NEWARDOPCF}" \
  false "ARDOPGUI" "Downloads the newest ARDOP Graphical User Interface" "Unknown" "${NEWARDOPGUI}" \
