@@ -1,3 +1,8 @@
+# Version 1.2.5
+- Fixed failed icon for QtTermTCP
+- Fixed failed to compile error for FLMSG
+- Fixed WSJTX link not working
+- Fixed Veracrypt link
 # Version 1.2.4
 - Fixed JS8Call to pull 2.3.0.   2.2.0 is still default easy button until 2.3.0 is tested and post TREX.
 # Version 1.2.3
