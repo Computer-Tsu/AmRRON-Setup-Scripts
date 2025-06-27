@@ -1850,6 +1850,10 @@ fi
 
 if [[ $OSCN =~ wilma|xia ]]; then
 
+if [[ -f $USERDIR/commstatone/commstat.py ]]; then
+    echo "CommstatOne already exists.  Nothing done."; return
+fi
+
 cd ~/Radio/commstatone && sudo apt install -y python3.12-venv python3-pyqt5.qtwebengine ||
 { ERRCODE="Failed to install python3.12-venv virtual environment dependencies"; errors; return; }
 
@@ -1938,7 +1942,7 @@ if [[ ${JS8CALLVER} == ${NEWJS8CALLVER} ]]; then
 else
 
 
-rm /tmp/js8call* && wget -P /tmp/ -N $NEWJS8CALLURL ||
+rm /tmp/js8call* 2>/dev/null && wget -P /tmp/ -N $NEWJS8CALLURL ||
 { ERRCODE="Failed to download JS8Call"; errors; return; }
 
 if [[ ${JS8CALLVER} == "2.2.1-devel" ]]; then
@@ -1956,7 +1960,7 @@ fi
 cd /tmp/ && sudo apt install -y ./$JS8CALL_DEB_NAME ||
 { ERRCODE="Failed to install $JS8CALL_DEB_NAME"; errors; return; }
 
-rm ~/Downloads/$JS8CALL_DEB_NAME ||
+rm /tmp/$JS8CALL_DEB_NAME 2>/dev/null ||
 { ERRCODE="Failed to delete js8call deb file from Downloads directory"; errors; return; }
 
 
@@ -1965,7 +1969,7 @@ fi
 
 function js8call_2.2.0_install() {
 
-rm /tmp/js8* && wget -P /tmp/ -N http://files.js8call.com/2.2.0/js8call_2.2.0_20.04_amd64.deb ||
+rm /tmp/js8* 2>/dev/null && wget -P /tmp/ -N http://files.js8call.com/2.2.0/js8call_2.2.0_20.04_amd64.deb ||
 { ERRCODE="Failed to download JS8Call 2.2.0"; errors; return; }
 
 if [[ ${JS8CALLVER} == "2.2.1-devel" ]]; then
@@ -1986,7 +1990,7 @@ cd /tmp/ && sudo apt install ./js8call_2.2.0_20.04_amd64.deb ||
 sudo apt-mark hold js8call ||
 { ERRCODE="Failed to mark JS8Call as hold"; errors; return; }
 
-rm /tmp/js8call* ||
+rm /tmp/js8call* 2>/dev/null ||
 { ERRCODE="Failed to delete js8call deb file"; errors; return; }
 
 }

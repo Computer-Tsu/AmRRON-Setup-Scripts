@@ -392,7 +392,7 @@ echo "Driver already installed"
 fi
 
 
-cd $HOME/Downloads && wget ${VARAHFLINK} ||
+cd $HOME/Downloads && rm VARA* 2>/dev/null && wget ${VARAHFLINK} ||
 { ERRCODE="Failed to download VARA HF.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
 
 unzip VARA\ HF\ $VARAHFVER*.zip ||
@@ -429,7 +429,7 @@ else
 echo "Driver already installed"
 fi
 
-cd $HOME/Downloads/ && wget ${VARAFMLINK} ||
+cd $HOME/Downloads/ && rm VARA* 2>/dev/null && wget ${VARAFMLINK} ||
 { ERRCODE="Failed to download VARA FM.  Visit https://downloads.winlink.org/ to download appropriate file.  Unzip this file and install from terminal using the command: wine <filename>"; errors; return; }
 
 unzip VARA\ FM\ $VARAFMVER*.zip ||
