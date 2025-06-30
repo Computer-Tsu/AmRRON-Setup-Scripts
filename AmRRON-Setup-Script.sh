@@ -93,9 +93,10 @@ function check_for_updates() {
  BRANCH=$(git rev-parse --abbrev-ref HEAD)
  if [ "$BRANCH" != "master" ]
  then
-   echo -e ${ERROR}Not on master. Aborting. ${NOCOLOR}
+
+   echo -e ${ERROR}Not on master. Ignoring version checking.  Manually ensure you have ran git pull to update the scripts. ${NOCOLOR}
    echo
-   exit 0
+   return
  fi
 
 
