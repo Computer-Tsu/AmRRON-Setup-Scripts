@@ -1,3 +1,6 @@
+# Version 1.2.6.1
+- Fixed failed to get QtTermTCP icon error.
+- Fixed CommstatOne failure
 # Version 1.2.6
 - Added FLMSG-Viewer
 # Version 1.2.5.1

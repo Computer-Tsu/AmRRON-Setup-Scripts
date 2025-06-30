@@ -1834,7 +1834,7 @@ function amrronforms_install() {
 
 function comstat_install() {
 
-if [[ $OSCN =~ una|vanessa|vera|virginia ]]; then
+if [[ $OSCN =~ una|vanessa|vera|virginia|wilma|xia ]]; then
 
 cd $USERDIR && git clone https://github.com/W5DMH/commstatone.git ||
 { ERRCODE="Failed to download comstat archive"; errors; return; }
@@ -2561,7 +2561,7 @@ chmod +x $PACKETDIR/QtTermTCP ||
  { ERRCODE="Failed to make QTtermTCP executable"; errors; return; }
 
 if [[ ! -f $USERDIR/icons/qttermtcp_icon.png ]]; then
-    mkdir -P $USERDIR/icons/ && cp ~/setup-scripts/images/qttermtcp.png $USERDIR/icons/qttermtcp.png ||
+    mkdir -p $USERDIR/icons/ && cp ~/setup-scripts/images/qttermtcp.png $USERDIR/icons/qttermtcp.png ||
     { ERRCODE="Failed to get icon image for QtTermTCP"; errors; }
     fi
 
