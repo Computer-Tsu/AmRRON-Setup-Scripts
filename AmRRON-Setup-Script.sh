@@ -3040,16 +3040,20 @@ export wifi_interface=$(ip link | cut -d: -f2 | grep  '\bw')
 [ $ethernet_interface ] && ( sed -i "s/eth0/$ethernet_interface/g" $HOME/.conkyrc )
 [ $wifi_interface ]     && ( sed -i "s/wlp1s0/$wifi_interface/g" $HOME/.conkyrc  )
 
-
+if [[ ! -f $HOME/.config/autostart/conky.desktop ]]; then
 echo conkysetup >> /tmp/cleanup
-
+fi
 }
 
 ################################################################################
 ######################   Security tools Functions ##############################
 ################################################################################
 function fail2ban_install() {
+        if dpkg -s fail2ban &>/dev/null; then
+    echo "Already installed"
+else
 sudo apt-get -y install fail2ban
+fi
 }
 
 function old_keepassxc_install() {
@@ -4443,7 +4447,9 @@ Setup JS8Call first then determine the location of the DIRECTED.TXT file for you
   ardoptools)
 
 TITLE="KM4ACK Find Ardop"
-TEXT="KM4ACK's script has been installed and a modified version for Vara created.  The commands are getardoplist / findardop \
+TEXT="KM4ACK's script has been installed and a modified version for Vara created.  The commands are:
+
+getardoplist / findardop
 getvaralist / findvara.
 
 This requires PAT to be installed and configured in order to work properly.
