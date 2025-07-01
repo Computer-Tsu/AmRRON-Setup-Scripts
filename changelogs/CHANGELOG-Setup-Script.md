@@ -6,6 +6,7 @@
 - Check for internet access
 - AmRRON Forms filename change.
 - Auto import AmRRON PGP keys into kleopatra keyring.
+- Moved icons to repo and set to copy to user directory.
 # Version 1.2.6.1
 - Fixed failed to get QtTermTCP icon error.
 - Fixed CommstatOne failure
