@@ -8,6 +8,9 @@
 - Auto import AmRRON PGP keys into kleopatra keyring.
 - Moved icons to repo and set to copy to user directory.
 - Removed Iceweasel
+- disabled unnecessary prompts / menus / etc.
+- updated donate page
+- fixed Keepass desktop icon creation
 # Version 1.2.6.1
 - Fixed failed to get QtTermTCP icon error.
 - Fixed CommstatOne failure
