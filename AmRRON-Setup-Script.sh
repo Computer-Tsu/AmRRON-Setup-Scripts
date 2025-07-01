@@ -1108,7 +1108,10 @@ function ardop_install() {
       }
 
 function ardopcf_install() {
-
+    if [[ ${ARDOPCFVER} == ${NEWARDOPCF} ]]; then
+        echo "ARDOPCF up to date"
+        return
+    fi
     ARDOPDIR=$USERDIR/ARDOP
 
     if [[ $(uname -m) =~ (armv7l|aarch64) ]]; then
