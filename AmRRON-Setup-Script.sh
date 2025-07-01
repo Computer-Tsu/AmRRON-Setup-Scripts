@@ -870,11 +870,6 @@ install ||
 { ERRCODE="Failed to compile FLDIGI"; errors; return; }
 	fi
 
-#Cleanup space from compiling
-#if hash fldigi 2>/dev/null; then
-#  sudo rm -r $USERDIR/fldigi-${NEWFLDIGI}
-#fi
-
 fi
 }
 
@@ -931,11 +926,6 @@ install ||
    { ERRCODE="Failed to compile FLMSG"; errors; return; }
     fi
  
-#Cleanup space from compiling
-#if hash flmsg 2>/dev/null; then
-#  sudo rm -r $USERDIR/flmsg-${NEWFLMSG}
-#fi
-
  fi
     }
 
@@ -995,11 +985,6 @@ install ||
  { ERRCODE="Failed to compile FLAMP"; errors; return; }
     fi
 
-#Cleanup space from compiling
-#if hash flamp 2>/dev/null; then
-#  sudo rm -r $USERDIR/flamp-${NEWFLAMP}
-#fi
-
 fi
     }
 
@@ -1029,11 +1014,6 @@ fi
 install ||
 { ERRCODE="Failed to compile FLRIG"; errors; return; }
 	fi
-
-#Cleanup space from compiling
-#if hash flrig 2>/dev/null; then
-#  sudo rm -r $USERDIR/flrig-${NEWFLRIG}
-#fi
 
 fi
     }
@@ -1069,10 +1049,6 @@ install ||
 { ERRCODE="Failed to compile FLWRAP"; errors; return; }
 	fi
 
-#Cleanup space from compiling
-#if hash flwrap 2>/dev/null; then
-#  sudo rm -r $USERDIR/flwrap-${NEWFLWRAP}
-#fi
 fi
 fi
     }
@@ -1110,8 +1086,7 @@ function ardop_install() {
       fi
 
       echo "Copying archived working $ARDOP version from "$DIR"/Files/piardopc."
-                      #wget -P $ARDOPDIR -N http://www.cantab.net/users/john.\
-#wiseman/Downloads/Beta/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
+   
       mkdir -p $ARDOPDIR && cp $DIR/Files/ardopc $ARDOPDIR/$ARDOP && chmod +x $ARDOPDIR/$ARDOP ||
                         { ERRCODE="Failed to download ardop"; errors; return; }
     fi
@@ -1405,10 +1380,6 @@ cd arim-${NEWARIM} ||
 		./configure && make && sudo make install ||
   		{ ERRCODE="Failed to compile ARIM"; errors; return; }
 
-      #Cleanup space from compiling
-      #if hash arim 2>/dev/null; then
-      #  sudo rm -r $USERDIR/arim-${NEWARIM}
-      #fi
 	fi
    }
 
