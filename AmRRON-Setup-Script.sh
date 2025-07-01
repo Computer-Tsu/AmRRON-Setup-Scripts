@@ -2556,7 +2556,9 @@ function yaac_install() {
 
 if [[ ${YAACVER} == ${NEWYAACVER} ]]; then
             echo "YAAC is already at the most current version"
-else
+            return
+fi
+
 wget -P $PACKETDIR -N https://www.ka2ddo.org/ka2ddo/YAAC.zip ||
   	{ ERRCODE="Failed to download YAAC"; errors; return; }
 
@@ -2585,7 +2587,7 @@ chmod +x $PACKETDIR/yaac && sudo mv $PACKETDIR/yaac /usr/local/bin/yaac ||
   	{ ERRCODE="Failed to create launcher for YAAC in /usr/local/bin/"; errors; return; }
 
 fi
-fi
+
 
 }
 
