@@ -1756,7 +1756,7 @@ function amrronforms_install() {
      if ls $FORMSDIR/amrron_statrep_V5.1.html 1>/dev/null 2>&1; then
      echo "V5.1 of Forms are already installed"
         else
-         cd $FORMSDIR && wget -N https://amrron.com/wp-content/uploads/2023/02/V5.0-Forms_27Nov2024.zip ||
+         cd $FORMSDIR && wget -N https://amrron.com/wp-content/uploads/2023/02/V5.0-Forms_27Nov2024-1.zip ||
        { ERRCODE="Failed to download AmRRON Custom Forms V5.0 27NOV24 update with STATREP 5.1"; errors; return; }
         fi
 
