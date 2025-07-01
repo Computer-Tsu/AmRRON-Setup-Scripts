@@ -307,12 +307,6 @@ if hash fail2ban-client 2>/dev/null; then
             FAIL2BANVER="NOT INSTALLED"
 fi
 
-if hash iceweasel 2>/dev/null; then
-    ICEWEASELVER="INSTALLED"
-   else
-            ICEWEASELVER="NOT INSTALLED"
-fi
-
 if hash pte 2>/dev/null; then
     PTEVER="INSTALLED"
    else
@@ -3115,10 +3109,6 @@ function keepassxc_install() {
   fi
 }
 
-function iceweasel_install() {
-sudo apt-get install -y iceweasel
-}
-
 function gtkhash_install() {
 sudo apt-get install -y gtkhash
 }
@@ -3782,7 +3772,6 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 --column="Tick" --column="Category" --column="Description" --column="Installed" \
  false "FAIL2BAN" "Intrusion Prevention Software. Recommended" "${FAIL2BANVER}" \
  false "KEEPASS" "KepassXC password manager" "${KEEPASSXCVER}" \
- false "ICEWEASEL" "Firefox secure browser" "${ICEWEASELVER}" \
  false "PTE" "Paranoia Tools Text Encryption.  Encrypt/Decrypt messages and perform Steganography" "${PTEVER}" \
  false "PFE" "Paranoia Tools File Encrypter.  Encrypt/Decrypt files" "${PFEVER}" \
  false "GTKHASH" "GTK based file hash tool" "${GTKHASHVER}" \
@@ -3799,7 +3788,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
 rc=$?
 
  if [[ $rc == 2 ]]; then
-  securityArray=(FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA)
+  securityArray=(FAIL2BAN KEEPASS PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA)
 
 	for i in "${securityArray[@]}"
 		do
@@ -4049,7 +4038,7 @@ rc=$?
           mkdir -p $USERDIR
           fi
   CONKYSEL=STANDARD
-  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 FLMSG_VIEWER PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS ICEWEASEL PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
+  easyArray=(HAMLIB FLDIGI FLMSG FLAMP FLRIG FLWRAP ARDOPCF ARDOPGUI ARIM GARIM VARIM PAT FINDARDOP VOACAP CHIRP WSJTX JS8CALL_2.2.0 FLMSG_VIEWER PULSE UBLOX FORMS MINICOM GTKTERM QTTERMTCP PUTTY DIREWOLF YAAC PACKET_GUIDE GEDIT VIM FILEZILLA MATCHBOX_KEYBOARD SCREEN SPEEDTEST CONKY LIBREOFFICE FAIL2BAN KEEPASS PTE PFE VERACRYPT BITMESSAGE HARDEN_SSH GTKHASH KLEOPATRA ICONS COMMSTATONE)
 
   for i in "${easyArray[@]}"
     do
@@ -4251,9 +4240,6 @@ cat /tmp/results | yad --text-info --center \
 	        ;;
 	KEEPASS) echo -e ${ACTION}"Installing keepassxc"${NOCOLOR}
 		keepassxc_install
-	        ;;
-	ICEWEASEL) echo -e ${ACTION}"Installing iceweasel"${NOCOLOR}
-		iceweasel_install
 	        ;;
 	GTKHASH) echo -e ${ACTION}"Installing GTK Hash"${NOCOLOR}
 		gtkhash_install
