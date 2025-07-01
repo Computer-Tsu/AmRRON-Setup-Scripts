@@ -3135,7 +3135,12 @@ sudo apt-get install -y gpa
 }
 
 function kleopatra_install() {
-sudo apt-get install -y kleopatra scdaemon
+sudo apt-get install -y kleopatra scdaemon ||
+{ ERRCODE="Failed to install kleopatra"; errors; return; }
+
+gpg --import $DIR/Files/pgp-keys/* ||
+{ ERRCODE="Failed to import AmRRON keys into keychain"; errors; return; }
+
 }
 
 function harden_ssh() {
