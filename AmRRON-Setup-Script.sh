@@ -94,7 +94,7 @@ function check_for_updates() {
  if [ "$BRANCH" != "master" ]
  then
 
-   echo -e ${ERROR}Not on master. Ignoring version checking.  Manually ensure you have ran git pull to update the scripts. ${NOCOLOR}
+   echo -e ${ERROR}Currently on $BRANCH branch. Ignoring version checking.  Manually ensure you have ran git pull to update the scripts. ${NOCOLOR}
    echo
    return
  fi
