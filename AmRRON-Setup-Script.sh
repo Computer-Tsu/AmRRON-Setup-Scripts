@@ -1118,6 +1118,7 @@ function ardopcf_install() {
         echo "ARDOPCF up to date"
         return
     fi
+
     ARDOPDIR=$USERDIR/ARDOP
 
     if [[ $(uname -m) =~ (armv7l|aarch64) ]]; then
@@ -1566,12 +1567,12 @@ function voacap_install() {
   if [[ $NEWVOACAPL == "SERVER DOWN" ]]; then
     echo "VOACAPL server unresponsive or broken link." >> /tmp/failures
     return
-fi
+  fi
     if [[ ${VOACAPLVER} == ${NEWVOACAPL} || ${NEWVOACAPL} == "0.7.6" ]]; then
             echo "VOACAPL is already at the most current version"
             return
 
-         else
+    else
               echo "Installing / Updating VOACAPL to version ${NEWVOACAPL}"
               NEWVOACAPLFILE=v.${NEWVOACAPL}.tar.gz
 
@@ -2572,7 +2573,7 @@ unzip -o -d $PACKETDIR/YAAC $PACKETDIR/YAAC.zip ||
   	{ ERRCODE="Failed to unzip YAAC"; errors; return; }
 
 touch $PACKETDIR/YAAC/v$NEWYAACVER.txt ||
-    { ERRCODE="Failed to make YAAC Version date marker" }
+    { ERRCODE="Failed to make YAAC Version date marker"; errors; return; }
 
 if ! hash yaac; then
 
