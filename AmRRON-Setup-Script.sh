@@ -421,7 +421,8 @@ fi
 function query_updates() {
 
 if ! hash curl 2>/dev/null; then
-	sudo apt-get install -y curl
+    echo -e ${ACTION}Installing curl${NOCOLOR}
+	sudo apt-get install -y curl > /dev/null 2>&1
 fi
 
 echo -e ${ACTION}"Gathering updates available..."${NOCOLOR}
