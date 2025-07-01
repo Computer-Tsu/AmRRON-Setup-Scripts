@@ -444,9 +444,9 @@ if ! ping -c 1 google.com > /dev/null 2>&1; then
     echo -e ${ERROR}No internet.  Skipping version checks.${NOCOLOR}
     yad --image=$DIR/images/corps-icon.png --center \
     --title "No Internet Detected" \
-    --text "The installer did not detect a current internet connection.  \n\n \
-    This installer requires internet access to determine current versions of the software and download for installation \
-     \n\nWould you like to continue anyway?" ${r} ${c}
+    --text "The installer did not detect a current internet connection. \
+    \n\nThis installer requires internet access to determine current versions of the software and download for installation. \
+     \n\nWould you like to continue anyway?" ${r} ${c} || exit 1
     return
 else
     echo -e ${READY}Internet confirmed${NOCOLOR}
@@ -4135,7 +4135,7 @@ cat /tmp/results | yad --text-info --center \
 --text "You have chosen to install / update the following:" ${r} ${c} || exit 1
  else
     yad --center \
-	--image=$DIR/images/donate.png \
+	--image=$DIR/images/donate2.png \
 	--button="gtk-ok:0" \
 	--title "Goodbye" \
 	--text "You did not make any selections.\n\nThe installer will now exit.\n\nThank you." ${r} ${c}
@@ -4721,7 +4721,7 @@ fi
 esac
 done </tmp/cleanup
 
-echo "All selected updates have been completed." | yad --image=$DIR/images/donate.png \
+echo "All selected updates have been completed." | yad --image=$DIR/images/donate2.png \
 --text-info --center --wrap --button="gtk-ok:0" \
 --title "Complete" ${r} ${c}
 
