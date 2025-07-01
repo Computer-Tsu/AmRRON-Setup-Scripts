@@ -2160,8 +2160,8 @@ if [[ ! -f $USERDIR/icons/pfe_icon.png ]]; then
 	fi
 fi
 
-if hash keepassxc; then
-
+if flatpak list --app | grep -q "org.keepassxc.KeePassXC"; then
+ 
 echo "[Desktop Entry]
 Name=KeepassXC
 GenericName=KeepassXC
