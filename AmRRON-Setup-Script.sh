@@ -1530,9 +1530,13 @@ a45be3e69decf6def/raw/1aeff0d78f85e86b868a4ba83ebce99e90532f48/findardop ||
 
 fi
 
-
-  echo ardoptools >> /tmp/cleanup
-
+if crontab -l 2>/dev/null | grep -q "/usr/local/bin/getardoplist" \
+   && crontab -l 2>/dev/null | grep -q "/usr/local/bin/getvaralist"; then
+    echo "cron jobs are scheduled."
+else
+    echo "One or both cron jobs are missing."
+    echo ardoptools >> /tmp/cleanup
+fi
 }
 
 
