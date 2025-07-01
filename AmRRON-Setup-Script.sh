@@ -1982,6 +1982,8 @@ if grep -q "refclock SHM 0 offset 0.0 delay 0.2 refid NMEA" /etc/chrony/chrony.c
        { ERRCODE="Failed add: refclock SHM 0 offset 0.0 delay 0.2 refid NMEA to /etc/chrony/chrony.conf"; errors; return; }
 fi
 fi
+
+echo ublox >> /tmp/cleanup
 fi
 }
 
@@ -4202,7 +4204,6 @@ cat /tmp/results | yad --text-info --center \
         ;;
 	UBLOX) echo -e ${ACTION}"Installing / Updating UBLOX"${NOCOLOR}
 		ublox_gps_setup
-		echo ublox >> /tmp/cleanup
 		;;
   	MINICOM) echo -e ${ACTION}"Installing Minicom"${NOCOLOR}
 		minicom_install
