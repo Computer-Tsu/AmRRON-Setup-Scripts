@@ -1537,10 +1537,12 @@ fi
 
 
 function pulse_audio_suite_install() {
-
+if dpkg -s pulseaudio-utils 2>/dev/null; then
+    echo "Already installed"
+else
 sudo apt-get -y install pulseaudio pavucontrol pulseaudio-utils ||
 { ERRCODE="Failed to install pulseaudio suite"; errors; return; }
-
+fi
 }
 
 function pipewire() {
