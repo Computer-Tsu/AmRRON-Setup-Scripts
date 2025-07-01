@@ -439,6 +439,11 @@ if ! hash curl 2>/dev/null; then
 	sudo apt-get install -y curl > /dev/null 2>&1
 fi
 
+if ! ping -c 1 google.com 2>/dev/null; then
+    echo -e ${ERROR}No internet.  Skipping version checks.${NOCOLOR}
+    return
+fi
+
 echo -e ${ACTION}"Gathering updates available..."${NOCOLOR}
 
 NEWHAMLIB=$(curl -s https://sourceforge.net/projects/hamlib/files/latest/download | \
