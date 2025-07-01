@@ -67,7 +67,7 @@ echo "###########################################"
 echo -e "###########################################"${NOCOLOR}
 
 if $(sudo -n true); then 
-  echo -e $"sudo is active"
+  echo -e ${ACTION}$"sudo is active"${NOCOLOR}
 else 
 echo -e ${ACTION}
 echo "You will be prompted for your sudo password"
