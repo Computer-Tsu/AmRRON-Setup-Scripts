@@ -118,7 +118,7 @@ function yad_install() {
 # Find out if we have yad and install if not
 sleep 2
 if ! hash yad 2>/dev/null; then
-sudo apt-get -y install yad ||
+sudo apt-get -y install yad > /dev/null ||
 { echo -e ${ERROR}"Yad install failed.  Yad is required to run this installer.  Please install yad and try again or check your internet connection."${NOCOLOR}; exit 1; }
 
 fi
