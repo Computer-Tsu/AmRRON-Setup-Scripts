@@ -4440,7 +4440,7 @@ done < /tmp/results
 
 function failure_handling() {
 
-FAIL=$(cat /tmp/failures) || echo "No failures recorded"
+FAIL=$(cat /tmp/failures 2>/dev/null) || echo "No failures recorded"
 
 
 if [[ -f /tmp/failures ]]; then
