@@ -1,3 +1,6 @@
+# Version 1.1.1
+- Updated incorrect contact email.
+- Updated for newest VarAC version.
 # Version 1.1
 - Updated to VarAC v11
 # Version 1.0

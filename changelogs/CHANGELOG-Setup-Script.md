@@ -1,3 +1,11 @@
+# Version 1.2.7
+- Removed commstat one install message that pertains to mint 21.x being shown on 22.x
+- Added Commstat V2 option
+- General cleanup.
+- Updated various version checking.
+- Check for internet access
+- AmRRON Forms filename change.
+- Auto import AmRRON PGP keys into kleopatra keyring.
 # Version 1.2.6.1
 - Fixed failed to get QtTermTCP icon error.
 - Fixed CommstatOne failure

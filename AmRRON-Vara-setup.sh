@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.1.1     ######################
+ #######################       AmRRON Vara Setup v.1.1.1   ######################
  #######################        Created by TB-14           ######################
  #######################          05 APR 2025              ######################
  ################################################################################
@@ -551,7 +551,7 @@ cat /tmp/results | yad --text-info --center \
 --text "You have chosen to install / update the following:" ${r} ${c} || exit 1
  else
     yad --center \
-  --image=$DIR/images/donate.png \
+  --image=$DIR/images/donate2.png \
   --button="gtk-ok:0" \
   --title "Goodbye" \
   --text "You did not make any selections.\n\nThe installer will now exit.\n\nThank you." ${r} ${c}
@@ -626,7 +626,7 @@ bash install_winelink.sh vara_only
 
 function complete() {
   rm /tmp/results
-echo "All selected updates have been completed." | yad --image=$DIR/images/donate.png \
+echo "All selected updates have been completed." | yad --image=$DIR/images/donate2.png \
 --text-info --center --wrap --button="gtk-ok:0" \
 --title "Complete" ${r} ${c}
 
