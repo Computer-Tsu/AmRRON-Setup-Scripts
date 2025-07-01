@@ -3586,7 +3586,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
  false "FLMSG_VIEWER" "Viewer program for tracking recieved msgs" "Unable to determine" "Unable to determine" \
  false "ARDOP" "Downloads the newest ARDOP v1 TNC" "Unknown" "${NEWARDOP}" \
  false "ARDOPCF" "Downloads the newest ARDOPCF TNC fork" "${ARDOPCFVER}" "${NEWARDOPCF}" \
- false "ARDOPGUI" "Downloads the newest ARDOP Graphical User Interface" "Unknown" "${NEWARDOPGUI}" \
+ false "ARDOPGUI" "Downloads the newest ARDOP Graphical User Interface" "${ARDOPGUIVER}" "${NEWARDOPGUI}" \
  false "ARIM" "Amateur Radio Instant Messanger" "${ARIM}" "${NEWARIM}" \
  false "GARIM" "Graphical ARIM interface" "${GARIM}" "${NEWGARIM}" \
  false "VARIM" "VARA Graphical ARIM interface" "${VARIM}" "${NEWVARIM}" \
