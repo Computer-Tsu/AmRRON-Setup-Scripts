@@ -1226,7 +1226,8 @@ else
 wiseman/Downloads/Beta/$ARDOPGUI && chmod +x $ARDOPDIR/$ARDOPGUI ||
                         { ERRCODE="Failed to download ardop_gui"; errors; return; }
 		
-
+                touch $ARDIOPDIR/gui-$NEWARDOPGUI.txt ||
+    { ERRCODE="Failed to make ARDOP_GUI date marker"; errors; return; }
 fi
 
 
