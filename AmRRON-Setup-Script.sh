@@ -1537,7 +1537,7 @@ fi
 
 
 function pulse_audio_suite_install() {
-if dpkg -s pulseaudio-utils &>/dev/null; then
+if dpkg -s pulseaudio &>/dev/null && dpkg -s pavucontrol &>/dev/null && dpkg -s pulseaudio-utils &>/dev/null; then
     echo "Already installed"
 else
 sudo apt-get -y install pulseaudio pavucontrol pulseaudio-utils ||
@@ -1909,17 +1909,10 @@ fi
 }
 
 function ublox_gps_setup() {
+if dpkg -s gpsd &>/dev/null && dpkg -s gpsd-clients &>/dev/null && dpkg -s chrony &>/dev/null && dpkg -s gpsd-tools &>/dev/null; then
+    echo "Already installed"
+else
 
-#Deps from Debian 10
-#sudo apt-get -y install gpsd gpsd-clients python-gps chrony ||
-
-#if apt-cache show gpsd-tools &>/dev/null; then
-#  GPSDEP=gpsd-tools
-#else
-#  GPSDEP=python-gps
-#fi
-
-#Bullseye and Mint 21
 if [[ $OSCN =~ (bullseye|vanessa|vera|wilma|xia) ]]; then
 sudo apt install -y gpsd gpsd-clients chrony gpsd-tools ||
        { ERRCODE="Failed to install gpsd related packages"; errors; return; }
@@ -1985,7 +1978,7 @@ if grep -q "refclock SHM 0 offset 0.0 delay 0.2 refid NMEA" /etc/chrony/chrony.c
        { ERRCODE="Failed add: refclock SHM 0 offset 0.0 delay 0.2 refid NMEA to /etc/chrony/chrony.conf"; errors; return; }
 fi
 fi
-
+fi
 }
 
 function create_icons() {
@@ -4141,7 +4134,7 @@ cat /tmp/results | yad --text-info --center \
     COMMSTATONE) echo -e ${ACTION}"Installing / Updating COMMATATONE"${NOCOLOR}
         comstat_install
         ;;
-	UBLOX) echo -e ${ACTION}"Installing / Updating Chirp"${NOCOLOR}
+	UBLOX) echo -e ${ACTION}"Installing / Updating UBLOX"${NOCOLOR}
 		ublox_gps_setup
 		echo ublox >> /tmp/cleanup
 		;;
