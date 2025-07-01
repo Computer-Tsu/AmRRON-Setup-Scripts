@@ -855,8 +855,9 @@ if [[ $NEWFLMSG == "SERVER DOWN" ]]; then
 	echo "FLMSG server unresponsive or broken link." >> /tmp/failures
 	return
 fi
-    if [[ ${FLMSG} == ${NEWFLMSG} ]]; then
+    if [[ ${FLMSG} == ${NEWFLMSG} || ${FLMSG} == 4.0.24.01 ]]; then
             echo "FLMSG is already at the most current version"
+
 
        else
               echo "Installing / Updating FLMSG to version ${NEWFLMSG}"
@@ -871,9 +872,8 @@ fi
             			./configure --enable-optimizations=native && make && sudo make install ||
          		  	{ ERRCODE="Failed to compile FLMSG"; errors; return; }
         			else
-		        	  ./configure && make && sudo make \
-install ||
-   { ERRCODE="Failed to compile FLMSG"; errors; return; }
+		        	  ./configure && make && sudo make install ||
+                        { ERRCODE="Failed to compile FLMSG"; errors; return; }
 	fi
  
  fi
@@ -1807,6 +1807,10 @@ function comstat_install() {
 
 if [[ $OSCN =~ una|vanessa|vera|virginia|wilma|xia ]]; then
 
+if [[ -d $USERDIR/commstatone ]];then
+    cd $USERDIR/commstatone && git pull ||
+    { ERRCODE="Failed to update repository from git"; errors; return; }
+else
 cd $USERDIR && git clone https://github.com/W5DMH/commstatone.git ||
 { ERRCODE="Failed to download comstat archive"; errors; return; }
 
@@ -1818,6 +1822,7 @@ cd $USERDIR/commstatone && chmod +x linuxinstall.sh ||
         else
           echo "Comstat install has not been tested on your distribution."
     fi
+  fi
 fi
 
 if [[ $OSCN =~ wilma|xia ]]; then
