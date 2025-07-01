@@ -4245,185 +4245,185 @@ cat /tmp/results | yad --text-info --center \
  do
 	 case $results in
 
-  	HAMLIB) echo "Updating HAMLIB"
+  	HAMLIB) echo -e ${ACTION}"Installing / Updating HAMLIB"${NOCOLOR}
 		hamlib_install
    		;;
-    HAMLIB4.5.5) echo "Installing Hamlib 4.5.5"
+    HAMLIB4.5.5) echo -e ${ACTION}"Installing / Updating Hamlib 4.5.5"${NOCOLOR}
         hamlib4.5.5_install
         ;;
-  	FLDIGI) echo "Installing / Updating FLDIGI"
+  	FLDIGI) echo -e ${ACTION}"Installing / Updating FLDIGI"${NOCOLOR}
 		fldigi_install
    		;;
-  	FLMSG) echo "Updating FLMSG"
+  	FLMSG) echo -e ${ACTION}"Installing / Updating FLMSG"${NOCOLOR}
   		flmsg_install
    		;;
-    FLMSG_4.0.19) echo "Updating FLMSG"
+    FLMSG_4.0.19) echo -e ${ACTION}"Installing / Updating FLMSG"${NOCOLOR}
         flmsg_install_19
         ;;
-  	FLAMP) echo "Updating FLAMP"
+  	FLAMP) echo -e ${ACTION}"Installing / Updating FLAMP"${NOCOLOR}
   		flamp_install
    		;;
-    FLAMP_2.2.14) echo "Updating FLAMP"
+    FLAMP_2.2.14) echo -e ${ACTION}"Installing / Updating FLAMP"${NOCOLOR}
         flamp_install_14
         ;;
-	FLWRAP) echo "Updating FLWRAP"
+	FLWRAP) echo -e ${ACTION}"Installing / Updating FLWRAP"${NOCOLOR}
   		flwrap_install
    		;;
-	FLRIG) echo "Updating FLRIG"
+	FLRIG) echo -e ${ACTION}"Installing / Updating FLRIG"${NOCOLOR}
   		flrig_install
    		;;
-  	ARDOP) echo "Updating ARDOP"
+  	ARDOP) echo -e ${ACTION}"Installing / Updating ARDOP"${NOCOLOR}
    		ardop_install
    		;;
-    ARDOPCF) echo "Updating ARDOPCF"
+    ARDOPCF) echo -e ${ACTION}"Installing / Updating ARDOPCF"${NOCOLOR}
         ardopcf_install
         ;;
-	ARDOPGUI) echo "Updating ARDOP_GUI"
+	ARDOPGUI) echo -e ${ACTION}"Installing / Updating ARDOP_GUI"${NOCOLOR}
    		ardop_gui_install
    		;;
-  	ARIM) echo "Updating ARIM"
+  	ARIM) echo -e ${ACTION}"Installing / Updating ARIM"${NOCOLOR}
    		arim_install
    		;;
-	GARIM) echo "Updating GARIM"
+	GARIM) echo -e ${ACTION}"Installing / Updating GARIM"${NOCOLOR}
    		garim_install
    		;;
-    VARIM) echo "Updating VARIM"
+    VARIM) echo -e ${ACTION}"Installing / Updating VARIM"${NOCOLOR}
       varim_install
         ;;
-	WSJTX) echo "WSJTX newest Release Candidate"
+	WSJTX) echo -e ${ACTION}"Installing / Updating WSJTX newest Release Candidate"${NOCOLOR}
 		wsjtx_install
 		;;
-	PULSE) echo "Installing pulseaudio suite"
+	PULSE) echo -e ${ACTION}"Installing / Updating pulseaudio suite"${NOCOLOR}
 		pulse_audio_suite_install
 		;;
-    PIPEWIRE) echo "Purging pipewire"
+    PIPEWIRE) echo -e ${ACTION}"Purging pipewire"${NOCOLOR}
         pipewire
         ;;
-  	ICONS) echo "Creating Desktop Shortcuts."
+  	ICONS) echo -e ${ACTION}"Creating Desktop Shortcuts."${NOCOLOR}
    	 	echo desktopshortcuts >> /tmp/cleanup
    		;;
-  	PAT) echo "Updating PAT"
+  	PAT) echo -e ${ACTION}"Installing / Updating PAT"${NOCOLOR}
 	 	pat_install
 		;;
-  	FINDARDOP) echo "Getting KM4ACK's find ardop tools."
+  	FINDARDOP) echo -e ${ACTION}"Getting KM4ACK's find ardop tools."${NOCOLOR}
    		getardoptools_install
    		;;
-	VOACAP) echo "VOACAP Propagation tool."
+	VOACAP) echo -e ${ACTION}"VOACAP Propagation tool."${NOCOLOR}
    		voacap_install
    		;;
-	CHIRP) echo "Updating Chirp"
+	CHIRP) echo -e ${ACTION}"Installing / Updating Chirp"${NOCOLOR}
 		chirp_install
 		;;
-	JS8CALL)
+	JS8CALL) echo -e ${ACTION}"Installing / Updating JS8Call"${NOCOLOR}
 		js8call_install
 		;;
-    JS8CALL_2.2.0)
+    JS8CALL_2.2.0) echo -e ${ACTION}"Installing / Updating JS8Call 2.2.0"${NOCOLOR}
         js8call_2.2.0_install
         ;;
-    FLMSG_VIEWER)
+    FLMSG_VIEWER) echo -e ${ACTION}"Installing / Updating FLMSG Viewer"${NOCOLOR}
         flmsgviewer_install
         ;;
-    COMMSTATONE)
+    COMMSTATONE) echo -e ${ACTION}"Installing / Updating COMMATATONE"${NOCOLOR}
         comstat_install
         ;;
-	UBLOX)
+	UBLOX) echo -e ${ACTION}"Installing / Updating Chirp"${NOCOLOR}
 		ublox_gps_setup
 		echo ublox >> /tmp/cleanup
 		;;
-  	MINICOM) echo "Installing Minicom"
+  	MINICOM) echo -e ${ACTION}"Installing Minicom"${NOCOLOR}
 		minicom_install
 		;;
-	GTKTERM) echo "Installing GtkTerm"
+	GTKTERM) echo -e ${ACTION}"Installing GtkTerm"${NOCOLOR}
 		gtkterm_install
 	  	;;
-    QTTERMTCP) echo "Installing QtTermTCP"
+    QTTERMTCP) echo -e ${ACTION}"Installing QtTermTCP"${NOCOLOR}
         qttermtcp_install
         ;;
-	PUTTY) echo "Installing Putty"
+	PUTTY) echo -e ${ACTION}"Installing Putty"${NOCOLOR}
 		putty_install
 	  	;;
-	DIREWOLF) echo "Installing Direwolf"
+	DIREWOLF) echo -e ${ACTION}"Installing Direwolf"${NOCOLOR}
 		direwolf_install
 		;;
-	YAAC) echo "Skipping YAAC"
+	YAAC) echo -e ${ACTION}"Installing YAAC"${NOCOLOR}
 		yaac_install
 		;;
-	PACKET_GUIDE) echo "Creating Packet Radio Guide"
+	PACKET_GUIDE) echo -e ${ACTION}"Creating Packet Radio Guide"${NOCOLOR}
 		packet_guide
 		;;
-	GEDIT) echo "Installing Gedit"
+	GEDIT) echo -e ${ACTION}"Installing Gedit"${NOCOLOR}
 		gedit_install
 		;;
-	VIM) echo "Installing VIM"
+	VIM) echo -e ${ACTION}"Installing VIM"${NOCOLOR}
 		vim_install
 		;;
-	FILEZILLA) echo "Installing Filezilla"
+	FILEZILLA) echo -e ${ACTION}"Installing Filezilla"${NOCOLOR}
 		filezilla_install
 		;;
-	MATCHBOX_KEYBOARD) echo "Installing On-Screen Keyboard"
+	MATCHBOX_KEYBOARD) echo -e ${ACTION}"Installing On-Screen Keyboard"${NOCOLOR}
 		keyboard_install
 	  	;;
-	SCREEN) echo "Installing Screen"
+	SCREEN) echo -e ${ACTION}"Installing Screen"${NOCOLOR}
 		screen_install
 	  	;;
-	SPEEDTEST) echo "Installing Speedtest"
+	SPEEDTEST) echo -e ${ACTION}"Installing Speedtest"${NOCOLOR}
 		speedtest_install
 	  	;;
-	RASPAP)
+	RASPAP) echo -e ${ACTION}"Installing / Updating Rasperry Pi Access Point"${NOCOLOR}
 		raspap_install
 		;;
-	CONKY)
+	CONKY) echo -e ${ACTION}"Installing / Updating Conky"${NOCOLOR}
 		conky_install
 		;;
-	FAIL2BAN) echo "Installing fail2ban"
+	FAIL2BAN) echo -e ${ACTION}"Installing fail2ban"${NOCOLOR}
 		fail2ban_install
 	        ;;
-	KEEPASS) echo "Installing keepassxc"
+	KEEPASS) echo -e ${ACTION}"Installing keepassxc"${NOCOLOR}
 		keepassxc_install
 	        ;;
-	ICEWEASEL) echo "Installing iceweasel"
+	ICEWEASEL) echo -e ${ACTION}"Installing iceweasel"${NOCOLOR}
 		iceweasel_install
 	        ;;
-	GTKHASH) echo "Installing GTK Hash"
+	GTKHASH) echo -e ${ACTION}"Installing GTK Hash"${NOCOLOR}
 		gtkhash_install
 		;;
-	GPA) echo "Installing GNU Privacy Assist"
+	GPA) echo -e ${ACTION}"Installing GNU Privacy Assist"${NOCOLOR}
 		gpa_install
 		;;
-    KLEOPATRA) echo "Installing Kleopatra GnuPG manager"
+    KLEOPATRA) echo -e ${ACTION}"Installing Kleopatra GnuPG manager"${NOCOLOR}
         kleopatra_install
         ;;
-	HARDEN_SSH) echo "Hardening SSH and creating guide at $HOME/Documents"
+	HARDEN_SSH) echo -e ${ACTION}"Hardening SSH and creating guide at $HOME/Documents"${NOCOLOR}
 		harden_ssh
 	        ;;
-	PTE) echo "Installing Paranoia Text Encrypter"
+	PTE) echo -e ${ACTION}"Installing Paranoia Text Encrypter"${NOCOLOR}
 		pte_install
 		;;
-	PFE) echo "Installing Paranoia File Encrypter"
+	PFE) echo -e ${ACTION}"Installing Paranoia File Encrypter"${NOCOLOR}
 		pfe_install
 		;;
-	BITMESSAGE) echo "Installing Bitmessage"
+	BITMESSAGE) echo -e ${ACTION}"Installing Bitmessage"${NOCOLOR}
 		bitmessage_install
 	        ;;
-	VERACRYPT) echo "Installing Veracrypt"
+	VERACRYPT) echo -e ${ACTION}"Installing Veracrypt"${NOCOLOR}
 		veracrypt_install
 		;;
-	WIFI-DISABLE) echo "Disabling wireless hardare"
+	WIFI-DISABLE) echo -e ${ACTION}"Disabling wireless hardare"${NOCOLOR}
 		wifi_off
 	        ;;
-	BT-DISABLE) echo "Disabling Bluetooth"
+	BT-DISABLE) echo -e ${ACTION}"Disabling Bluetooth"${NOCOLOR}
 		bt_off
 	        ;;
-	WIFI-ENABLE) echo "Re-Enabling wireless hardare"
+	WIFI-ENABLE) echo -e ${ACTION}"Re-Enabling wireless hardware"${NOCOLOR}
 		wifi_on
 	        ;;
-	BT-ENABLE) echo "Re-Enabling Bluetooth"
+	BT-ENABLE) echo -e ${ACTION}"Re-Enabling Bluetooth"${NOCOLOR}
 		bt_on
 	        ;;
-	LIBREOFFICE) echo "Installing LibreOffice Suite"
+	LIBREOFFICE) echo -e ${ACTION}"Installing LibreOffice Suite"${NOCOLOR}
 		libreoffice_install
 		;;
-    FORMS) echo "Retriving AmRRON Forms"
+    FORMS) echo -e ${ACTION}"Retriving AmRRON Forms"${NOCOLOR}
         amrronforms_install
         ;;
 esac
