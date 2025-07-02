@@ -4372,6 +4372,8 @@ ${r} ${c}
 
 function final_cleanup() {
 
+if [[ -f /tmp/cleanup ]]; then
+
 while read cleanup
 do
     case $cleanup in
@@ -4709,6 +4711,8 @@ fi
 
 esac
 done </tmp/cleanup
+
+fi
 
 echo "All selected updates have been completed." | yad --image=$DIR/images/donate2.png \
 --text-info --center --wrap --button="gtk-ok:0" \
