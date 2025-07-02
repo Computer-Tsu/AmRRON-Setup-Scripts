@@ -413,14 +413,14 @@ for FILE in "${FILES[@]}"; do
   if [ ! -f "$TARGET_DIR/$FILE" ]; then
     echo "$FILE not found in $TARGET_DIR. Copying from $SOURCE_DIR."
     cp "$SOURCE_DIR/$FILE" "$TARGET_DIR/" ||
-    { ERRCODE="Failed to copy $FILE to $TARGET_DIR"; errors; return; }
+    { ERRCODE="Failed to copy $FILE to $TARGET_DIR"; errors; }
   else
     echo "$FILE already exists in $TARGET_DIR."
   fi
 
   # Register the DLL with wine regsvr32
   register_dll "$TARGET_DIR/$FILE" ||
-  { ERRCODE="Failed to register $FILE with wine regsvr32"; errors; return; }
+  { ERRCODE="Failed to register $FILE with wine regsvr32"; errors; }
 done
 
 
@@ -468,14 +468,14 @@ for FILE in "${FILES[@]}"; do
   if [ ! -f "$TARGET_DIR/$FILE" ]; then
     echo "$FILE not found in $TARGET_DIR. Copying from $SOURCE_DIR."
     cp "$SOURCE_DIR/$FILE" "$TARGET_DIR/" ||
-    { ERRCODE="Failed to copy $FILE to $TARGET_DIR"; errors; return; }
+    { ERRCODE="Failed to copy $FILE to $TARGET_DIR"; errors; }
   else
     echo "$FILE already exists in $TARGET_DIR."
   fi
 
   # Register the DLL with wine regsvr32
   register_dll "$TARGET_DIR/$FILE" ||
-  { ERRCODE="Failed to register $FILE with wine regsvr32"; errors; return; }
+  { ERRCODE="Failed to register $FILE with wine regsvr32"; errors; }
 done
 
 cd $HOME/Downloads && if ls VARA* 1> /dev/null 2>&1; then rm VARA* 2>/dev/null; fi && wget ${VARAFMLINK} ||
