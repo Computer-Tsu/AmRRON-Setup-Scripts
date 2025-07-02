@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.1.2.1   ######################
+ #######################       AmRRON Vara Setup v.1.2.2   ######################
  #######################        Created by TB-14           ######################
  #######################          01 JUL 2025              ######################
  ################################################################################
@@ -353,8 +353,9 @@ DISPLAY=0 WINEARCH=win32 wine wineboot ||
 { ERRCODE="Failed to set winearch=win32 and wineboot"; errors; return; }
 winetricks -q dotnet35sp1 win7 sound=pulse ||
 { ERRCODE="Failed to set winetricks dotnet35sp1 win7 sound=pulse"; errors; return; }
+mkdir -p $HOME/.cache/winetricks/vb6run && cp $DIR/Files/VB6.0-KB290887-X86.exe $HOME/.cache/winetricks/vb6run/ ||
+{ ERRCODE="Failed to cp vb6run installer to cache"; errors; return; }
 winetricks -q vb6run win7 sound=pulse || # removed pdh_nt4
-sudo apt-get install --reinstall ca-certificates &&  winetricks -q vb6run win7 sound=pulse ||
 { ERRCODE="Failed to run winetricks vb6run win7 sound=pulse"; errors; return; }
 
 #cleanup cache from installers

@@ -1,3 +1,5 @@
+# Version 1.2.2
+- VB6run failing to download with winetricks.  Added file locally and changed install to use local file.
 # Version 1.2.1
 - in testing, missing .ocx files were discovered.  These are not locally hosted in the repo and copied during installation.
 - Added option to purge installation.
