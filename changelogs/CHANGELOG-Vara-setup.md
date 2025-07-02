@@ -1,3 +1,5 @@
+# Version 1.2
+- fix error on fresh install where varafm/varahf will not download
 # Version 1.1.1
 - Updated incorrect contact email.
 - Updated for newest VarAC version.
