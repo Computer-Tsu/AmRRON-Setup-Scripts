@@ -213,6 +213,9 @@ if [[ -f /tmp/varafailures ]]; then
 rm /tmp/varafailures
 fi
 
+if [[ -f /tmp/results ]]; then
+rm /tmp/results
+fi
 }
 trap finish EXIT
 
