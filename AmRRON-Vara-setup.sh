@@ -654,6 +654,9 @@ cat /tmp/results | yad --text-info --center \
     RMSEXPRESS) echo "Installing RMS express"
         install_rmsexpress
         ;;
+    PURGE) echo "Purging wine and wine programs"
+        purge
+        ;;
  esac
 done < /tmp/results
 
