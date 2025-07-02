@@ -12,6 +12,7 @@
 - updated donate page
 - fixed Keepass desktop icon creation
 - Added Commstat V2 to menu (not installed by default)
+- Fixed error to commstat installation.
 # Version 1.2.6.1
 - Fixed failed to get QtTermTCP icon error.
 - Fixed CommstatOne failure

@@ -1747,8 +1747,8 @@ fi
 
 if [[ $OSCN =~ wilma|xia ]]; then
 
-if [[ -f $USERDIR/commstatone/commstat.py ]]; then
-    echo "CommstatOne already exists.  Nothing done."; return
+if [[ -d $USERDIR/commstatone/venv/ ]]; then
+    echo "CommstatOne already exists.  Nothing done."; return   
 fi
 
 cd ~/Radio/commstatone && sudo apt install -y python3.12-venv python3-pyqt5.qtwebengine ||
