@@ -1,3 +1,6 @@
+# Version 1.2.1
+- in testing, missing .ocx files were discovered.  These are not locally hosted in the repo and copied during installation.
+- Added option to purge installation.
 # Version 1.2
 - fix error on fresh install where varafm/varahf will not download
 # Version 1.1.1
