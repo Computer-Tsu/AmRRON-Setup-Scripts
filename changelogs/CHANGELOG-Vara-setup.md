@@ -1,3 +1,5 @@
+# Version 1.2.3
+- Updated VarAC installer to V12.0.0
 # Version 1.2.2
 - VB6run failing to download with winetricks.  Added file locally and changed install to use local file.
 # Version 1.2.1
