@@ -874,17 +874,19 @@ if [[ $NEWFLMSG == "SERVER DOWN" ]]; then
 	echo "FLMSG server unresponsive or broken link." >> /tmp/failures
 	return
 fi
-    if [[ ${FLMSG} == ${NEWFLMSG} || ${FLMSG} == 4.0.24.01 ]]; then
+    if [[ ${FLMSG} == 4.0.24.02 ]]; then
             echo "FLMSG is already at the most current version"
+#if [[ ${FLMSG} == ${NEWFLMSG} || ${FLMSG} == 4.0.24.02 ]]; then
+ #           echo "FLMSG is already at the most current version"
 
 
        else
               echo "Installing / Updating FLMSG to version ${NEWFLMSG}"
-            	cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
-                #cd $USERDIR && wget -N https://www.w1hkj.org/alpha/flmsg/flmsg-4.0.24.01.tar.gz ||
+            	#cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
+                cd $USERDIR && wget -N https://www.w1hkj.org/alpha/flmsg/flmsg-4.0.24.02.tar.gz ||
             		  { ERRCODE="Failed to download FLMSG"; errors; return; }
-            	  tar xzvf flmsg-${NEWFLMSG}.tar.gz && rm flmsg-${NEWFLMSG}.tar.gz\
-                 && cd flmsg-${NEWFLMSG} ||
+            	  tar xzvf flmsg-4.0.24.02.tar.gz && rm flmsg-4.0.24.02.tar.gz\
+                 && cd flmsg-4.0.24.02 ||
             		  { ERRCODE="Failed to extract FLMSG"; errors; return; }
 
             	  if [[ $(uname -m) = x86_64 ]]; then
@@ -3579,7 +3581,7 @@ yad --image=$DIR/images/corps-icon.png --center --checklist --print-column=2 --s
   false "HAMLIB4.5.5" "Hamlib 4.5.5 | JS8Call will not build with Hamlib 4.6.  4.5.5 is default with Easy Button" \
  "${HAMLIB}" "${NEWHAMLIB}" \
  false "FLDIGI" "FLDIGI Radio Program" "${FLDIGI}" "${NEWFLDIGI}" \
- false "FLMSG" "FLMSG Radio Program" "${FLMSG}" "${NEWFLMSG}" \
+ false "FLMSG" "FLMSG Radio Program" "${FLMSG}" "4.0.24.02" \
  false "FLMSG_4.0.19" "FLMSG Radio Program" "${FLMSG}" "4.0.19" \
  false "FLAMP" "FLAMP Radio Program" "${FLAMP}" "${NEWFLAMP}" \
  false "FLRIG" "FLRIG Radio Control Program" "${FLRIG}" "${NEWFLRIG}" \
