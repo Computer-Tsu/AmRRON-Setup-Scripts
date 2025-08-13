@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 ################################################################################
-########################  AmRRON Setup Script v1.2.7    ########################
+########################  AmRRON Setup Script v1.2.8    ########################
 ########################        Created by TB-14        ########################
-########################           01 JUL 2025          ########################
+########################           12 AUG 2025          ########################
 ################################################################################
 ################################################################################
 #
@@ -880,8 +880,8 @@ fi
 
        else
               echo "Installing / Updating FLMSG to version ${NEWFLMSG}"
-            	#cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
-                cd $USERDIR && wget -N https://www.w1hkj.org/alpha/flmsg/flmsg-4.0.24.01.tar.gz ||
+            	cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
+                #cd $USERDIR && wget -N https://www.w1hkj.org/alpha/flmsg/flmsg-4.0.24.01.tar.gz ||
             		  { ERRCODE="Failed to download FLMSG"; errors; return; }
             	  tar xzvf flmsg-4.0.24.01.tar.gz && rm flmsg-4.0.24.01.tar.gz\
                  && cd flmsg-4.0.24.01 ||

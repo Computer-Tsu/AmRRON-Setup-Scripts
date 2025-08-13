@@ -1,3 +1,5 @@
+# Version 1.2.8
+- fixed flmsg link issue
 # Version 1.2.7
 - Removed commstat one install message that pertains to mint 21.x being shown on 22.x
 - Added Commstat V2 option
