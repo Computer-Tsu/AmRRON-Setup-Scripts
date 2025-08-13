@@ -883,8 +883,8 @@ fi
             	cd $USERDIR && wget -N https://www.w1hkj.org/files/flmsg/flmsg-${NEWFLMSG}.tar.gz ||
                 #cd $USERDIR && wget -N https://www.w1hkj.org/alpha/flmsg/flmsg-4.0.24.01.tar.gz ||
             		  { ERRCODE="Failed to download FLMSG"; errors; return; }
-            	  tar xzvf flmsg-4.0.24.01.tar.gz && rm flmsg-4.0.24.01.tar.gz\
-                 && cd flmsg-4.0.24.01 ||
+            	  tar xzvf flmsg-${NEWFLMSG}.tar.gz && rm flmsg-${NEWFLMSG}.tar.gz\
+                 && cd flmsg-${NEWFLMSG} ||
             		  { ERRCODE="Failed to extract FLMSG"; errors; return; }
 
             	  if [[ $(uname -m) = x86_64 ]]; then
