@@ -772,7 +772,7 @@ set_screen_size
 #check_repo_version
 confirm_os
 primer_menu
-if [[ $PLAT = Linuxmint ]]; then
+if [[ $PLAT =~ (Linuxmint|Ubuntu|Pop) ]]; then
 installermenu
 usergroups
 selection_results
