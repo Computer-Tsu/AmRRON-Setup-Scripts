@@ -784,8 +784,7 @@ if [[ ! -f $ARDOPLOC ]]; then
 	{ easy_button; return; }
   fi
 
-RIGCTLCMD="socat pty,link=/tmp/rigctl,waitslave,b38400 tcp:localhost:4532,retry &
-rigctld -vvvvv -m 4 &"
+RIGCTLCMD="rigctld -m 4 -r 127.0.0.1:12345 -vvvvv"
 ARDOPCMD="$ARDOPLOC 8515 pulse pulse --cat /tmp/rigctl:38400 --keystring 5420310A --unkeystring 5420300A &"
 status_update
 ardop_launcher
