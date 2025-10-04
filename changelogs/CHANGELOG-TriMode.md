@@ -1,4 +1,7 @@
 # Tri-Mode Setup Changelog
+# Version 0.7.4
+- Updated OS version support
+- Simplified Easy Button rigctld command to remove socat for stability.   ARDOP testing required
 # Version 0.7.3
 - Added git repo checking before the script runs instead of just a note.
 # Version 0.7.2

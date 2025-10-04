@@ -1,3 +1,5 @@
+# Version 1.2.9
+- Updated OS version support
 # Version 1.2.8
 - fixed flmsg link issue
 # Version 1.2.7

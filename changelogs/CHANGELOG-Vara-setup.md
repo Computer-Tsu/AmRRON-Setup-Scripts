@@ -1,3 +1,5 @@
+# Version 1.2.4
+- Updated OS version support
 # Version 1.2.3
 - Updated VarAC installer to V12.0.0
 # Version 1.2.2
