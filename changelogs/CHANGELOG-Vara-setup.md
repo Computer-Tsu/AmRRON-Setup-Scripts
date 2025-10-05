@@ -1,3 +1,5 @@
+# Version 1.2.5
+- Updated winlink express link
 # Version 1.2.4
 - Updated OS version support
 # Version 1.2.3

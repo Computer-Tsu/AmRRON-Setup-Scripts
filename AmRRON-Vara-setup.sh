@@ -1,9 +1,9 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################       AmRRON Vara Setup v.1.2.4   ######################
+ #######################       AmRRON Vara Setup v.1.2.5   ######################
  #######################        Created by TB-14           ######################
- #######################          04 OCT 2025              ######################
+ #######################          05 OCT 2025              ######################
  ################################################################################
  ################################################################################
 
@@ -546,10 +546,10 @@ fi
 
 function install_rmsexpress() {
 cd $HOME/Downloads
-wget -q -r -l1 -np -nd -A "Winlink_Express_install_*.exe" https://downloads.winlink.org/User%20Programs ||
+wget -q -r -l1 -np -nd -A "Winlink_Express_install_*.zip" https://downloads.winlink.org/User%20Programs ||
 { ERRCODE="Failed to download Winlink Express"; errors; return; }
-#(yes | unzip Winlink_Express_install*.zip) && rm Winlink_Express_install*.zip ||
-#{ ERRCODE="Failed to unzip Winlink Express"; errors; return; }
+(yes | unzip Winlink_Express_install*.zip) && rm Winlink_Express_install*.zip ||
+{ ERRCODE="Failed to unzip Winlink Express"; errors; return; }
 /usr/bin/wine Winlink_Express_install_*.exe ||
 { ERRCODE="Failed to Install Winlink Express"; errors; return; }
 
