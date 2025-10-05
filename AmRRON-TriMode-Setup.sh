@@ -785,7 +785,7 @@ if [[ ! -f $ARDOPLOC ]]; then
   fi
 
 RIGCTLCMD="rigctld -m 4 -r 127.0.0.1:12345 -vvvvv"
-ARDOPCMD="$ARDOPLOC 8515 pulse pulse --cat /tmp/rigctl:38400 --keystring 5420310A --unkeystring 5420300A &"
+ARDOPCMD="socat pty,link=/tmp/rigctl,waitslave,b38400 tcp:localhost:4532,retry & sleep 1; $ARDOPLOC 8515 pulse pulse --cat /tmp/rigctl:38400 --keystring 5420310A --unkeystring 5420300A &"
 status_update
 ardop_launcher
 }
