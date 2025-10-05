@@ -550,7 +550,7 @@ wget -q -r -l1 -np -nd -A "Winlink_Express_install_*.zip" https://downloads.winl
 { ERRCODE="Failed to download Winlink Express"; errors; return; }
 (yes | unzip Winlink_Express_install*.zip) && rm Winlink_Express_install*.zip ||
 { ERRCODE="Failed to unzip Winlink Express"; errors; return; }
-/usr/bin/wine Winlink_Express_install_*.exe ||
+/usr/bin/wine Winlink_Express_install*.exe ||
 { ERRCODE="Failed to Install Winlink Express"; errors; return; }
 
 }
