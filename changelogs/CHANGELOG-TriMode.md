@@ -1,4 +1,6 @@
 # Tri-Mode Setup Changelog
+# Version 0.7.5
+- modified ardop command
 # Version 0.7.4
 - Updated OS version support
 - Simplified Easy Button rigctld command to remove socat for stability.   ARDOP testing required

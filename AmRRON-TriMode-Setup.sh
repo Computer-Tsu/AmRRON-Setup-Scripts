@@ -1,7 +1,7 @@
 #!/bin/bash
  ################################################################################
  ################################################################################
- #######################  AmRRON Tri-Mode Setup v0.7.4  #########################
+ #######################  AmRRON Tri-Mode Setup v0.7.5  #########################
  #######################        Created by TB-14        #########################
  #######################          04 OCT 2025           #########################
  ################################################################################
@@ -784,7 +784,7 @@ if [[ ! -f $ARDOPLOC ]]; then
 	{ easy_button; return; }
   fi
 
-RIGCTLCMD="rigctld -m 4 -r 127.0.0.1:12345 -vvvvv"
+RIGCTLCMD="rigctld -m 4 -r 127.0.0.1:12345 -vvvvv &"
 ARDOPCMD="socat pty,link=/tmp/rigctl,waitslave,b38400 tcp:localhost:4532,retry & sleep 1; $ARDOPLOC 8515 pulse pulse --cat /tmp/rigctl:38400 --keystring 5420310A --unkeystring 5420300A &"
 status_update
 ardop_launcher
