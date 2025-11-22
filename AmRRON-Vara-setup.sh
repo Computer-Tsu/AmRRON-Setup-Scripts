@@ -534,7 +534,7 @@ WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
         fi
 
 
-cd $HOME/setup-scripts/Files/ && wine VarAC_Installer_V12_0_0.exe ||
+cd $HOME/setup-scripts/Files/ && wine VarAC_Installer_V13_0_1.exe ||
 { ERRCODE="Failed to install VarAC"; errors; return; }
 
 else

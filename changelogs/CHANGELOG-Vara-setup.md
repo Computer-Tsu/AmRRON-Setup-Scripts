@@ -1,3 +1,5 @@
+# Version 1.2.6
+- Updated VarAC installer to V13.0.1
 # Version 1.2.5
 - Updated winlink express link
 # Version 1.2.4
